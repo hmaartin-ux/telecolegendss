@@ -3,6 +3,7 @@
   "short_name": "Telecom Legends",
   "description": "Cartas, expediciones roguelike y estudio de telecomunicaciones.",
   "lang": "es",
+  "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

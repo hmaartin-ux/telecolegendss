@@ -819,7 +819,7 @@ function endMatch(){if(!M||M.ended)return;M.ended=true;v5End();stopTimer();close
  if(li1>li0)celebrate(LEAGUES[li1].e,`¡Liga ${LEAGUES[li1].n}!`,'Ahora los sobres tienen más probabilidad de ICON.');
  checkMastery([...new Set(M.res.map(r=>{const q=findQ(r.id);return q?q.asig+'|'+q.tk:null}).filter(Boolean))]);checkAch()}
 const sbox=(l,v)=>`<div class="sbox"><b>${v}</b><small>${l}</small></div>`;
-function countUp(root){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.querySelectorAll('.sbox b').forEach(b=>{const m=b.textContent.match(/^([+−-]?)(\d+)(.*)$/);if(!m||+m[2]<3)return;const to=+m[2],t0=performance.now(),D=800;const step=t=>{const k=Math.min(1,(t-t0)/D),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=m[1]+v+m[3];if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+function countUp(root){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.querySelectorAll('.sbox b').forEach(b=>{const m=b.textContent.match(/^([+−-]?)(\d+)(.*)$/);if(!m||+m[2]<3)return;const to=+m[2],t0=performance.now(),D=800;const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D)),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=m[1]+v+m[3];if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 function matchBreakdown(){const by={};M.res.forEach(r=>{const q=findQ(r.id);if(!q)return;const k=q.asig+'|'+q.tk;const o=by[k]||(by[k]={asig:q.asig,tk:q.tk,name:q.tema,c:0,n:0});o.n++;if(r.ok)o.c++});return Object.values(by).sort((a,b)=>a.c/a.n-b.c/b.n)}
 VIEWS.result=()=>{if(!M||!M.R){route='home';return VIEWS.home()}const R=M.R;setTimeout(()=>countUp(V),50);
  const wrong=M.res.filter(r=>!r.ok).map(r=>findQ(r.id)).filter(Boolean);
@@ -3627,7 +3627,7 @@ drawCalc=function(){
  if(q&&!c.querySelector('.tl-calc-summary')){
   const summary=document.createElement('div');summary.className='tl-calc-summary';
   summary.innerHTML=`<b>📌 Enunciado a la vista · ${esc(q.tema||'')}</b><div class="tl-cq">${fmt(q.q)}</div>${q.tabla?tableHTML(q.tabla):''}`;
-  c.insertBefore(summary,c.firstChild)
+  c.insertBefore(summary,c.firstChild);math(summary)
  }
  const head=c.querySelector('.chead');
  if(head&&!c.querySelector('.tl-calc-actions')){
@@ -4935,11 +4935,11 @@ function ncNewRun(a){const N=S.nc,sec=N.sec[a],t=sec.tier,mk=()=>pk(Object.keys(
  N.run={a,tier:t,layer:0,path:[],res:{},layers,integ:100+10*ncMod('gen'),max:100+10*ncMod('gen'),cr:0,fr:0,started:Date.now()};save();return N.run}
 function ncNode(run,id){for(const L of run.layers)for(const n of L)if(n.id===id)return n;return null}
 function ncAvail(run){return run.layer<run.layers.length?run.layers[run.layer].map(n=>n.id):[]}
-function ncMapSVG(run){const W=340,H=520,rowY=i=>50+i*102,X=(L,j)=>L.length===1?W/2:(j===0?95:W-95),av=new Set(ncAvail(run)),seeAll=ncMod('radar')>0;let edges='',nodes='';
+function ncMapSVG(run){const W=340,H=520,rowY=i=>50+i*102,X=(L,j)=>L.length===1?W/2:L.length===2?(j===0?95:W-95):44+j*(W-88)/(L.length-1),av=new Set(ncAvail(run)),seeAll=ncMod('radar')>0;let edges='',nodes='';
  run.layers.forEach((L,i)=>{if(i===run.layers.length-1)return;const nx=run.layers[i+1];L.forEach((a,ja)=>nx.forEach((b,jb)=>{const on=run.path.includes(a.id)&&run.path.includes(b.id),nxt=run.path[run.path.length-1]===a.id&&av.has(b.id);edges+=`<line class="nce${on?' on':''}${nxt?' nx':''}" x1="${X(L,ja)}" y1="${rowY(i)}" x2="${X(nx,jb)}" y2="${rowY(i+1)}"/>`}))});
  run.layers.forEach((L,i)=>{const Ld=NC_LAYERS[i];nodes+=`<text class="ncl" x="8" y="${rowY(i)-36}">${Ld.e} ${Ld.n.toUpperCase()}</text>`;L.forEach((n,j)=>{const x=X(L,j),y=rowY(i),done=run.res[n.id],isAv=av.has(n.id),boss=Ld.k==='boss',B=NC_BRANCH[n.b],reveal=seeAll||i<=run.layer,mod=n.mod&&reveal?NC_MODS[n.mod]:null;
-  const icon=boss?(NC_BOSS[run.a]||{e:'☢️'}).e:done==='ok'?'✅':done==='ko'?'❌':B.e;
-  nodes+=`<g class="ncn b-${n.b}${boss?' boss':''}${isAv?' av':''}${done?' d-'+done:''}" ${isAv?`role="button" tabindex="0" onclick="ncBrief('${n.id}')" onkeydown="if(event.key==='Enter')ncBrief('${n.id}')"`:''}><circle cx="${x}" cy="${y}" r="${boss?34:28}"/>${n.b==='risk'&&!done?`<text class="ncchest" x="${x+22}" y="${y-18}">🎁</text>`:''}<text class="nci" x="${x}" y="${y+8}">${icon}</text><text class="ncnm" x="${x}" y="${y+(boss?52:46)}">${boss?'JEFE':B.n}${mod&&n.mod!=='calm'?' '+mod.e:(!reveal&&!boss?' ❔':'')}</text></g>`})});
+  const icon=boss?(NC_BOSS[run.a]||{e:'☢️'}).e:done==='ok'?'✅':done==='ko'?'❌':n.sup?'🔧':n.lab?'🧪':B.e;
+  nodes+=`<g class="ncn b-${n.b}${boss?' boss':''}${isAv?' av':''}${done?' d-'+done:''}" ${isAv?`role="button" tabindex="0" onclick="ncBrief('${n.id}')" onkeydown="if(event.key==='Enter')ncBrief('${n.id}')"`:''}><circle cx="${x}" cy="${y}" r="${boss?34:28}"/>${n.b==='risk'&&!done?`<text class="ncchest" x="${x+22}" y="${y-18}">🎁</text>`:''}<text class="nci" x="${x}" y="${y+8}">${icon}</text><text class="ncnm" x="${x}" y="${y+(boss?52:46)}">${boss?'JEFE':n.sup?'Suministro':n.lab?'Laboratorio':B.n}${mod&&n.mod!=='calm'?' '+mod.e:(!reveal&&!boss?' ❔':'')}</text></g>`})});
  return `<svg class="ncmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa del sector">${edges}${nodes}</svg>`}
 
 /* ---------- informe de telemetría ---------- */
@@ -5099,7 +5099,7 @@ if(R.kind==='boss'&&R.ok&&!S.nc.capBoss){modal(`<div class="ncbrief"><div class=
  ${R.lines.map(l=>`<div class="ncline">${esc(l)}</div>`).join('')}</div>${ncNextNudge()}
  ${run?`<button class="btn big green" onclick="go('home')">🗺️ SIGUIENTE NODO</button>`:`<button class="btn big" onclick="go('home')">🛰️ VOLVER AL MANDO</button>`}
  ${ncOpenInc().length?`<button class="btn sec" style="margin-top:10px" onclick="go('notebook')">📓 Cuaderno · ${ncOpenInc().length} incidencias abiertas</button>`:''}`;
-  V.querySelectorAll('.ncount').forEach(el=>{const to=+el.dataset.to,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})};
+  V.querySelectorAll('.ncount').forEach(el=>{const to=+el.dataset.to,t0=performance.now();const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/900));el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})};
 function ncCap(i){if(!NC_LAST)return closeModal();const R=NC_LAST;if(i===0){R.cr+=150;S.nc.cr+=150;R.lines.push('🎁 Cápsula: +150 🔬 Créditos I+D')}else if(i===1){R.fr+=10;S.nc.fr+=10;R.lines.push('🎁 Cápsula: +10 🧩 Fragmentos de Esquema')}else if(i===2){const id=S.nc.rack&&S.nc.rack[0];if(id&&S.cards[id]){const mx=maxL(S.cards[id]);if((S.cards[id].l||1)<mx){S.cards[id].l=(S.cards[id].l||1)+1;R.lines.push(`🎁 Cápsula: ${esc(CARD[id].n)} sube a Nv ${S.cards[id].l}`)}else R.lines.push('🎁 Cápsula: carta del rack ya al máximo')}else R.lines.push('🎁 Cápsula: no hay carta de rack disponible')}S.nc.capBoss=1;save();closeModal();go('ncres')}
 
 /* ---------- ticket cerrado ---------- */
@@ -5596,7 +5596,7 @@ VIEWS.home=function(){TL_v19_home();if(!V)return;const run=S.nc.run;const hero=V
 
 /* Repaso de Fallos: reutiliza el banco de preguntas falladas */
 VIEWS.repaso=function(){const pool=failPool();if(!pool.length){V.innerHTML=`<button class="lnk" onclick="go('home')">← Inicio</button><div class="ncpanel" style="text-align:center"><div style="font-size:40px">🎉</div><b>Sin fallos pendientes</b><div class="mut sm">Las preguntas que falles aparecerán aquí para repasarlas.</div></div><button class="btn big green" onclick="go('home')">Volver al Mando</button>`;return}
- startMatch({mode:'quick',asig:'ALL',qs:shuffle(pool).slice(0,20),noTimer:true})};
+ startMatch({mode:'fails',asig:'ALL',qs:shuffle(pool).slice(0,10),noTimer:true})};
 
 /* Aplicar sinergias a la mecánica de misión */
 const TL_v19_ncNewRun=ncNewRun;
@@ -5617,6 +5617,99 @@ if(typeof alertaAnswer==='function'){const TL_v19_alertaAnswer=alertaAnswer;aler
 /* Título equipado en la cabecera */
 const TL_v19_renderTop=renderTop;
 renderTop=function(){TL_v19_renderTop();try{const t=$('#top');if(!t)return;const _nt=(typeof NC_TOPR!=='undefined'&&NC_TOPR&&typeof NC_TOPR.has==='function')?NC_TOPR:new Set();if(_nt.has(route)||(route==='play'&&M&&M.mode==='nc')){const cur=curTitle();if(cur&&cur.id!=='noc'){let el=t.querySelector('.ttl-top');if(!el){el=document.createElement('span');el.className='ttl-top pill';el.style.cssText='background:#1a1400;border:1px solid #a16207;color:#fde047;font-weight:800';t.insertBefore(el,t.firstChild)}el.textContent=cur.n}}}catch(e){}};
+
+/* =====================================================================
+   v25 · Pulido
+   - Alerta Roja reescrita: avanza de pregunta, opciones barajadas,
+     feedback de acierto/fallo, estadísticas y cuaderno de fallos, el
+     reloj se detiene al salir y «Jugar otra vez».
+   - Centro de Mando sin bloques duplicados.
+   ===================================================================== */
+let ALRT_NEW=false;
+function alertaStop(){if(ALRT_TMR){clearInterval(ALRT_TMR);ALRT_TMR=null}}
+function alertaPick(){const asig=M.asig,base=x=>x.asig===asig&&!x.calc;
+ let q=pickQs(x=>base(x)&&!M.seen.has(x.id),1,[1,2,3,4]);
+ if(!q.length){M.seen.clear();q=pickQs(base,1,[1,2,3,4])}
+ if(!q.length)q=pickQs(x=>x.asig===asig,1,[1,2,3,4]);
+ return q[0]||null}
+alertaStart=function(asig){alertaStop();M={mode:'alerta',asig,i:0,correct:0,wrong:0,combo:0,maxCombo:0,res:[],over:false,ended:false,seen:new Set(),ans:null,gt:60,gtMax:60,started:Date.now(),it:null,qs:[]};markPlayed();alertaNextQ()};
+alertaNextQ=function(){if(!M||M.mode!=='alerta'||M.over)return;const q=alertaPick();if(!q){M.over=true;return}M.seen.add(q.id);M.it=wrapQ(q);M.qs=[q];M.i=0;M.ans=null;M.t0=Date.now()};
+function alertaHUD(){if(!M||M.mode!=='alerta')return;const t=$('#alerta-time');if(t)t.textContent=Math.ceil(Math.max(0,M.gt));const b=$('#alerta-bar');if(b){const p=Math.max(0,Math.min(1,M.gt/M.gtMax));b.style.width=(p*100)+'%';b.style.background=p>.5?'#22c55e':p>.25?'#facc15':'#ef4444'}
+ const c=$('#al-c'),w=$('#al-w'),k=$('#al-k');if(c)c.textContent=M.correct;if(w)w.textContent=M.wrong;if(k)k.textContent='x'+M.combo;
+ const h=$('.alerta-h');if(h)h.classList.toggle('low',M.gt<=10)}
+function alertaDraw(){if(!M||M.mode!=='alerta')return;const A=ASIG[M.asig],it=M.it;
+ if(!it){V.innerHTML=`<div class="alerta"><div class="ncpanel" style="text-align:center"><div style="font-size:40px">📭</div><b>No hay preguntas de ${esc(A.name)}</b><div class="mut sm">Importa preguntas de esta asignatura para jugar Alerta Roja.</div></div><button class="btn48" onclick="go('home')">Volver al Mando</button></div>`;return}
+ const q=it.q,done=M.ans!==null;
+ V.innerHTML=`<div class="alerta"><div class="alerta-h"><span>⚠️</span><div style="flex:1;min-width:0"><b>ALERTA ROJA</b><div class="mut">${A.icon} ${esc(A.name)} · +4 s por acierto · −3 s por fallo</div></div><div class="alerta-time" id="alerta-time">${Math.ceil(Math.max(0,M.gt))}</div></div>
+ <div class="timer" style="margin:0"><i id="alerta-bar"></i></div>
+ <div class="alerta-st" style="margin:0"><div><b id="al-c">${M.correct}</b><small>Aciertos</small></div><div><b id="al-w">${M.wrong}</b><small>Fallos</small></div><div><b id="al-k">x${M.combo}</b><small>Racha</small></div></div>
+ <div class="alerta-q">${fmt(q.q)}</div>${q.tabla?tableHTML(q.tabla):''}
+ <div id="opts">${it.order.map((k,j)=>`<button class="opt${done&&k===q.ok?' ok':''}${done&&k===M.ans&&k!==q.ok?' bad':''}" data-k="${k}" ${done||M.ended?'disabled':''} onclick="alertaAnswer(${k})"><b class="ol">${'ABCD'[j]||j+1}</b><span class="ot">${fmt(q.ops[k])}</span></button>`).join('')}</div>
+ <button class="lnk" style="align-self:center" onclick="alertaQuit()">✕ Abandonar</button></div>`;
+ math(V);alertaHUD()}
+alertaAnswer=function(k){if(!M||M.mode!=='alerta'||M.over||M.ans!==null||!M.it)return;const q=M.it.q,good=k===q.ok;M.ans=k;
+ try{if(!q.gen){const st=S.st[q.id]||(S.st[q.id]={c:0,w:0,l:0});if(good){st.c++;st.l=1}else{st.w++;st.l=0}}if(good)trackGood(q);else trackBad(q)}catch(e){}
+ try{const mm=S.nc.mistakes=(S.nc.mistakes||{}),e=mm[q.id];if(good){if(e&&!e.dom){e.c=(e.c||0)+1;if(e.c>=2)delete mm[q.id]}}else if(!q.gen){if(!e)mm[q.id]={asig:q.asig,tema:q.tema,w:1,c:0,dom:0};else{e.w=(e.w||0)+1;e.c=0}}}catch(e){}
+ if(good){M.correct++;M.combo++;M.maxCombo=Math.max(M.maxCombo,M.combo);S.totC=(S.totC||0)+1;M.gt=Math.min(M.gtMax,M.gt+4);sfx('success',M.combo);vib(10);floatTxt('+4 s','#22c55e');if(M.combo===5)ncProg('streak5',1);if([5,10,15,20].includes(M.combo))floatTxt(`🔥 ¡RACHA x${M.combo}!`,'#fb923c',300)}
+ else{M.wrong++;M.combo=0;M.gt=Math.max(0,M.gt-3);sfx('error');vib([40,30,40]);floatTxt('−3 s','#ef4444')}
+ M.res.push({id:q.id,ok:good});tlV19Best();save();
+ document.querySelectorAll('#opts .opt').forEach(b=>{const kk=+b.dataset.k;b.disabled=true;if(kk===q.ok)b.classList.add('ok');else if(kk===k)b.classList.add('bad')});
+ alertaHUD();
+ setTimeout(()=>{if(!M||M.mode!=='alerta'||M.ended||route!=='alerta')return;if(M.gt<=0){alertaOver();return}alertaNextQ();if(M.over){alertaOver();return}alertaDraw();const v=$('#view');if(v)v.scrollTop=0},good?550:1300)};
+alertaTick=function(){if(!M||M.mode!=='alerta'||M.ended||route!=='alerta'){alertaStop();return}if(M.ans!==null)return;M.gt=Math.max(0,M.gt-0.1);alertaHUD();if(M.gt<=0)alertaOver()};
+alertaOver=function(){if(!M||M.mode!=='alerta'||M.ended)return;M.over=true;M.ended=true;alertaStop();const asig=M.asig,rec=S.nc.rec=(S.nc.rec||{}),cur=rec[asig]||0,beat=M.correct>cur;if(beat)rec[asig]=M.correct;tlV19Best();save();
+ document.querySelectorAll('#opts .opt').forEach(b=>b.disabled=true);
+ const tot=M.correct+M.wrong,pct=tot?Math.round(M.correct/tot*100):0;
+ if(beat&&M.correct>0){sfx('gold');confetti(60)}else sfx('click');
+ modal(`<div class="alerta"><div class="alerta-h"><span>⚠️</span><div style="flex:1;min-width:0"><b>FIN DE LA ALERTA</b><div class="mut">${ASIG[asig].icon} ${esc(ASIG[asig].name)}</div></div><div class="alerta-time">⏱️</div></div>
+ <div style="text-align:center;font-family:'Russo One',sans-serif;font-size:20px;color:${beat&&M.correct>0?'#fde047':'#e2e8f0'}">${beat&&M.correct>0?'🏆 ¡NUEVO RÉCORD PERSONAL!':'Récord personal: '+cur+' aciertos'}</div>
+ <div class="alerta-st"><div><b>${M.correct}</b><small>Aciertos</small></div><div><b>${M.wrong}</b><small>Fallos</small></div><div><b>${pct}%</b><small>Precisión</small></div><div><b>x${M.maxCombo}</b><small>Mejor racha</small></div></div>
+ <button class="btn48 ncho" onclick="closeModal();ALRT_NEW=true;go('alerta','${asig}')">🔁 Jugar otra vez</button><button class="btn sec" onclick="closeModal();go('home')">Volver al Mando</button></div>`,true)};
+function alertaLeave(){if(M&&M.mode==='alerta'&&!M.ended){M.over=true;M.ended=true}alertaStop()}
+function alertaQuit(){modal(`<h3>¿Abandonar la Alerta Roja?</h3><div class="mut">La partida no contará para tu récord.</div><div class="row" style="margin-top:14px"><button class="btn sec" onclick="closeModal()">Seguir</button><button class="btn" onclick="closeModal();alertaLeave();go('home')">Abandonar</button></div>`)}
+VIEWS.alerta=function(){const asig=ASIG[ARG]?ARG:'RST1';alertaStop();
+ if(ALRT_NEW||!M||M.mode!=='alerta'||M.asig!==asig){ALRT_NEW=false;alertaStart(asig)}
+ alertaDraw();if(M.ended)return;if(M.over){alertaOver();return}ALRT_TMR=setInterval(alertaTick,100)};
+go=(old=>function(r,arg){if(route==='alerta'&&r!=='alerta')alertaLeave();if(r==='alerta')ALRT_NEW=true;return old(r,arg)})(go);
+SUB.home=(SUB.home||[]).concat(['alerta','repaso']);
+NC_TOPR.add('alerta');
+renderNav=(old=>function(){old();document.body.classList.toggle('tl-focus',route==='play'||route==='alerta')})(renderNav);
+
+/* Mini-labs reescritos: antes generaban 2 bits en vez de 8/9 y la
+   paridad ya empezaba «resuelta» */
+NC_LABS.crc.d='Calcula el FCS de paridad par (XOR de los 8 bits) y elige el valor correcto.';
+NC_LABS.crc.mount=function(el,api){const bits=Array.from({length:8},()=>Math.random()<.5?1:0),fcs=bits.reduce((x,b)=>x^b,0);let done=false;
+ el.innerHTML=`<div class="tl-bits">${bits.map(b=>`<span class="tl-bit">${b}</span>`).join('')}<span class="tl-bit fcs">?</span></div><div class="mut sm" style="text-align:center">FCS = b₁ ⊕ b₂ ⊕ … ⊕ b₈</div><div class="tl-choice"><button class="btn48" data-v="0">0</button><button class="btn48" data-v="1">1</button></div>`;
+ el.querySelectorAll('.tl-choice button').forEach(b=>b.addEventListener('click',()=>{if(done)return;done=true;const v=+b.dataset.v,f=el.querySelector('.tl-bit.fcs');if(f){f.textContent=fcs;f.classList.add(v===fcs?'ok':'bad')}el.querySelectorAll('.tl-choice button').forEach(x=>x.disabled=true);if(v===fcs)api.win();else api.lose()}));
+ return ()=>{}};
+NC_LABS.parity.d='Un bit llegó corrompido: mira qué fila y qué columna no cumplen su paridad par y toca ese bit.';
+NC_LABS.parity.mount=function(el,api){const R=3,C=3,g=Array.from({length:R*C},()=>Math.random()<.5?1:0);
+ const rp=[0,1,2].map(r=>g.slice(r*C,r*C+C).reduce((x,b)=>x^b,0)),cp=[0,1,2].map(c=>[0,1,2].reduce((x,r)=>x^g[r*C+c],0));
+ const bad=Math.floor(Math.random()*R*C),rx=g.slice();rx[bad]^=1;let miss=0,done=false,html='<div class="tl-par">';
+ for(let r=0;r<R;r++){for(let c=0;c<C;c++){const i=r*C+c;html+=`<button class="tl-cell" data-i="${i}">${rx[i]}</button>`}html+=`<span class="tl-pb">${rp[r]}</span>`}
+ for(let c=0;c<C;c++)html+=`<span class="tl-pb">${cp[c]}</span>`;
+ el.innerHTML=html+'<span></span></div><div class="mut sm" style="text-align:center">En <b style="color:#fde047">amarillo</b>, los bits de paridad que se enviaron</div>';
+ el.querySelectorAll('.tl-cell').forEach(b=>b.addEventListener('click',()=>{if(done)return;const i=+b.dataset.i;
+  if(i===bad){done=true;b.textContent=g[i];b.classList.add('ok');el.querySelectorAll('.tl-cell').forEach(x=>x.disabled=true);api.win();return}
+  miss++;b.classList.add('bad');b.disabled=true;sfx('error');vib(30);api.penalty(3);
+  if(miss>=2){done=true;const t=el.querySelector(`.tl-cell[data-i="${bad}"]`);if(t)t.classList.add('ok');el.querySelectorAll('.tl-cell').forEach(x=>x.disabled=true);api.lose()}}));
+ return ()=>{}};
+
+/* Mapa: los nodos de suministro y laboratorio se abren directamente
+   (antes mostraban un informe de misión «Teoría» que no correspondía) */
+ncBrief=(old=>function(id){const run=S.nc.run,n=run&&ncNode(run,id);if(n&&(n.sup||n.lab)&&ncAvail(run).includes(id))return ncLaunch(id);return old(id)})(ncBrief);
+
+/* Centro de Mando: una sola sección por función (sin duplicados) */
+VIEWS.home=(old=>function(){old();if(!V||S.nc.run)return;
+ const hero=V.querySelector('.nchero');if(hero){const snd=hero.querySelector('.teli.snd');if(snd)snd.remove()}
+ // bloque antiguo «Alerta Roja · Sector» + botones sueltos (ya están en el selector y en accesos directos)
+ [...V.children].filter(el=>(el.tagName==='H3'&&/Alerta Roja/.test(el.textContent))||(el.classList.contains('chips')&&el.previousElementSibling&&el.previousElementSibling.tagName==='H3'&&/Alerta Roja/.test(el.previousElementSibling.textContent))||el.classList.contains('hm')).forEach(el=>el.remove());
+ const grid=V.querySelector('.hmgrid');if(grid){const fails=failPool().length;grid.innerHTML=`
+  <button class="btn hm" onclick="go('quick')" style="--c:#0891b2"><span>📚</span><div><b>Entrenamiento Libre</b><small>Duelo, copa, supervivencia…</small></div></button>
+  <button class="btn hm" onclick="go('exam')" style="--c:#2563eb"><span>📄</span><div><b>Simulacro Oficial</b><small>10 preguntas · nota /10</small></div></button>
+  <button class="btn hm" onclick="go('repaso')" style="--c:#f59e0b"><span>🔁</span><div><b>Repaso de Fallos</b><small>${fails} pregunta${fails===1?'':'s'} pendiente${fails===1?'':'s'}</small></div></button>
+  <button class="btn hm" onclick="go('flash')" style="--c:#0d9488"><span>🗂️</span><div><b>Tarjetas</b><small>Estudio rápido</small></div></button>`}
+})(VIEWS.home);
 
 /* ====== arranque ====== */
 load();init();

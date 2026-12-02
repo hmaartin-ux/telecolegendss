@@ -1,10 +1,13 @@
 'use strict';
 
-const CACHE_NAME = 'telecom-legends-shell-v24';
+const VERSION = '25';
+const CACHE_NAME = 'telecom-legends-shell-v' + VERSION;
 const APP_FILES = [
+  './',
   './index.html',
-  './styles.css',
-  './js/app.js',
+  './404.html',
+  './styles.css?v=' + VERSION,
+  './js/app.js?v=' + VERSION,
   './vendor/katex/katex.min.css',
   './vendor/katex/katex.min.js',
   './vendor/katex/contrib/auto-render.min.js',
@@ -33,12 +36,16 @@ const APP_FILES = [
   './telecom-legends-icon.svg',
   './apple-touch-icon.png'
 ];
-const LEGACY_APP_PATH = new URL('./Telecom_Legends_v7.html', self.location).pathname;
+const INDEX_URL = new URL('./index.html', self.location).href;
 
 self.addEventListener('install', event => {
+  // Cada archivo se cachea por separado: si uno falla, el resto se instala igual
+  // (con cache.addAll un solo 404 impedía instalar el service worker).
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_FILES))
+      .then(cache => Promise.all(APP_FILES.map(file =>
+        cache.add(new Request(file, { cache: 'reload' })).catch(err => console.warn('[sw] sin cachear', file, err))
+      )))
       .then(() => self.skipWaiting())
   );
 });
@@ -52,6 +59,10 @@ self.addEventListener('activate', event => {
       .then(() => self.clients.claim())
   );
 });
+
+function cachedIndex() {
+  return caches.match(INDEX_URL).then(cached => cached || caches.match('./'));
+}
 
 self.addEventListener('fetch', event => {
   const request = event.request;
@@ -67,13 +78,13 @@ self.addEventListener('fetch', event => {
           if (response.ok) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-          } else if (response.status === 404 && url.pathname === LEGACY_APP_PATH) {
-            return caches.match(APP_FILES[0]).then(cached => cached || response);
+            return response;
           }
+          // Ruta inexistente (enlace o icono de inicio antiguo): redirige a la app.
+          if (response.status === 404) return Response.redirect(INDEX_URL, 302);
           return response;
         })
-        .catch(() => caches.match(request)
-          .then(cached => cached || caches.match(APP_FILES[0])))
+        .catch(() => caches.match(request).then(cached => cached || cachedIndex()))
     );
     return;
   }

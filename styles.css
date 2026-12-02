@@ -887,3 +887,48 @@ body{height:100dvh;max-height:100dvh;overflow:hidden}
 
 #nav{display:flex !important;opacity:1 !important;visibility:visible !important}
 #view{min-height:40vh}
+
+/* v25 · Alerta Roja */
+.alerta-h.low{animation:alerta-low .8s ease-in-out infinite alternate}
+.alerta-h.low .alerta-time{color:#fff;text-shadow:0 0 12px #ef4444}
+@keyframes alerta-low{from{box-shadow:0 0 0 rgba(239,68,68,0)}to{box-shadow:0 0 22px rgba(239,68,68,.55)}}
+.alerta .opt{margin-bottom:0}
+.alerta #opts{display:flex;flex-direction:column;gap:8px}
+.alerta-st>div b{display:block;font-family:"Russo One",sans-serif;font-size:18px;line-height:1.2}
+.alerta-st>div small{font-size:11px;color:var(--mut)}
+#modal .alerta .btn48,#modal .alerta .btn{width:100%}
+@media (prefers-reduced-motion:reduce){.alerta-h.low{animation:none}}
+
+/* v25 · Capas: la barra inferior (z 100) tapaba el final de los
+   modales (z 50) y de la calculadora (z 60) */
+#calc{z-index:150}
+#modal{z-index:200}
+.sw-update{z-index:120}
+.flash{z-index:255}
+.conf{z-index:260}
+.ncticket{z-index:265}
+.float{z-index:270}
+#toast{z-index:300}
+/* Durante una partida la barra inferior se oculta (más espacio para la
+   pregunta y la calculadora; se sale con «✕ Salir») */
+body.tl-focus #nav{display:none !important}
+body.tl-focus #view{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+
+/* v25 · Insignias del Centro de Mando en una fila de 3 */
+.nchero .badges{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.nchero .badge{padding:8px 4px}
+.nchero .badge b{font-size:11.5px;line-height:1.2}
+.nchero .badge small{display:block;font-size:10px;line-height:1.25;margin-top:2px}
+
+/* v25 · Mini-labs FCS y paridad */
+.tl-bits{display:flex;justify-content:center;gap:4px;margin:10px 0 6px}
+.tl-bit{width:28px;height:38px;display:grid;place-items:center;border-radius:8px;background:#0b1626;border:1px solid #1f4a66;font:400 18px "Russo One",sans-serif;color:#e2e8f0}
+.tl-bit.fcs{border-color:#fde047;color:#fde047;margin-left:6px}
+.tl-bit.ok,.tl-cell.ok{background:#0f2e1c;border-color:#22c55e;color:#86efac}
+.tl-bit.bad,.tl-cell.bad{background:#3a1215;border-color:#ef4444;color:#fca5a5}
+.tl-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tl-choice .btn48{font:400 24px "Russo One",sans-serif;margin:0}
+.tl-par{display:grid;grid-template-columns:repeat(4,52px);gap:6px;justify-content:center;margin:10px 0 6px}
+.tl-cell{height:52px;border-radius:10px;border:1px solid #1f4a66;background:#0b1626;color:#e2e8f0;font:400 20px "Russo One",sans-serif;cursor:pointer;touch-action:manipulation}
+.tl-cell:disabled{cursor:default}
+.tl-pb{height:52px;display:grid;place-items:center;border-radius:10px;border:1px dashed #a16207;color:#fde047;font:400 18px "Russo One",sans-serif}
