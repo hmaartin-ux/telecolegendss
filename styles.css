@@ -946,3 +946,20 @@ body.tl-focus #view{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #calc .c-basic-keys .clear,#calc .c-basic-keys .delete{background:#3a1823;color:#fecdd3}
 #calc .c-basic-keys .equals{grid-column:1/-1;background:linear-gradient(135deg,#0e7490,#2563eb);border-color:#38bdf8}
 @media(max-width:380px){#calc .c-basic-keys{gap:5px}#calc .c-basic-keys button{min-height:44px}}
+#calc .c-basic-keys .fraction{background:#102338;border-color:#38bdf8;color:#bae6fd;font-size:13px}
+#calc .cres.has-frac{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-height:42px}
+#calc .calc-fraction{display:inline-grid;grid-template-rows:auto 2px auto;justify-items:center;align-items:center;min-width:1.7em;padding:2px 4px;line-height:1.05;font-size:.86em;vertical-align:middle}
+#calc .calc-fraction-line{width:100%;height:2px;background:currentColor;border-radius:2px}
+#calc .c-exact{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#calc .calc-frac-toggle{min-height:28px;padding:3px 8px;border:1px solid #38bdf8;border-radius:8px;background:#102338;color:#bae6fd;font-size:11px;font-weight:800;touch-action:manipulation}
+#calc .c-edit.calc-natural-edit{display:block!important;position:relative;min-height:48px}
+#calc .c-edit.calc-natural-edit.calc-natural-has-button{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}
+#calc .c-entry.calc-natural-source{position:absolute;inset:0;width:100%;height:100%;min-height:48px;padding:0;border:0;background:transparent;color:transparent;caret-color:transparent;opacity:0;z-index:2;pointer-events:none}
+#calc .c-entry.calc-natural-source:focus{outline:none}
+#calc .calc-natural-expression{display:block;width:100%;min-height:48px;padding:10px 12px;overflow-x:auto;white-space:pre;overflow-wrap:normal;border:1px solid #475569;border-radius:12px;background:#070b16;color:#fff;font:600 18px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace}
+#calc .calc-entry-fraction{min-width:60px;border:1px solid #38bdf8;border-radius:10px;background:#102338;color:#bae6fd;font-size:12px;font-weight:800;touch-action:manipulation}
+#calc .calc-natural-expression.focused{border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.2)}
+#calc .calc-input-fraction{font-size:.92em;min-width:1.55em}
+#calc .calc-input-fraction .calc-fraction-part{min-height:.95em;padding:0 2px}
+#calc .calc-natural-expression.focused .calc-input-fraction .calc-fraction-part.active{border-radius:3px;background:rgba(34,211,238,.18);box-shadow:0 0 0 1px rgba(34,211,238,.45)}
+#calc .calc-natural-placeholder{color:#64748b}

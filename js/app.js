@@ -5754,12 +5754,12 @@ drawCalc=function(){
   }
   tabs.querySelector('.c-basic-tab').classList.toggle('on',basic)
  }
- if(!basic)return;
+ if(!basic){calcMountNaturalDisplay(c);return}
  const display=c&&c.querySelector('.cdisp');
  if(!c||!display)return;
  const angle=display.querySelector('.tl-angle-row');if(angle)angle.remove();
  const keys=c.querySelector('.ckeys'),note=[...c.querySelectorAll('.mut')].find(el=>el.textContent.includes('Los ángulos se interpretan'));
- if(note&&note.classList.contains('mut'))note.textContent='Modo Básica para cuentas rápidas; abre Científica para funciones, prefijos y ángulos.';
+ if(note&&note.classList.contains('mut'))note.textContent='Fracción: pulsa a b/c, escribe el numerador y vuelve a pulsar para el denominador.';
  if(keys)keys.remove();
  const tools=c.querySelector('.tl-calc-tools');if(tools)tools.remove();
  const keypad=document.createElement('div');keypad.className='c-basic-keys';
@@ -5772,9 +5772,105 @@ drawCalc=function(){
  ];
  keypad.innerHTML=buttons.map(([label,value,kind])=>`<button type="button" class="${kind||''}" ${value==='C'?'aria-label="Borrar todo"':''} ${value==='⌫'?'aria-label="Borrar el último carácter"':''} onclick="calcBasicPress('${value}')">${label}</button>`).join('');
  const equals=document.createElement('button');equals.type='button';equals.className='equals';equals.textContent='=';equals.onclick=()=>calcBasicPress('=');
- keypad.append(equals);display.insertAdjacentElement('afterend',keypad)
+ keypad.append(equals);display.insertAdjacentElement('afterend',keypad);calcMountNaturalDisplay(c,true)
 };
 cTab='basic';
+
+function calcNaturalExpression(raw,cursor){
+ const fractionPattern=/\(\s*([^()]*)\s*\)\s*\/\s*\(\s*([^()]*)\s*\)|(\([^()]*\)|(?:\d+(?:\.\d*)?|\.\d+)|[A-Za-z]+)\s*\/\s*(\([^()]*\)|(?:\d+(?:\.\d*)?|\.\d+)|[A-Za-z]+)/g;
+ let html='',last=0,m;
+ while((m=fractionPattern.exec(raw))){
+  html+=esc(raw.slice(last,m.index));
+  const top=m[1]===undefined?m[3]:m[1],bottom=m[2]===undefined?m[4]:m[2],slash=m.index+m[0].indexOf('/');
+  let topStart=m.index+((m[1]!==undefined||top.startsWith('('))?1:0),bottomStart=slash+1+((m[1]!==undefined||bottom.startsWith('('))?1:0);
+  while(/\s/.test(raw[topStart]||''))topStart++;
+  while(/\s/.test(raw[bottomStart]||''))bottomStart++;
+  const active=cursor<=slash?'top':'bottom';
+  html+=`<span class="calc-fraction calc-input-fraction"><span class="calc-fraction-part ${active==='top'?'active':''}" data-caret="${topStart}">${esc(top)}</span><span class="calc-fraction-line"></span><span class="calc-fraction-part ${active==='bottom'?'active':''}" data-caret="${bottomStart}">${esc(bottom)}</span></span>`;
+  last=fractionPattern.lastIndex
+ }
+ html+=esc(raw.slice(last));
+ return html||'<span class="calc-natural-placeholder">0</span>'
+}
+function calcUpdateNaturalDisplay(input,natural){
+ natural.innerHTML=calcNaturalExpression(input.value,input.selectionStart??input.value.length);
+ natural.classList.toggle('focused',document.activeElement===input)
+}
+function calcMountNaturalDisplay(calc,basic){
+ const input=calc&&calc.querySelector('#c-input');if(!input)return;
+ const edit=input.closest('.c-edit');if(!edit)return;
+ edit.classList.add('calc-natural-edit');
+ let natural=edit.querySelector('.calc-natural-expression');
+ if(!natural){
+  natural=document.createElement('div');natural.className='calc-natural-expression';natural.setAttribute('aria-hidden','true');
+  input.insertAdjacentElement('afterend',natural);
+  input.classList.add('calc-natural-source');
+  input.addEventListener('focus',()=>natural.classList.add('focused'));
+  input.addEventListener('blur',()=>natural.classList.remove('focused'));
+  natural.addEventListener('click',e=>{
+   const part=e.target.closest('.calc-fraction-part');input.focus();cJust=false;calcExpression=input.value;
+   const pos=part?Number(part.dataset.caret):input.value.length;
+   input.setSelectionRange(pos,pos);calcUpdateNaturalDisplay(input,natural)
+  })
+ }
+ if(basic&&!edit.querySelector('.calc-entry-fraction')){
+  const button=document.createElement('button');button.type='button';button.className='calc-entry-fraction';button.textContent='a b/c';button.title='Insertar una fracción';
+  button.onclick=cInsertFraction;natural.insertAdjacentElement('afterend',button);edit.classList.add('calc-natural-has-button')
+ }
+ calcUpdateNaturalDisplay(input,natural)
+}
+
+let calcFractionMode=true;
+const TL_cInsertTextNatural=cInsertText;
+cInsertText=function(text,caretOffset){
+ const input=$('#c-input');
+ if(input&&['+','-','*','/','^','%'].includes(text)){
+  const cursor=input.selectionStart??input.value.length;
+  if(input.value[cursor]===')'&&/\)\s*\/\s*\([^()]*$/.test(input.value.slice(0,cursor)))input.setSelectionRange(cursor+1,cursor+1)
+ }
+ return TL_cInsertTextNatural(text,caretOffset)
+};
+const TL_cInsertFractionNatural=cInsertFraction;
+cInsertFraction=function(){
+ const input=$('#c-input');if(!input)return;
+ if(cJust){input.value='';input.setSelectionRange(0,0);calcExpression='';cJust=false}
+ const cursor=input.selectionStart??input.value.length,next=input.value.indexOf(')/(',cursor);
+ if(next>=cursor){input.focus();input.setSelectionRange(next+3,next+3);return cUpd()}
+ TL_cInsertFractionNatural()
+};
+function calcToggleFractionMode(){calcFractionMode=!calcFractionMode;cUpd(cJust)}
+const TL_cUpdNaturalFraction=cUpd;
+cUpd=function(fin){
+ TL_cUpdNaturalFraction(fin);
+ const input=$('#c-input'),res=$('#c-res'),exact=$('#c-exact'),calc=$('#calc');
+ if(!res)return;
+ const natural=calc&&calc.querySelector('.calc-natural-expression');if(input&&natural)calcUpdateNaturalDisplay(input,natural);
+ res.classList.remove('has-frac');
+ let value=null;
+ if(input&&input.value.trim())try{value=calcParse(input.value)}catch(e){}
+ const rational=value&&value.r;
+ const valid=!!(value&&Number.isFinite(value.v)&&rational&&rational.d!==1n&&rational.n.toString().length<=18&&rational.d.toString().length<=18);
+ let toggle=calc&&calc.querySelector('.calc-frac-toggle');
+ if(!valid){if(toggle)toggle.remove();return}
+ const numerator=rational.n.toString(),denominator=rational.d.toString();
+ if(calcFractionMode){
+  const fraction=document.createElement('span');fraction.className='calc-fraction';fraction.setAttribute('role','img');fraction.setAttribute('aria-label',`fracción ${numerator} sobre ${denominator}`);
+  const top=document.createElement('span');top.textContent=numerator;
+  const bar=document.createElement('span');bar.className='calc-fraction-line';bar.setAttribute('aria-hidden','true');
+  const bottom=document.createElement('span');bottom.textContent=denominator;
+  fraction.append(top,bar,bottom);res.textContent='= ';res.appendChild(fraction);res.classList.add('has-frac');
+  if(exact)exact.textContent='≈ '+fmtN(value.v)
+ }else{
+  res.textContent='= '+fmtN(value.v);
+  if(exact)exact.textContent=`Fracción exacta: ${numerator}/${denominator}`
+ }
+ if(calc&&exact){
+  if(!toggle){toggle=document.createElement('button');toggle.type='button';toggle.className='calc-frac-toggle';toggle.onclick=calcToggleFractionMode;exact.insertAdjacentElement('afterend',toggle)}
+  toggle.textContent=calcFractionMode?'S⇔D · decimal':'S⇔D · fracción';
+  toggle.setAttribute('aria-label',calcFractionMode?'Mostrar resultado decimal':'Mostrar resultado como fracción');
+  toggle.title=toggle.getAttribute('aria-label')
+ }
+};
 
 /* ====== arranque ====== */
 load();init();
