@@ -932,3 +932,9 @@ body.tl-focus #view{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .tl-cell{height:52px;border-radius:10px;border:1px solid #1f4a66;background:#0b1626;color:#e2e8f0;font:400 20px "Russo One",sans-serif;cursor:pointer;touch-action:manipulation}
 .tl-cell:disabled{cursor:default}
 .tl-pb{height:52px;display:grid;place-items:center;border-radius:10px;border:1px dashed #a16207;color:#fde047;font:400 18px "Russo One",sans-serif}
+
+/* Keyboard and screen-reader polish */
+:where(button,a,[role="button"],input,textarea,select,summary):focus-visible{outline:3px solid #67e8f9;outline-offset:3px}
+.opt:focus-visible{border-color:#67e8f9;box-shadow:0 0 0 3px rgba(34,211,238,.3)}
+.key-hint{display:none}
+@media(hover:hover) and (pointer:fine){.key-hint{display:block;text-align:center;color:var(--mut);font-size:11px;margin:4px 0 8px}}

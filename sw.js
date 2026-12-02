@@ -1,6 +1,6 @@
 'use strict';
 
-const VERSION = '25';
+const VERSION = '26';
 const CACHE_NAME = 'telecom-legends-shell-v' + VERSION;
 const APP_FILES = [
   './',

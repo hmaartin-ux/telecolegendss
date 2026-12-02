@@ -5711,6 +5711,21 @@ VIEWS.home=(old=>function(){old();if(!V||S.nc.run)return;
   <button class="btn hm" onclick="go('flash')" style="--c:#0d9488"><span>🗂️</span><div><b>Tarjetas</b><small>Estudio rápido</small></div></button>`}
 })(VIEWS.home);
 
+const TL_drawQPolish=drawQ;
+drawQ=function(){
+ TL_drawQPolish();
+ const q=V.querySelector('.qtext');
+ if(q){q.setAttribute('role','heading');q.setAttribute('aria-level','2')}
+ const fb=$('#fb');
+ if(fb){fb.setAttribute('role','status');fb.setAttribute('aria-live','polite');fb.setAttribute('aria-atomic','true')}
+ if(fb&&M.mode!=='exam'){
+  const hint=document.createElement('p');
+  hint.className='key-hint';
+  hint.textContent='Atajos: 1–4 o A–D para responder · Intro para continuar';
+  fb.before(hint)
+ }
+};
+
 /* ====== arranque ====== */
 load();init();
 try{render()}catch(e){console.error('render failed',e);try{const v=document.getElementById('view');if(v)v.innerHTML='<div class=err>'+String(e&&e.message?e.message:e)+'</div>'}catch(_){};try{renderNav()}catch(_){}}
