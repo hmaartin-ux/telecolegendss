@@ -3693,8 +3693,8 @@ document.addEventListener('keydown',function(e){
  if(typing&&active===input&&!input.readOnly)return;
  if(e.key==='Enter'){e.preventDefault();cEq();return}
  if(typing&&active!==input)return;
- if(/^[0-9.,+\-*/^()]$/.test(e.key)){e.preventDefault();cInsertText(e.key===','?'.':e.key);return}
- if(e.key==='Backspace'){e.preventDefault();const i=$('#c-input');if(i){i.value=i.value.slice(0,-1);calcExpression=i.value;cUpd()}return}
+ if(/^[0-9.,+\-*/^()]$/.test(e.key)){e.preventDefault();calcBasicPress(e.key===','?'.':e.key);return}
+ if(e.key==='Backspace'){e.preventDefault();calcBasicPress('⌫');return}
  if(e.key==='='){e.preventDefault();cEq()}
 });
 
@@ -5725,6 +5725,56 @@ drawQ=function(){
   fb.before(hint)
  }
 };
+
+function calcBasicPress(value){
+ if(value==='C')return cPress(0,0);
+ if(value==='⌫')return cPress(0,1);
+ if(value==='=')return cEq();
+ const input=$('#c-input');if(!input)return;
+ if(cJust){
+  if(['+','-','*','/'].includes(value)){input.value='ans';input.setSelectionRange(3,3)}
+  else{input.value='';input.setSelectionRange(0,0)}
+  calcExpression=input.value;cJust=false
+ }
+ cInsertText(value)
+}
+const TL_drawCalcBasic=drawCalc;
+drawCalc=function(){
+ const basic=cTab==='basic';
+ if(basic)cTab='sci';
+ TL_drawCalcBasic();
+ const c=$('#calc'),tabs=c&&c.querySelector('.ctabs'),sci=tabs&&[...tabs.querySelectorAll('button')].find(b=>b.textContent.includes('Científica'));
+ if(!c||!tabs||!sci)return;
+ if(basic)cTab='basic';
+ if(tabs&&sci){
+  sci.classList.toggle('on',!basic&&cTab==='sci');
+  if(!tabs.querySelector('.c-basic-tab')){
+   const tab=document.createElement('button');tab.type='button';tab.className='c-basic-tab';tab.textContent='🧮 Básica';tab.onclick=()=>calcSelectTab('basic');
+   tabs.insertBefore(tab,sci)
+  }
+  tabs.querySelector('.c-basic-tab').classList.toggle('on',basic)
+ }
+ if(!basic)return;
+ const display=c&&c.querySelector('.cdisp');
+ if(!c||!display)return;
+ const angle=display.querySelector('.tl-angle-row');if(angle)angle.remove();
+ const keys=c.querySelector('.ckeys'),note=[...c.querySelectorAll('.mut')].find(el=>el.textContent.includes('Los ángulos se interpretan'));
+ if(note&&note.classList.contains('mut'))note.textContent='Modo Básica para cuentas rápidas; abre Científica para funciones, prefijos y ángulos.';
+ if(keys)keys.remove();
+ const tools=c.querySelector('.tl-calc-tools');if(tools)tools.remove();
+ const keypad=document.createElement('div');keypad.className='c-basic-keys';
+ const buttons=[
+  ['AC','C','clear'],['⌫','⌫','delete'],['(','('],[')',')'],
+  ['7','7'],['8','8'],['9','9'],['÷','/','operator'],
+  ['4','4'],['5','5'],['6','6'],['×','*','operator'],
+  ['1','1'],['2','2'],['3','3'],['−','-','operator'],
+  ['0','0'],['.','.'],['+','+','operator'],['ANS','ans','operator']
+ ];
+ keypad.innerHTML=buttons.map(([label,value,kind])=>`<button type="button" class="${kind||''}" ${value==='C'?'aria-label="Borrar todo"':''} ${value==='⌫'?'aria-label="Borrar el último carácter"':''} onclick="calcBasicPress('${value}')">${label}</button>`).join('');
+ const equals=document.createElement('button');equals.type='button';equals.className='equals';equals.textContent='=';equals.onclick=()=>calcBasicPress('=');
+ keypad.append(equals);display.insertAdjacentElement('afterend',keypad)
+};
+cTab='basic';
 
 /* ====== arranque ====== */
 load();init();

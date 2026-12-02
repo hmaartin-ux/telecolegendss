@@ -938,3 +938,11 @@ body.tl-focus #view{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .opt:focus-visible{border-color:#67e8f9;box-shadow:0 0 0 3px rgba(34,211,238,.3)}
 .key-hint{display:none}
 @media(hover:hover) and (pointer:fine){.key-hint{display:block;text-align:center;color:var(--mut);font-size:11px;margin:4px 0 8px}}
+
+#calc .c-basic-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}
+#calc .c-basic-keys button{min-height:48px;border:1px solid #334155;border-radius:12px;background:#1a2236;color:#f8fafc;font-size:19px;font-weight:800;touch-action:manipulation}
+#calc .c-basic-keys button:active{transform:scale(.97);filter:brightness(1.2)}
+#calc .c-basic-keys .operator{background:#26305a;color:#c4b5fd}
+#calc .c-basic-keys .clear,#calc .c-basic-keys .delete{background:#3a1823;color:#fecdd3}
+#calc .c-basic-keys .equals{grid-column:1/-1;background:linear-gradient(135deg,#0e7490,#2563eb);border-color:#38bdf8}
+@media(max-width:380px){#calc .c-basic-keys{gap:5px}#calc .c-basic-keys button{min-height:44px}}
