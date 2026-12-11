@@ -1,6 +1,6 @@
 'use strict';
 
-const VERSION = '29';
+const VERSION = '30';
 const CACHE_NAME = 'telecom-legends-shell-v' + VERSION;
 const APP_FILES = [
   './',
@@ -32,6 +32,7 @@ const APP_FILES = [
   './vendor/katex/fonts/KaTeX_Size4-Regular.woff2',
   './vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2',
   './Telecom_Legends_v9.html',
+  './Telecom_Legends_v10.html',
   './manifest.webmanifest',
   './telecom-legends-icon.svg',
   './apple-touch-icon.png'

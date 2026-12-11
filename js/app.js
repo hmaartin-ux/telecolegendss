@@ -5166,7 +5166,7 @@ if(run){const A=ASIG[run.a],L2=NC_LAYERS[run.layer];V.innerHTML=`<div class="ncp
   <button class="ncho" onclick="ncHero()">▶ ENTRAR AL SIGUIENTE NODO · JUGAR</button>
   <div class="ncmapw">${ncMapSVG(run)}</div><div class="mut sm" style="text-align:center">Toca un nodo brillante para ver su informe. 📘 Teoría: ruta segura · 🧮 Cálculo: más daño, más botín y cofre 🎁</div></div>
   <div class="ncpanel"><div class="rowb"><b>🧰 Rack activo</b><small class="mut">toca una ranura para cambiarla</small></div>${ncRackHTML()}</div>`;return}
-V.innerHTML=`<div class="nchero"><div class="ncscan"></div><small class="nclbl">TELECOM LEGENDS v19</small><h2>🛰️ Centro de Mando</h2><div class="hmtel"><div class="teli"><b>🎖️ ${L.e}</b><div class="mut">${L.n}</div></div><div class="teli"><b>🔥 ${streakNow()}</b><div class="mut">racha días</div></div><div class="teli"><b>🔬 ${N.cr}</b><div class="mut">créditos I+D</div></div><div class="teli"><b>🧩 ${N.fr}</b><div class="mut">fragmentos</div></div><div class="teli snd" onclick="toggleSound()">${S.sound?'🔊':'🔇'}</div></div></div>
+V.innerHTML=`<div class="nchero"><div class="ncscan"></div><small class="nclbl">TELECOM LEGENDS v10 · CONVOCATORIA REAL</small><h2>🛰️ Centro de Mando</h2><div class="hmtel"><div class="teli"><b>🎖️ ${L.e}</b><div class="mut">${L.n}</div></div><div class="teli"><b>🔥 ${streakNow()}</b><div class="mut">racha días</div></div><div class="teli"><b>🔬 ${N.cr}</b><div class="mut">créditos I+D</div></div><div class="teli"><b>🧩 ${N.fr}</b><div class="mut">fragmentos</div></div><div class="teli snd" onclick="toggleSound()">${S.sound?'🔊':'🔇'}</div></div></div>
 <div class="hmsct"><div class="rowb"><div><small class="nclbl">CENTRO DE MANDO</small><b>Despliegue de sectores</b></div><span class="hmbadge${run?' pulse':''}">${run?'SECTOR DESPLEGADO · continua':'Listo para desplegar'}</span></div><div class="mut sm">${run?`${ASIG[run.a].icon} ${esc(ASIG[run.a].name)} Nv ${run.tier} · ${Math.round(run.integ)}% integridad`:'Despliega un sector y lanza misiones de telemetría'}</div><button class="btn48 ncho" onclick="${run?'ncHero()':`ncDeploy('${daily}')`}">${run?'▶ ENTRAR AL SIGUIENTE NODO · JUGAR':'🛰️ DESPLEGAR SECTOR DEL DÍA'}</button></div>
 <div class="hmcontr"><div class="rowb"><b>📋 Guardias Diarias NOC</b><span class="mut">${doneN}/3 completadas${ctr.claimed?' · botín reclamado':''}</span></div>${ctr.list.map(c=>`<div class="hmc"><div><b style="font-size:12px">${esc(c.t)}</b><small class="mut">${c.p}/${c.g}</small></div><div class="hmbar"><em style="width:${c.p/c.g*100}%"></em></div><i>${c.p>=c.g?'✅':'›'}</i></div>`).join('')}${ctr.list.every(x=>x.p>=x.g)&&!ctr.claimed?`<button class="btn48 gold" onclick="ncClaimContracts()">🎁 RECLAMAR BOTÍN</button>`:ctr.claimed?`<div class="mut sm">🎁 Botín reclamado · vuelve mañana</div>`:`<div class="mut sm">Supera las 3 guardias para reclamar el botín</div>`}</div>
 <h3 style="margin:14px 0 8px">⚠️ Alerta Roja · Sector</h3>
@@ -5565,7 +5565,7 @@ mergeBank=(old=>function(){tlV19AddQuestions();return old()})(mergeBank);
    ===================================================================== */
 var ALRT_SEL=(typeof ALRT_SEL!=='undefined'&&ASIG[ALRT_SEL])?ALRT_SEL:'RST1';
 const NC_TITLES=[{id:'noc',n:'Ingeniero NOC'},{id:'combo',n:'Mente Imbatible'},{id:'arch',n:'Arquitecto de Red'},{id:'vel',n:'Velocista NOC'}];
-function ncBadges(){const N=S.nc,st=N.stats||{};const bestCombo=st.bestCombo||0;const recMax=Math.max(0,...Object.values(N.rec||{}));const allSec=ASIGS.every(a=>N.sec[a.id]&&N.sec[a.id].clears>0);
+function ncBadges(){const N=S.nc,st=N.stats||{};const bestCombo=st.bestCombo||0;const recMax=Math.max(0,...Object.values(N.rec||{}));const allSec=ASIGS.filter(a=>!a.v10).every(a=>N.sec[a.id]&&N.sec[a.id].clears>0);
  return [{id:'combo',e:'🧠',n:'Mente Imbatible',d:'10 aciertos seguidos',on:bestCombo>=10},{id:'arch',e:'🏛️',n:'Arquitecto de Red',d:'Conquista los 7 sectores',on:allSec},{id:'vel',e:'⚡',n:'Velocista NOC',d:'15 aciertos en Alerta Roja 60s',on:recMax>=15}]}
 function titleUnlocked(id){if(id==='noc')return true;const b=ncBadges().find(x=>x.id===id);return !!(b&&b.on)}
 function curTitle(){const id=(S.nc.title||'noc');return NC_TITLES.find(x=>x.id===id)||NC_TITLES[0]}
@@ -5590,7 +5590,7 @@ function shortcutsHTML(){const fails=failPool().length;return `<div class="ncpan
 const TL_v19_home=VIEWS.home;
 VIEWS.home=function(){TL_v19_home();if(!V)return;const run=S.nc.run;const hero=V.querySelector('.nchero');const extra=titleHTML()+badgesHTML()+synergyHTML();
  if(hero)hero.insertAdjacentHTML('beforeend',extra);else V.insertAdjacentHTML('afterbegin',extra);
- if(!run){const ctr=V.querySelector('.hmsct');const grid=`<div class="ncpanel"><div class="rowb"><b>🗺️ Los 7 Sectores</b><small class="mut">Despliega en 1 toque</small></div><div class="ncsecs">${sectorGridHTML()}</div></div>`;
+ if(!run){const ctr=V.querySelector('.hmsct');const grid=`<div class="ncpanel"><div class="rowb"><b>🗺️ Los ${ASIGS.length} Sectores</b><small class="mut">Despliega en 1 toque</small></div><div class="ncsecs">${sectorGridHTML()}</div></div>`;
   if(ctr)ctr.insertAdjacentHTML('afterend',grid);else V.insertAdjacentHTML('beforeend',grid);
   V.insertAdjacentHTML('beforeend',alertaSelectorHTML()+shortcutsHTML())}};
 
@@ -5871,6 +5871,807 @@ cUpd=function(fin){
   toggle.title=toggle.getAttribute('aria-label')
  }
 };
+
+/* =====================================================================
+   Telecom Legends v10 · Edición Convocatoria Real  (build v30)
+   - Asignaturas MIC (Microcontroladores) y PROG (Programación) con
+     mundos, jefes, cartas, compis (Chipy y Bucli) y banco de preguntas.
+   - Panel de exámenes con cuenta atrás, nota media estimada, semáforo
+     de preparación, recomendación diaria y avisos.
+   - Relación de Ejercicios (problemas paramétricos por apartados),
+     Convocatoria Oficial (penalización, dudosas, en blanco) y
+     Cuaderno de Fórmulas.
+   Todo se guarda en S.v10 dentro de la misma clave de localStorage,
+   así que las partidas anteriores siguen funcionando.
+   ===================================================================== */
+
+/* ---------- 1 · Asignaturas nuevas ---------- */
+ASIGS.push(
+ {id:'MIC',name:'Microcontroladores',full:'Microcontroladores',folder:'',color:'#9bd14b',icon:'🎛️',v10:1},
+ {id:'PROG',name:'Programación',full:'Programación (C++)',folder:'',color:'#f08a5d',icon:'⌨️',v10:1});
+ASIGS.forEach(a=>{ASIG[a.id]=a});
+Object.assign(BOSS,{MIC:'⏲️ El Watchdog Desbocado',PROG:'🌀 Segmentation Fault'});
+Object.assign(SYN_A,{MIC:'Registro bien configurado',PROG:'Compila sin warnings'});
+EMB.chip='<rect x="28" y="28" width="44" height="44" rx="4"/><path d="M38 28V14 M50 28V14 M62 28V14 M38 72V86 M50 72V86 M62 72V86 M28 38H14 M28 50H14 M28 62H14 M72 38H86 M72 50H86 M72 62H86"/><circle cx="38" cy="38" r="3"/>';
+Object.assign(EMBK,{MIC:'chip',PROG:'code'});
+Object.assign(NC_BOSS,{
+ MIC:{n:'Watchdog Desbocado',e:'⏲️',d:'Jefe de sector con fase 2. Si no lo derrotas a tiempo, reinicia tu racha.'},
+ PROG:{n:'Segmentation Fault',e:'🌀',d:'Jefe de sector con fase 2. Cada fallo es un acceso a memoria que no era tuya.'}});
+const MT1='T1 Arquitectura y GPIO',MT2='T2 Timers y PWM',MT3='T3 Interrupciones',MT4='T4 Conversión A/D',MT5='T5 Comunicación serie';
+const PT1='T1 Tipos, expresiones y control',PT2='T2 Funciones y paso de parámetros',PT3='T3 Arrays, cadenas y structs',PT4='T4 Punteros y memoria dinámica',PT5='T5 Recursividad y listas enlazadas';
+TL_THEME.MIC={t1:MT1,t2:MT2,t3:MT3,t4:MT4,t5:MT5};
+TL_THEME.PROG={t1:PT1,t2:PT2,t3:PT3,t4:PT4,t5:PT5};
+
+/* ---------- 2 · Compis: Chipy (MIC) y Bucli (PROG) ---------- */
+PETS.push(
+ {id:'chipy',n:'Chipy',a:'MIC',c:'#9bd14b',c2:'#4d7c0f',d:'Un microcontrolador de 8 patas que nunca olvida borrar el flag de su interrupción.'},
+ {id:'bucli',n:'Bucli',a:'PROG',c:'#f08a5d',c2:'#c2410c',d:'Un bucle con llaves que siempre encuentra su caso base.'});
+PETS.forEach(p=>{PET[p.id]=p});
+const TL_v10_petBody=petBody;
+petBody=function(p,st){
+ if(p.id==='chipy')return `<rect x="30" y="28" width="60" height="64" rx="8" fill="${p.c}"/><path d="M52 28 A8 8 0 0 0 68 28" fill="${p.c2}"/><g stroke="${p.c2}" stroke-width="4" stroke-linecap="round">${[40,52,64,76].map(y=>`<path d="M30 ${y} H20 M90 ${y} H100"/>`).join('')}</g><circle class="blinkled" cx="80" cy="84" r="3.5" fill="#fde047"/>${st>=1?'<text x="44" y="88" font-size="7" fill="#1a2e05" font-family="monospace">ISR</text>':''}`;
+ if(p.id==='bucli')return `<path d="M60 18 C86 18 98 38 96 60 C94 84 78 96 60 96 C42 96 26 84 24 60 C22 38 34 18 60 18 Z" fill="${p.c}"/><text x="18" y="70" font-size="22" fill="${p.c2}" font-family="monospace">{</text><text x="90" y="70" font-size="22" fill="${p.c2}" font-family="monospace">}</text>${st>=1?'<text x="60" y="90" font-size="8" text-anchor="middle" fill="#fff7ed" font-family="monospace">for(;;)</text>':''}`;
+ return TL_v10_petBody(p,st)};
+
+/* ---------- 3 · Cartas nuevas ---------- */
+BASE_CARDS.push(
+ C('mic_gpio','MIC','B','Puerto GPIO','🔌',[54,50,52,57],'Cada pin se configura como entrada, salida, función alternativa o analógico en el registro de modo.'),
+ C('mic_led','MIC','B','LED de depuración','💡',[50,56,48,55],'El primer programa de cualquier placa: GPIO como salida y ODR ^= (1<<n) para parpadear.'),
+ C('mic_btn','MIC','B','Pulsador con pull-up','🔘',[56,47,53,52],'Entrada con resistencia de pull-up: en reposo lee 1 y al pulsar lee 0. Ojo con los rebotes.'),
+ C('mic_tim','MIC','P','Timer de 16 bits','⏲️',[66,64,70,62],'$f=\\frac{f_{clk}}{(PSC+1)(ARR+1)}$. El prescaler divide el reloj y ARR fija el periodo.'),
+ C('mic_adc','MIC','P','ADC SAR de 12 bits','📶',[63,70,66,65],'1 LSB $=V_{ref}/2^{n}$. El tiempo de conversión suma muestreo y ciclos de conversión.'),
+ C('mic_uart','MIC','P','UART 8N1','🔁',[68,62,64,69],'Start + 8 datos + stop = 10 bits por byte: a 9600 baud salen 960 B/s como máximo.'),
+ C('mic_nvic','MIC','O','NVIC','🚨',[80,77,84,76],'Controlador de interrupciones anidadas: número de prioridad menor = más prioridad.'),
+ C('mic_dma','MIC','O','Controlador DMA','🚚',[76,84,78,80],'Mueve datos entre periférico y memoria sin ocupar la CPU.'),
+ C('mic_i_hoff','MIC','I','Ted Hoff','🧠',[93,91,95,90],'Arquitecto del Intel 4004, el primer microprocesador comercial.','freeze'),
+ C('mic_i_wilson','MIC','I','Sophie Wilson','🦾',[95,94,91,93],'Diseñó el juego de instrucciones ARM original.','double'),
+ C('prog_var','PROG','B','Variable local','📦',[52,55,50,54],'Vive en la pila y desaparece al salir de su ámbito.'),
+ C('prog_for','PROG','B','Bucle for','🔁',[57,49,54,51],'for (init; condición; incremento): cuenta bien las iteraciones antes de ejecutar.'),
+ C('prog_ref','PROG','B','Paso por referencia','🔗',[50,53,58,52],'int &x es un alias: lo que cambies dentro de la función cambia fuera.'),
+ C('prog_ptr','PROG','P','Puntero','👉',[70,64,66,63],'*p lee lo apuntado y &a da la dirección. int **pp apunta a un puntero.'),
+ C('prog_rec','PROG','P','Recursividad','🪆',[64,69,67,66],'Caso base + llamada que se acerca a él. Cada llamada ocupa un marco de pila.'),
+ C('prog_struct','PROG','P','struct','🧱',[62,66,71,64],'Agrupa campos. Con un puntero se accede con ->.'),
+ C('prog_new','PROG','O','new / delete','🧯',[82,76,79,81],'Cada new con su delete y cada new[] con su delete[]. Tras liberar, pon el puntero a nullptr.'),
+ C('prog_list','PROG','O','Lista enlazada','⛓️',[78,81,83,77],'struct Nodo { int dato; Nodo *sig; }; para liberar, guarda el siguiente antes del delete.'),
+ C('prog_i_stroustrup','PROG','I','Bjarne Stroustrup','🅲',[96,92,94,91],'Creó C++ a partir de C con clases.','shield'),
+ C('prog_i_hopper','PROG','I','Grace Hopper','🐞',[92,95,93,96],'Pionera de los compiladores; popularizó la palabra «bug».','skip'));
+
+/* ---------- 4 · Banco de preguntas MIC y PROG ---------- */
+const QV10=(asig,tema,dif,q,ops,sol)=>({asig,tema,dif,q,ops,ok:0,sol});
+const V10_QS=[
+ QV10('MIC',MT1,1,'En un microcontrolador, ¿qué registro se configura para que un pin GPIO funcione como salida?',['El registro de modo o dirección del puerto (MODER en STM32, GPIODIR en Tiva)','El registro de datos de entrada (IDR)','El contador de programa (PC)','El registro de estado del ADC'],'La dirección (entrada o salida) se fija en el registro de modo o dirección; después se escribe el valor en el registro de datos de salida.'),
+ QV10('MIC',MT1,1,'¿Qué diferencia principal hay entre una arquitectura Harvard y una Von Neumann?',['Harvard usa buses separados para instrucciones y datos','Harvard no tiene memoria de datos','Von Neumann usa dos buses de direcciones independientes','Harvard solo ejecuta instrucciones de 8 bits'],'Harvard permite leer una instrucción y un dato a la vez porque tienen buses distintos.'),
+ QV10('MIC',MT1,2,'Un pin configurado como entrada lee un pulsador conectado a GND. ¿Qué necesita?',['Una resistencia de pull-up (interna o externa)','Una resistencia de pull-down','Configurarlo en modo analógico','Activar la salida en drenador abierto'],'Sin pull-up la entrada queda flotante cuando el pulsador está abierto. Con pull-up lee 1 en reposo y 0 al pulsar.'),
+ QV10('MIC',MT1,2,'¿Qué hace la instrucción `GPIOA->ODR ^= (1<<5);`?',['Conmuta (invierte) el pin 5 del puerto A','Pone a 1 el pin 5','Pone a 0 el pin 5','Lee el pin 5'],'XOR con una máscara invierte solo los bits marcados.'),
+ QV10('MIC',MT1,3,'Si `REG = 0x00F0` y se ejecuta `REG &= ~(0x3<<4);`, ¿cuánto vale REG?',['0x00C0','0x00F3','0x0030','0x0000'],'0x3<<4 = 0x30. ~0x30 deja a 0 los bits 4 y 5: 0xF0 & ~0x30 = 0xC0.'),
+ QV10('MIC',MT1,3,'¿Por qué se declara `volatile` una variable compartida entre una ISR y el bucle principal?',['Para que el compilador no la optimice y la lea siempre de memoria','Para que se guarde en flash','Para que los accesos sean atómicos','Para que ocupe menos memoria'],'volatile impide que el compilador guarde la variable en un registro; no garantiza atomicidad.'),
+ QV10('MIC',MT1,2,'Un microcontrolador con bus de direcciones de 32 bits puede direccionar como máximo…',['4 GiB','64 KiB','1 MiB','16 MiB'],'$2^{32}$ bytes = 4 GiB.'),
+ QV10('MIC',MT1,4,'Para escribir el valor 2 en el campo de 2 bits que empieza en el bit 10, sin tocar el resto del registro, la operación correcta es…',['REG = (REG & ~(3u<<10)) | (2u<<10);','REG |= (2u<<10);','REG &= (2u<<10);','REG = 2u<<10;'],'Primero se limpia el campo con la máscara negada y después se escribe el valor desplazado. Solo con |= no se borra un 1 que ya estuviera.'),
+ QV10('MIC',MT2,1,'En un timer, ¿qué función tiene el prescaler?',['Dividir la frecuencia de reloj que llega al contador','Fijar el ciclo de trabajo','Elegir el pin de salida','Generar la interrupción del ADC'],'$f_{cnt}=\\frac{f_{clk}}{PSC+1}$'),
+ QV10('MIC',MT2,2,'Con $f_{clk}=16$ MHz, PSC = 15 y ARR = 999, ¿qué frecuencia tiene el evento de actualización?',['1 kHz','1,6 kHz','10 kHz','100 Hz'],'$f=\\frac{16\\cdot10^6}{16\\cdot1000}=1000$ Hz'),
+ QV10('MIC',MT2,2,'En PWM con ARR = 999, ¿qué valor de CCR da un ciclo de trabajo del 25 %?',['250','249','25','750'],'$D=\\frac{CCR}{ARR+1}\\Rightarrow CCR=0{,}25\\cdot1000=250$'),
+ QV10('MIC',MT2,3,'Un timer de 16 bits recibe 1 MHz (después del prescaler) y cuenta libremente. ¿Cada cuánto desborda?',['65,536 ms','65,535 s','16 ms','1 ms'],'$2^{16}$ cuentas × 1 µs = 65 536 µs = 65,536 ms'),
+ QV10('MIC',MT2,3,'La resolución de un PWM con ARR = 4095 es…',['12 bits','4095 bits','16 bits','11 bits'],'Resolución $=\\log_2(ARR+1)=\\log_2 4096=12$ bits'),
+ QV10('MIC',MT2,4,'Necesitas 50 Hz para un servo con $f_{clk}=72$ MHz y un timer de 16 bits. ¿Qué pareja (PSC, ARR) es válida?',['PSC = 71, ARR = 19999','PSC = 0, ARR = 1439999','PSC = 71, ARR = 20000','PSC = 7199, ARR = 1999'],'72 MHz/72 = 1 MHz y 1 MHz/20000 = 50 Hz. ARR = 1439999 no cabe en 16 bits y PSC = 7199 con ARR = 1999 da 5 Hz.'),
+ QV10('MIC',MT2,2,'En modo captura de entrada, el timer…',['Guarda el valor del contador cuando llega un flanco al pin','Genera una señal PWM','Reinicia el microcontrolador','Convierte una tensión en un número'],'Sirve para medir periodos o anchos de pulso: la diferencia entre dos capturas por el periodo de cuenta.'),
+ QV10('MIC',MT3,1,'¿Qué es una ISR?',['La rutina que se ejecuta al atender una interrupción','Un registro de estado del ADC','Una instrucción de salto incondicional','El vector de reset'],'Interrupt Service Routine: corta, sin esperas y borrando el flag que la provocó.'),
+ QV10('MIC',MT3,2,'En el NVIC de Cortex-M, un número de prioridad menor significa…',['Mayor prioridad','Menor prioridad','Que la interrupción está deshabilitada','Que no puede anidarse nunca'],'Prioridad 0 es la más urgente entre las configurables.'),
+ QV10('MIC',MT3,2,'¿Por qué hay que borrar el flag de interrupción pendiente dentro de la ISR?',['Para que la interrupción no vuelva a dispararse nada más salir','Para guardar el contexto','Para habilitar el reloj del periférico','Para reducir el consumo'],'Si el flag sigue activo, el NVIC vuelve a entrar en la ISR en bucle.'),
+ QV10('MIC',MT3,3,'Una ISR dura 200 ciclos en total a 50 MHz y se dispara a 20 kHz. ¿Qué carga de CPU supone?',['8 %','0,8 %','80 %','4 %'],'$\\frac{200}{50\\cdot10^6}=4\\,\\mu s$; $4\\,\\mu s\\cdot 20\\,000=0{,}08\\Rightarrow 8\\,\\%$'),
+ QV10('MIC',MT3,3,'La latencia de entrada en Cortex-M3/M4 es de 12 ciclos. A 48 MHz son…',['0,25 µs','4 µs','12 ns','2,5 µs'],'$\\frac{12}{48\\cdot10^6}=0{,}25\\,\\mu s$'),
+ QV10('MIC',MT3,2,'¿Qué es el polling, frente a las interrupciones?',['Consultar periódicamente un flag desde el bucle principal','Atender eventos por hardware sin consultar','Un modo de bajo consumo','Un tipo de DMA'],'El polling gasta CPU consultando; la interrupción avisa cuando ocurre el evento.'),
+ QV10('MIC',MT3,4,'El bucle principal lee una variable de 32 bits que una ISR modifica, en un micro de 8 bits. ¿Qué problema puede aparecer?',['Lectura no atómica: la ISR puede cambiarla a mitad de la lectura','Ninguno si es volatile','Un desbordamiento de pila seguro','El compilador la convierte en constante'],'volatile no garantiza atomicidad: copia la variable con las interrupciones deshabilitadas.'),
+ QV10('MIC',MT4,1,'Un ADC de 10 bits tiene…',['1024 niveles','10 niveles','512 niveles','2048 niveles'],'$2^{10}=1024$'),
+ QV10('MIC',MT4,2,'ADC de 12 bits con $V_{ref}=3{,}3$ V: ¿cuánto vale 1 LSB?',['0,806 mV','3,22 mV','0,8 V','1,22 mV'],'$\\frac{3{,}3}{4096}=0{,}806$ mV'),
+ QV10('MIC',MT4,2,'ADC de 10 bits, $V_{ref}=5$ V y $V_{in}=2$ V. ¿Qué código da (truncando)?',['409','410','819','204'],'$\\lfloor\\frac{2}{5}\\cdot1024\\rfloor=\\lfloor409{,}6\\rfloor=409$'),
+ QV10('MIC',MT4,3,'ADC de STM32 a 12 MHz con muestreo de 1,5 ciclos y 12,5 ciclos de conversión. ¿Tiempo de conversión?',['1,17 µs','1,04 µs','14 µs','0,12 µs'],'$\\frac{1{,}5+12{,}5}{12\\cdot10^6}=1{,}17\\,\\mu s$'),
+ QV10('MIC',MT4,3,'Para muestrear una señal de 4 kHz sin aliasing, la frecuencia de muestreo debe ser…',['Mayor que 8 kHz','Mayor que 4 kHz','Exactamente 4 kHz','Mayor que 2 kHz'],'Nyquist: $f_s>2f_{max}$'),
+ QV10('MIC',MT4,2,'¿Qué tipo de ADC es el más habitual en los microcontroladores?',['Aproximaciones sucesivas (SAR)','Flash','Sigma-delta de 24 bits','Doble rampa'],'El SAR equilibra velocidad, resolución y área.'),
+ QV10('MIC',MT4,4,'Un ADC de 12 bits con $V_{ref}=3{,}3$ V devuelve 2048. ¿Qué tensión de entrada corresponde?',['≈ 1,65 V','≈ 3,3 V','≈ 0,825 V','≈ 2,048 V'],'$V=\\frac{2048}{4096}\\cdot3{,}3=1{,}65$ V'),
+ QV10('MIC',MT5,1,'Una trama UART 8N1 tiene…',['1 bit de start, 8 de datos, sin paridad y 1 de stop','8 bits de start y 1 de stop','1 bit de start, 8 de datos y 2 de paridad','8 bits de datos y un reloj compartido'],'8N1: 8 datos, sin paridad (N), 1 stop, más el bit de start: 10 bits por byte.'),
+ QV10('MIC',MT5,2,'A 9600 baudios con 8N1, ¿cuántos bytes por segundo se envían como máximo?',['960 B/s','1200 B/s','9600 B/s','800 B/s'],'Cada byte ocupa 10 bits: 9600/10 = 960 B/s'),
+ QV10('MIC',MT5,2,'¿Qué bus usa las líneas SDA y SCL y direcciona a los esclavos?',['I²C','SPI','UART','CAN'],'I²C: dos hilos en drenador abierto y dirección de 7 bits.'),
+ QV10('MIC',MT5,2,'SPI es un bus…',['Síncrono, full-dúplex y con selección de esclavo por línea CS','Asíncrono con bit de start','Half-dúplex de 2 hilos con direcciones','Diferencial de un solo hilo'],'SCK, MOSI, MISO y CS.'),
+ QV10('MIC',MT5,3,'STM32 con sobremuestreo ×16, $f_{PCLK}=16$ MHz y 9600 baud. ¿Cuánto vale USARTDIV?',['104,17','1666,7','104','96'],'$USARTDIV=\\frac{16\\cdot10^6}{16\\cdot9600}=104{,}17$'),
+ QV10('MIC',MT5,3,'En I²C las líneas SDA y SCL son de drenador abierto, por eso necesitan…',['Resistencias de pull-up','Resistencias de pull-down','Condensadores en serie','Un oscilador externo'],'Los dispositivos solo tiran a 0; el 1 lo pone la resistencia de pull-up.'),
+ QV10('MIC',MT5,4,'Con USARTDIV = 104,1875 (mantisa 104 y fracción 3/16) y $f_{PCLK}=16$ MHz, ¿qué baudrate real se obtiene?',['≈ 9598 baud','9600 baud exactos','≈ 9615 baud','≈ 9500 baud'],'$\\frac{16\\cdot10^6}{16\\cdot104{,}1875}=9598{,}1$ baud (error −0,02 %)'),
+ QV10('PROG',PT1,1,'¿Qué imprime `cout << 7 / 2;` en C++?',['3','3.5','4','Error de compilación'],'División entera: se descarta la parte decimal.'),
+ QV10('PROG',PT1,1,'¿Cuánto vale `17 % 5`?',['2','3','3.4','5'],'17 = 3·5 + 2'),
+ QV10('PROG',PT1,2,'¿Cuántas veces se ejecuta el cuerpo de `for (int i = 0; i < 10; i += 3)`?',['4','3','10','5'],'i toma 0, 3, 6 y 9.'),
+ QV10('PROG',PT1,2,'Tras `int x = 5; int y = x++; int z = ++x;` ¿cuánto valen y y z?',['y = 5, z = 7','y = 6, z = 7','y = 5, z = 6','y = 6, z = 6'],'x++ devuelve el valor antiguo (5) y deja x = 6; ++x incrementa primero (7).'),
+ QV10('PROG',PT1,2,'¿Qué ocurre si olvidas el `break` en un `case` de un `switch`?',['La ejecución continúa en el siguiente case','Error de compilación','Se sale del switch igualmente','Se repite el mismo case'],'Es el «fall-through».'),
+ QV10('PROG',PT1,3,'¿Qué imprime?\n```cpp\ndouble d = 1 / 3;\ncout << d;\n```',['0','0.333333','1','Error de compilación'],'1/3 se calcula con enteros (0) y luego se convierte a double.'),
+ QV10('PROG',PT1,3,'¿Cuánto vale `!(a > 3) || b == 0` con a = 5 y b = 0?',['true','false','0','Error'],'!(true) es false, pero b == 0 es true: false || true = true.'),
+ QV10('PROG',PT2,1,'En `void f(int x)` el parámetro se pasa…',['Por valor: f trabaja con una copia','Por referencia','Por puntero','Como constante global'],'Cambiar x dentro de f no afecta al argumento.'),
+ QV10('PROG',PT2,2,'¿Qué imprime?\n```cpp\nvoid f(int a, int &b) { a = a + 1; b = b + a; }\nint main() { int x = 2, y = 3; f(x, y); cout << x << " " << y; }\n```',['2 6','3 6','2 5','3 5'],'a es una copia (vale 3 dentro); b es alias de y: y = 3 + 3 = 6. x no cambia.'),
+ QV10('PROG',PT2,2,'¿Para qué sirve pasar un `string` como `const string &s`?',['Evitar la copia y garantizar que no se modifica','Poder modificarlo dentro','Pasarlo por valor más rápido','Convertirlo en puntero nulo'],'Referencia constante: sin copia y de solo lectura.'),
+ QV10('PROG',PT2,3,'¿Qué imprime?\n```cpp\nvoid g(int *p) { *p = *p * 2; p = nullptr; }\nint main() { int v = 4; int *q = &v; g(q); cout << v << " " << (q != nullptr); }\n```',['8 1','8 0','4 1','Error de ejecución'],'g modifica v a través de *p; poner p a nullptr solo cambia la copia del puntero.'),
+ QV10('PROG',PT2,2,'¿Qué es la sobrecarga de funciones?',['Varias funciones con el mismo nombre y distinta lista de parámetros','Una función que se llama a sí misma','Una función con demasiados parámetros','Redefinir una función con la misma firma'],'El compilador elige según los tipos de los argumentos.'),
+ QV10('PROG',PT2,3,'¿Qué problema tiene devolver `int &` a una variable local?',['Referencia colgante: la variable deja de existir al salir','Ninguno','Una copia innecesaria','Siempre da error de compilación'],'Compila (como mucho con un warning) pero usar esa referencia es comportamiento indefinido.'),
+ QV10('PROG',PT2,4,'¿Qué imprime?\n```cpp\nvoid swap1(int a, int b) { int t = a; a = b; b = t; }\nvoid swap2(int &a, int &b) { int t = a; a = b; b = t; }\nint main() { int x = 1, y = 2; swap1(x, y); swap2(x, y); swap1(x, y); cout << x << y; }\n```',['21','12','Error','22'],'Solo swap2 intercambia de verdad (por referencia).'),
+ QV10('PROG',PT3,1,'En `int v[5];` ¿cuál es el índice del último elemento?',['4','5','0','6'],'Los índices van de 0 a n−1.'),
+ QV10('PROG',PT3,2,'¿Qué ocurre al acceder a `v[5]` en `int v[5]`?',['Comportamiento indefinido: acceso fuera de rango','Siempre da error de compilación','Devuelve 0','Accede a v[0]'],'C++ no comprueba límites en arrays nativos.'),
+ QV10('PROG',PT3,2,'¿Cuánto vale s?\n```cpp\nint v[] = {3, 1, 4, 1, 5}; int s = 0;\nfor (int i = 1; i < 5; i += 2) s += v[i];\n```',['2','9','5','4'],'i = 1 y 3: v[1] + v[3] = 1 + 1 = 2'),
+ QV10('PROG',PT3,2,'Con `struct Punto { int x, y; }; Punto p = {2, 3}; Punto *pp = &p;` ¿cómo se accede a y mediante pp?',['pp->y','pp.y','*pp.y','&pp->y'],'pp->y equivale a (*pp).y'),
+ QV10('PROG',PT3,3,'Con `string s = "telecom";` ¿qué devuelve `s.substr(2, 3)`?',['"lec"','"ele"','"lecom"','"le"'],'Desde la posición 2 (la l), 3 caracteres.'),
+ QV10('PROG',PT3,3,'Al pasar un array `int v[]` a una función, `sizeof(v)` dentro de la función devuelve…',['El tamaño de un puntero','El tamaño total del array','El número de elementos','0'],'El array decae a puntero al pasarlo: pasa también el tamaño como parámetro.'),
+ QV10('PROG',PT3,4,'¿Cuánto vale t?\n```cpp\nint m[3][3] = {{1,2,3},{4,5,6},{7,8,9}}; int t = 0;\nfor (int i = 0; i < 3; i++) t += m[i][2 - i];\n```',['15','12','18','9'],'Antidiagonal: 3 + 5 + 7 = 15'),
+ QV10('PROG',PT4,1,'Si `int a = 7; int *p = &a;` ¿qué es `*p`?',['El valor 7 (desreferencia)','La dirección de a','La dirección de p','Un error'],'*p accede a lo apuntado.'),
+ QV10('PROG',PT4,2,'¿Qué imprime?\n```cpp\nint a = 1, b = 2; int *p = &a; int **pp = &p;\n*pp = &b; **pp = 9; cout << a << b;\n```',['19','92','12','99'],'*pp = &b hace que p apunte a b; **pp = 9 escribe en b.'),
+ QV10('PROG',PT4,2,'¿Qué pareja es correcta?',['new[] se libera con delete[]','new se libera con free()','malloc se libera con delete','new[] se libera con delete'],'new ↔ delete, new[] ↔ delete[], malloc ↔ free.'),
+ QV10('PROG',PT4,3,'Tras `delete p;` el puntero p…',['Sigue guardando la dirección antigua (colgante) salvo que lo pongas a nullptr','Pasa a valer nullptr automáticamente','Deja de existir','Apunta a la siguiente posición libre'],'Por eso se recomienda p = nullptr; justo después.'),
+ QV10('PROG',PT4,3,'¿Qué imprime?\n```cpp\nint *v = new int[4];\nfor (int i = 0; i < 4; i++) *(v + i) = i * i;\ncout << v[3] - v[1];\n```',['8','9','2','3'],'v = {0, 1, 4, 9}: 9 − 1 = 8. Falta un delete[] v;'),
+ QV10('PROG',PT4,3,'¿Qué provoca una fuga de memoria?',['Perder el único puntero a un bloque reservado con new sin liberarlo','Usar delete dos veces','Declarar demasiadas variables locales','Usar referencias'],'El bloque queda reservado y ya no se puede liberar.'),
+ QV10('PROG',PT4,4,'¿Qué imprime?\n```cpp\nint x = 10; int *p = &x; int *&r = p;\nint y = 20; r = &y; *p += 5;\ncout << x << " " << y;\n```',['10 25','15 20','15 25','10 20'],'r es una referencia a p: r = &y hace que p apunte a y, y *p += 5 deja y = 25.'),
+ QV10('PROG',PT5,1,'Toda función recursiva correcta necesita…',['Un caso base que detenga la recursión','Un bucle while','Variables globales','Paso por referencia'],'Sin caso base alcanzable la pila se desborda.'),
+ QV10('PROG',PT5,2,'Con `int f(int n) { if (n == 0) return 0; return n + f(n - 1); }`, ¿cuánto vale f(4)?',['10','4','24','9'],'4 + 3 + 2 + 1 + 0 = 10'),
+ QV10('PROG',PT5,2,'Con la misma `f`, ¿cuántas llamadas en total hace `f(4)`, contando la primera?',['5','4','10','6'],'f(4), f(3), f(2), f(1) y f(0).'),
+ QV10('PROG',PT5,3,'Con `int g(int n) { if (n <= 1) return 1; return g(n / 2) + 1; }`, ¿cuánto vale g(16)?',['5','4','16','8'],'g(1) = 1, g(2) = 2, g(4) = 3, g(8) = 4, g(16) = 5'),
+ QV10('PROG',PT5,3,'Con `struct Nodo { int dato; Nodo *sig; };`, insertar v al principio de `lista` se hace con…',['Nodo *n = new Nodo{v, lista}; lista = n;','lista->sig = new Nodo{v, nullptr};','Nodo n{v, lista}; lista = &n;','delete lista; lista = new Nodo{v, nullptr};'],'El nodo debe estar en memoria dinámica; uno local desaparece al salir de la función.'),
+ QV10('PROG',PT5,3,'Para liberar una lista enlazada completa hay que…',['Recorrerla guardando el siguiente antes de hacer delete de cada nodo','Hacer delete solo del primer nodo','Poner la cabeza a nullptr','Hacer delete[] de la cabeza'],'while (l) { Nodo *s = l->sig; delete l; l = s; }'),
+ QV10('PROG',PT5,4,'¿Qué causa un desbordamiento de pila (stack overflow) en una función recursiva?',['Una recursión sin caso base alcanzable o demasiado profunda','Usar new dentro de la función','Devolver un int','Pasar parámetros por valor'],'Cada llamada apila un marco hasta agotar la pila.')
+];
+
+/* Generadores infinitos de preguntas tipo test para MIC y PROG */
+GENS.push(
+ {a:'MIC',t:MT2,d:2,c:1,f:()=>{const fc=pk([8,16,48,72,84]),P=pk([1,2,4,8,16,72,84]),A=pk([100,250,500,1000,2000]),f=fc*1e6/(P*A),F=v=>nf(v,2)+' Hz';return{q:`Timer con $f_{clk}=${fc}$ MHz, PSC = ${P-1} y ARR = ${A-1}. ¿Frecuencia de desbordamiento?`,ops:opsN(f,[f*10,f/10,fc*1e6/((P-1||1)*(A-1)),fc*1e6/(P*A*2)],F),sol:`$f=\\frac{f_{clk}}{(PSC+1)(ARR+1)}=\\frac{${fc}\\cdot10^6}{${P}\\cdot${A}}=${nf(f,2)}$ Hz\nRecuerda el +1 en PSC y ARR.`}}},
+ {a:'MIC',t:MT4,d:2,c:1,f:()=>{const n=pk([8,10,12,16]),vr=pk([3.3,5,2.5]),l=vr/2**n*1000,F=v=>nf(v,4)+' mV';return{q:`¿Cuánto vale 1 LSB en un ADC de ${n} bits con $V_{ref}=${nf(vr)}$ V?`,ops:opsN(l,[vr/(2**n-1)*1000*1.5,vr/2**(n-1)*1000,vr/n*1000,l/4],F),sol:`$LSB=\\frac{V_{ref}}{2^{n}}=\\frac{${nf(vr)}}{${2**n}}=${nf(l,4)}$ mV`}}},
+ {a:'MIC',t:MT5,d:2,c:1,f:()=>{const b=pk([4800,9600,19200,38400,57600,115200]),fr=pk([[10,'8N1'],[11,'8E1'],[11,'8N2']]),B=b/fr[0],F=v=>nf(v,1)+' B/s';return{q:`UART a ${b} baud con formato ${fr[1]}. ¿Bytes por segundo como máximo?`,ops:opsN(B,[b/8,b,b/9,b/12],F),sol:`Bits por trama: start + 8 datos${fr[1]==='8E1'?' + paridad':''} + ${fr[1]==='8N2'?'2 stop':'1 stop'} = ${fr[0]}\n$${b}/${fr[0]}=${nf(B,1)}$ B/s`}}},
+ {a:'MIC',t:MT3,d:3,c:1,f:()=>{const fc=pk([16,48,72,80,100]),cyc=pk([60,120,200,400]),fi=pk([1,5,10,20,50]),L=cyc/(fc*1e6)*fi*1e3*100,F=v=>nf(v,2)+' %';return{q:`Una ISR de ${cyc} ciclos (entrada y salida incluidas) a ${fc} MHz se dispara a ${fi} kHz. ¿Carga de CPU?`,ops:opsN(L,[L*10,L/10,L*2,cyc/fc],F),sol:`$t_{ISR}=\\frac{${cyc}}{${fc}\\cdot10^6}=${nf(cyc/fc,3)}\\,\\mu s$\n$carga=t_{ISR}\\cdot f_{int}=${nf(L,2)}\\,\\%$`}}},
+ {a:'PROG',t:PT4,d:3,f:()=>{const a=ri(1,9),b=ri(1,9),k=ri(2,5),m=ri(1,6);const A=a*k,B=b+m+A;return{q:`¿Qué imprime?\n\`\`\`cpp\nint a = ${a}, b = ${b};\nint *p = &a; int **pp = &p;\n*p *= ${k};\n*pp = &b;\n**pp += ${m} + a;\ncout << a << " " << b;\n\`\`\``,ops:opsS(`${A} ${B}`,[`${a} ${B}`,`${A} ${b+m+a}`,`${A} ${b}`,`${A+m} ${b}`]),sol:`*p *= ${k} → a = ${A}. *pp = &b → p apunta a b. **pp += ${m} + a → b = ${b} + ${m} + ${A} = ${B}.`}}},
+ {a:'PROG',t:PT5,d:2,f:()=>{const n=ri(3,7),k=ri(1,3);let v=0;for(let i=1;i<=n;i++)v+=k*i;return{q:`¿Cuánto vale \`f(${n})\`?\n\`\`\`cpp\nint f(int n) {\n  if (n == 0) return 0;\n  return ${k===1?'n':k+' * n'} + f(n - 1);\n}\n\`\`\``,ops:opsI(v,[v-k*n,v+k,n*k,v*2]),sol:`f(${n}) = ${k}·(${n}+…+1) = ${k}·${n*(n+1)/2} = ${v}. Hay ${n+1} llamadas.`}}},
+ {a:'PROG',t:PT1,d:2,f:()=>{const s=ri(0,3),e=ri(10,30),st=ri(2,5);let n=0;for(let i=s;i<e;i+=st)n++;return{q:`¿Cuántas veces se ejecuta el cuerpo de \`for (int i = ${s}; i < ${e}; i += ${st})\`?`,ops:opsI(n,[n+1,n-1,Math.floor((e-s)/st)+(n===Math.floor((e-s)/st)?1:0),e-s]),sol:`Iteraciones $=\\lceil\\frac{${e}-${s}}{${st}}\\rceil=${n}$`}}}
+);
+
+/* ---------- 5 · Estado v10 y migración ---------- */
+const V10_SCHEMA=1;
+const V10_DEFAULT_EXAMS=[
+ {id:'mic-proy',asig:'MIC',t:'Proyecto Microcontroladores — 3.ª especificaciones',d:'2026-12-18',h:'12:40'},
+ {id:'prog-m3',asig:'PROG',also:['PROG2'],t:'Entrega final y Prueba Módulo 3 Programación',d:'2027-01-07',d2:'2027-01-08',h:''},
+ {id:'mic-conv',asig:'MIC',t:'Convocatoria Oficial Microcontroladores',d:'2027-01-13',h:''}];
+function v10(){if(!S.v10||typeof S.v10!=='object')S.v10={};const X=S.v10;
+ if(!Array.isArray(X.exams))X.exams=V10_DEFAULT_EXAMS.map(e=>Object.assign({},e));
+ if(!Array.isArray(X.grades))X.grades=[];
+ ['last','rel','nb','dism','relN'].forEach(k=>{if(!X[k]||typeof X[k]!=='object')X[k]={}});
+ return X}
+function v10Migrate(){
+ const X0=S.v10;
+ if(!X0||!X0.schema){try{const raw=localStorage.getItem(LS);if(raw&&!localStorage.getItem(LS+'_pre_v10'))localStorage.setItem(LS+'_pre_v10',raw)}catch(e){console.warn('[v10] sin copia previa',e)}}
+ const X=v10();
+ if((X.schema||0)<1){
+  const ids=new Set(S.qs.map(q=>q.id));let n=0;
+  V10_QS.forEach(o=>{try{const q=normQ(o);if(!ids.has(q.id)){ids.add(q.id);S.qs.push(q);n++}}catch(e){console.error('[v10] pregunta no válida',e,o)}});
+  const P=petState();if(!P.own.chipy)P.own.chipy={xp:0,lv:1,hat:null};
+  ncEnsure();
+  X.schema=V10_SCHEMA;X.since=Date.now();
+  setTimeout(()=>celebrate('📅','Telecom Legends v10 · Convocatoria Real',`Tus partidas se conservan.<br>Novedades: panel de exámenes con cuenta atrás, nota media y semáforo de preparación, <b>Relación de Ejercicios</b>, <b>Convocatoria Oficial</b> con penalización y <b>Cuaderno de Fórmulas</b> (botón ƒ arriba).<br>+${n} preguntas de Microcontroladores y Programación, y <b>Chipy</b> ya está en Mis compis.`),900)}
+ save()}
+init=(old=>function(){const r=old.apply(this,arguments);try{v10Migrate()}catch(e){console.error('[v10] migración',e)}return r})(init);
+/* Si la cuota de localStorage se llena, la copia previa a v10 cede su sitio: nunca se deja de guardar la partida */
+save=function(){const raw=JSON.stringify(S);try{localStorage.setItem(LS,raw)}catch(e){try{localStorage.removeItem(LS+'_pre_v10');localStorage.setItem(LS,raw)}catch(e2){console.warn('[v10] no se pudo guardar',e2);if(!save.warned){save.warned=1;try{toast('⚠️ No queda espacio para guardar: exporta una copia en Más → Copia de seguridad')}catch(_){}}}}};
+
+/* ---------- 6 · Fechas de examen ---------- */
+const V10_DAY=864e5;
+function v10ExamAsigs(e){return [e.asig].concat(e.also||[]).filter(a=>ASIG[a])}
+function v10ExamStart(e){return new Date(`${e.d}T${e.h||'09:00'}:00`)}
+function v10ExamEnd(e){return e.d2?new Date(`${e.d2}T23:59:00`):new Date(v10ExamStart(e).getTime()+(e.h?3*36e5:15*36e5))}
+function v10Upcoming(){const now=Date.now();return v10().exams.filter(e=>e&&e.d&&ASIG[e.asig]&&v10ExamEnd(e).getTime()>now).sort((a,b)=>v10ExamStart(a)-v10ExamStart(b))}
+function v10Left(e){const ms=v10ExamStart(e).getTime()-Date.now();return {ms,days:ms/V10_DAY,live:ms<=0}}
+function v10Countdown(e,short){const L=v10Left(e);if(L.live)return e.d2?'En curso':'Hoy';const m=Math.floor(L.ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
+ if(short)return d>0?`${d}d ${h}h`:`${h}h ${String(mi).padStart(2,'0')}m`;
+ return d>0?`${d} d ${h} h`:`${h} h ${String(mi).padStart(2,'0')} min`}
+const V10_MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function v10DateLabel(e){const a=new Date(e.d+'T12:00:00');let s=`${a.getDate()}${e.d2?'–'+new Date(e.d2+'T12:00:00').getDate():''} ${V10_MES[a.getMonth()]} ${a.getFullYear()}`;return s+(e.h?` · ${e.h} h`:' · hora sin confirmar')}
+
+/* ---------- 7 · Nota media estimada ---------- */
+const V10_SRC={conv:{n:'Convocatoria Oficial',w:.45},rel:{n:'Relaciones',w:.35},sim:{n:'Simulacros',w:.2}};
+function v10Band(n){if(n==null)return {k:'none',n:'Sin datos'};return n<5?{k:'sus',n:'Suspenso'}:n<7?{k:'apr',n:'Aprobado'}:n<9?{k:'not',n:'Notable'}:{k:'sob',n:'Sobresaliente'}}
+function v10AddGrade(asig,src,nota){if(!ASIG[asig]||!isFinite(nota))return;const X=v10();X.grades.push({a:asig,s:src,n:Math.round(Math.max(0,Math.min(10,nota))*100)/100,t:Date.now()});if(X.grades.length>400)X.grades=X.grades.slice(-400)}
+function v10Acc(asigs){let c=0,w=0;S.qs.forEach(q=>{if(asigs.includes(q.asig)){const s=S.st[q.id];if(s){c+=s.c||0;w+=s.w||0}}});Object.entries(S.gst||{}).forEach(([k,v])=>{if(asigs.includes(k.split('|')[0])){c+=v.c||0;w+=v.w||0}});return {c,w,n:c+w,p:c+w?c/(c+w):null}}
+function v10Grade(asigs){asigs=[].concat(asigs);const G=v10().grades.filter(g=>asigs.includes(g.a));const by={};let sw=0,sv=0;
+ Object.keys(V10_SRC).forEach(k=>{const L=G.filter(g=>g.s===k).sort((a,b)=>b.t-a.t).slice(0,6);if(!L.length)return;let ww=0,vv=0;L.forEach((g,i)=>{const w=Math.pow(.82,i);ww+=w;vv+=w*g.n});by[k]={n:vv/ww,c:L.length};sw+=V10_SRC[k].w;sv+=V10_SRC[k].w*vv/ww});
+ if(sw)return {n:sv/sw,by,est:false};
+ const A=v10Acc(asigs);if(A.n>=10)return {n:A.p*10,by,est:true,acc:A};return null}
+function v10Global(){const vals=ASIGS.map(a=>v10Grade([a.id])).filter(Boolean);if(!vals.length)return null;return {n:vals.reduce((s,g)=>s+g.n,0)/vals.length,k:vals.length,est:vals.every(g=>g.est)}}
+const v10N=n=>n==null?'—':n.toFixed(1).replace('.',',');
+
+/* ---------- 8 · Preparación (semáforo) ---------- */
+function v10TemaInfo(asigs){const out=[];asigs.forEach(a=>temasOf(a).forEach(t=>{let c=0,w=0;S.qs.forEach(q=>{if(q.asig===a&&q.tk===t.tk){const s=S.st[q.id];if(s){c+=s.c||0;w+=s.w||0}}});const g=(S.gst||{})[a+'|'+t.tk];if(g){c+=g.c||0;w+=g.w||0}
+ out.push({a,tk:t.tk,name:t.name,c,w,n:c+w,p:c+w?c/(c+w):null,dom:(c+w>=8&&c/(c+w)>=.75)||(S.mast[a+'|'+t.tk]||0)>=1})}));return out}
+function v10Prep(e){const asigs=v10ExamAsigs(e),L=v10Left(e),G=v10Grade(asigs),T=v10TemaInfo(asigs);
+ const tot=T.length,touched=T.filter(t=>t.n>=3).length,dom=T.filter(t=>t.dom).length,cov=tot?touched/tot:0;
+ const rel=asigs.reduce((s,a)=>s+((v10().rel[a]||{}).ok||0),0);
+ const nota=G?G.n:null,days=L.days;
+ let k;
+ if(nota!=null&&nota>=7&&cov>=.75)k='ok';
+ else if((days<=7&&((nota??0)<5||cov<.5))||(days<=3&&(nota??0)<6)||(days<=15&&nota==null))k='crit';
+ else k='mid';
+ const score=Math.round(100*(.5*Math.min(1,(nota??0)/10)+.3*cov+.2*Math.min(1,rel/6)));
+ return {e,asigs,days,G,nota,T,tot,touched,dom,cov,rel,k,score,lbl:{ok:'Listo para convocatoria',mid:'En progreso · ajustado',crit:'Crítico · riesgo alto'}[k]}}
+function v10WeakTema(asigs){const T=v10TemaInfo(asigs);if(!T.length)return null;
+ const untouched=T.filter(t=>t.n<3);if(untouched.length)return untouched[0];
+ return T.slice().sort((a,b)=>(a.p??0)-(b.p??0))[0]}
+function v10Rec(){const ups=v10Upcoming();if(!ups.length)return null;
+ const P=ups.slice(0,4).map(v10Prep);const order={crit:0,mid:1,ok:2};P.sort((a,b)=>order[a.k]-order[b.k]||a.days-b.days);const p=P[0];
+ const a=p.e.asig,wt=v10WeakTema(p.asigs),g=v10RelFor(a,wt&&wt.tk);const d=Math.max(0,Math.ceil(p.days));
+ const relName=g?g.n:'una relación';
+ let txt=`Quedan ${d} día${d===1?'':'s'} para ${a}: haz 1 relación de ${relName} hoy`;
+ if(d<=7)txt+=' y una Convocatoria de 20 min';
+ return {p,txt,gen:g,tema:wt,days:d}}
+
+/* ---------- 9 · Seguimiento de práctica ---------- */
+function v10Touch(asig){if(!asig||!ASIG[asig])return;v10().last[asig]=Date.now()}
+answer=(old=>function(k){const before=M?M.res.length:0;const r=old.apply(this,arguments);try{if(M&&M.res.length>before){const it=M.qs[M.i],q=it&&it.q;if(q){v10Touch(q.asig);const last=M.res[M.res.length-1];if(last&&last.ok){v10Prog('ok:'+q.asig,1);if(M.mode==='fails'||M.mode==='review')v10Prog('fails',1)}}}}catch(e){console.error(e)}return r})(answer);
+if(typeof alertaAnswer==='function'){alertaAnswer=(old=>function(k){const r=old.apply(this,arguments);try{if(M&&M.asig)v10Touch(M.asig)}catch(e){}return r})(alertaAnswer)}
+endMatch=(old=>function(){const wasExam=!!(M&&M.mode==='exam'&&!M.ended);const r=old.apply(this,arguments);
+ try{if(wasExam&&M&&M.R){const by={};M.res.forEach(x=>{const q=findQ(x.id);if(!q)return;(by[q.asig]=by[q.asig]||{c:0,n:0}).n++;if(x.ok)by[q.asig].c++});
+  Object.entries(by).forEach(([a,v])=>{if(v.n>=3||M.asig===a)v10AddGrade(a,'sim',v.c/v.n*10)});save()}}catch(e){console.error(e)}return r})(endMatch);
+
+/* ---------- 10 · Avisos ---------- */
+function v10Alerts(){const out=[],now=Date.now(),X=v10();
+ v10Upcoming().forEach(e=>{const L=v10Left(e),d=Math.ceil(L.days);
+  if(L.days<=15){const lvl=L.days<=3?'crit':L.days<=7?'warn':'info';out.push({key:'ex:'+e.id+':'+(L.days<=3?3:L.days<=7?7:15),lvl,txt:L.live?`${e.asig} · ${e.t}: es hoy`:`Quedan ${d} día${d===1?'':'s'} para ${e.asig} · ${e.t}`,act:['Estudiar ahora',`v10StartRec('${e.asig}')`]})}
+  if(L.days<=15){v10ExamAsigs(e).slice(0,1).forEach(a=>{const t=X.last[a];if(!t||now-t>48*36e5)out.push({key:'idle:'+a,lvl:L.days<=7?'warn':'info',txt:t?`Llevas más de 48 h sin practicar ${ASIG[a].name} y el examen está cerca`:`Aún no has practicado ${ASIG[a].name} en esta versión`,act:['Practicar',`v10StartRec('${a}')`]})})}});
+ const f=failPool().length+(typeof mistakesPending==='function'?mistakesPending():0);
+ if(f>0)out.push({key:'fails',lvl:f>=15?'warn':'info',txt:`Tienes ${f} fallo${f===1?'':'s'} pendiente${f===1?'':'s'} de repasar`,act:['Repasar',"go('repaso')"]});
+ const seen=new Set();const ord={crit:0,warn:1,info:2};
+ return out.filter(a=>{if(seen.has(a.key))return false;seen.add(a.key);return X.dism[a.key]!==today()}).sort((a,b)=>ord[a.lvl]-ord[b.lvl])}
+function v10Dismiss(key){v10().dism[key]=today();save();render()}
+function v10AlertsHTML(max){const A=v10Alerts();if(!A.length)return '';const L=A.slice(0,max||A.length);
+ return `<div class="v10alerts" role="region" aria-label="Avisos de estudio">${L.map(a=>`<div class="v10al v10al-${a.lvl}"><span class="v10al-dot" aria-hidden="true"></span><p>${esc(a.txt)}</p><div class="v10al-act"><button class="v10btn-s" onclick="${a.act[1]}">${esc(a.act[0])}</button><button class="v10x" aria-label="Ocultar este aviso hasta mañana" onclick="v10Dismiss('${jsq(a.key)}')">✕</button></div></div>`).join('')}${A.length>L.length?`<button class="v10lnk" onclick="go('prep')">Ver ${A.length-L.length} aviso${A.length-L.length===1?'':'s'} más</button>`:''}</div>`}
+let V10_TOLD=new Set();
+function v10Nudge(){try{const A=v10Alerts().filter(a=>a.lvl!=='info');const a=A.find(x=>!V10_TOLD.has(x.key));if(!a)return;V10_TOLD.add(a.key);if(route==='convq')return;toast((a.lvl==='crit'?'⚠️ ':'📅 ')+a.txt);if(a.lvl==='crit')sfx('alarm')}catch(e){}}
+
+/* ---------- 11 · Misiones de convocatoria (diarias) ---------- */
+function v10WeakAsigs(){const ups=v10Upcoming();const P=ups.slice(0,4).map(v10Prep);const ord={crit:0,mid:1,ok:2};P.sort((a,b)=>ord[a.k]-ord[b.k]||a.days-b.days);
+ const list=P.map(p=>p.e.asig);ASIGS.map(a=>({a:a.id,g:v10Grade([a.id])})).filter(x=>x.g).sort((x,y)=>x.g.n-y.g.n).forEach(x=>list.push(x.a));
+ const out=[];list.forEach(a=>{if(!out.includes(a))out.push(a)});if(!out.length)out.push('MIC','PROG');return out}
+function v10EnsureMis(){const X=v10();if(X.mis&&X.mis.d===today())return X.mis;const W=v10WeakAsigs(),a=W[0],b=W[1]||W[0];
+ const list=[{k:'rel:'+a,t:`Resuelve 1 relación de ${ASIG[a].name}`,g:1,rw:120},{k:'ok:'+b,t:`Acierta 12 preguntas de ${ASIG[b].name}`,g:12,rw:80}];
+ const f=failPool().length;list.push(f>=5?{k:'fails',t:'Acierta 5 fallos pendientes en un repaso',g:5,rw:90}:pk([{k:'conv',t:'Termina 1 Convocatoria Oficial',g:1,rw:110},{k:'nb',t:'Marca 1 bloque del Cuaderno como dominado',g:1,rw:60}]));
+ X.mis={d:today(),list:list.map(m=>Object.assign({p:0,cl:false},m)),bonus:false};save();return X.mis}
+function v10Prog(k,v){const X=v10();if(!X.mis||X.mis.d!==today())v10EnsureMis();X.mis.list.forEach(m=>{if(m.cl||m.p>=m.g)return;if(m.k===k){m.p=Math.min(m.g,m.p+v);if(m.p>=m.g)setTimeout(()=>toast('🎯 Misión de convocatoria: '+m.t),600)}})}
+function v10ClaimMis(i){const X=v10(),m=X.mis&&X.mis.list[i];if(!m||m.cl||m.p<m.g)return;m.cl=true;S.coins+=m.rw;sfx('gold');toast(`+${m.rw} 🪙`);
+ if(!X.mis.bonus&&X.mis.list.every(x=>x.cl)){X.mis.bonus=true;S.inv.themed=(S.inv.themed||0)+1;celebrate('📅','¡Misiones de convocatoria completadas!','Te llevas un 📡 Sobre de Especialidad. Lo tienes en Sobres.')}save();render()}
+function v10MisHTML(){const M2=v10EnsureMis();return `<section class="v10panel"><header class="v10ph"><h3>Misiones de hoy</h3><small>Centradas en tus asignaturas más flojas</small></header><ul class="v10mis">${M2.list.map((m,i)=>`<li><div><b>${esc(m.t)}</b><div class="v10bar" role="progressbar" aria-valuemin="0" aria-valuemax="${m.g}" aria-valuenow="${m.p}"><i style="width:${m.p/m.g*100}%"></i></div><small>${m.p}/${m.g} · ${m.rw} 🪙</small></div>${m.cl?'<span class="v10tag ok">Cobrada</span>':`<button class="v10btn-s" ${m.p>=m.g?'':'disabled'} onclick="v10ClaimMis(${i})">Cobrar</button>`}</li>`).join('')}</ul><small class="v10mut">Completa las tres y ganas un Sobre de Especialidad.</small></section>`}
+
+/* ---------- 12 · Relación de Ejercicios: generadores paramétricos ---------- */
+/* Cada generador devuelve {ctx, parts:[{q,k,ans,tol,abs,unit,hint,steps,ops}]}
+   k: num (tolerancia relativa) · int · hex · ip · bits · ch (opciones) */
+const v10f=(x,d=3)=>nf(x,d);
+const v10mc=s=>String(s).replace(/\$\$[\s\S]+?\$\$|\$[^$]+\$/g,m=>m.replace(/(\d),(\d)/g,"$1{,}$2"));
+const v10hex=(v,w=4)=>'0x'+(v>>>0).toString(16).toUpperCase().padStart(w,'0');
+const v10ip=n=>[24,16,8,0].map(s=>(n>>>s)&255).join('.');
+function v10pickDistinct(n,f){const s=new Set();let k=0;while(s.size<n&&k<200){s.add(f());k++}return [...s]}
+const V10_REL=[
+/* ===== MIC ===== */
+{id:'mic_pwm',a:'MIC',tk:'T2',n:'PWM con timer de 16 bits',d:'Prescaler, ARR, CCR y resolución para una frecuencia exacta',f:()=>{
+ const fc=pk([16,48,72,80,84]),fp=pk([50,100,500,1000,2000,20000,25000]),N=fc*1e6/fp,Pmin=Math.ceil(N/65536);let P=Pmin;while(N%P)P++;const A=N/P,D=pk([10,20,25,40,50,75]),ccr=D/100*A,res=Math.log2(A);
+ return {ctx:`Un timer de 16 bits recibe $f_{clk}=${fc}$ MHz y debe generar una señal PWM de $f_{PWM}=${fp}$ Hz <b>exactos</b> en modo PWM 1 (cuenta ascendente). Se busca el <b>menor</b> prescaler posible, para tener la máxima resolución.\n$$f_{PWM}=\\frac{f_{clk}}{(PSC+1)(ARR+1)}$$`,parts:[
+  {q:'¿Cuántos ciclos de reloj tiene un periodo PWM? $N=f_{clk}/f_{PWM}$',k:'int',ans:N,hint:'Divide la frecuencia del reloj entre la del PWM.',steps:[`$N=\\frac{${fc}\\cdot10^6}{${fp}}=${N}$`]},
+  {q:'¿Qué valor se escribe en el registro PSC?',k:'int',ans:P-1,hint:'(PSC+1) debe ser al menos N/65536 y además dividir exactamente a N.',steps:[`$(PSC+1)_{min}=\\lceil\\frac{${N}}{65536}\\rceil=${Pmin}$`,P!==Pmin?`${Pmin} no divide a ${N}; el primer divisor válido es ${P}`:`${P} divide exactamente a ${N}`,`$PSC=${P}-1=${P-1}$`]},
+  {q:'¿Qué valor se escribe en ARR?',k:'int',ans:A-1,hint:'ARR + 1 = N / (PSC + 1)',steps:[`$ARR+1=\\frac{${N}}{${P}}=${A}\\Rightarrow ARR=${A-1}$`]},
+  {q:`¿Qué CCR da un ciclo de trabajo del ${D} %?`,k:'num',ans:ccr,abs:1,hint:'En PWM 1: D = CCR / (ARR + 1)',steps:[`$CCR=D\\cdot(ARR+1)=${D/100}\\cdot${A}=${v10f(ccr)}$`]},
+  {q:'Resolución efectiva del PWM (bits, con 2 decimales)',k:'num',ans:res,abs:.01,unit:'bits',hint:'Resolución = log₂(ARR + 1)',steps:[`$\\log_2(${A})=${v10f(res,2)}$ bits`]}]}}},
+{id:'mic_adc',a:'MIC',tk:'T4',n:'ADC: LSB, código y tiempo de conversión',d:'Resolución, cuantificación y frecuencia de muestreo máxima',f:()=>{
+ const n=pk([10,12]),vr=pk([3.3,5]),vin=Math.round(vr*(.1+Math.random()*.8)*100)/100,pc=pk([48,64,72,84]),pre=pk([2,4,6,8]),ts=pk([1.5,7.5,13.5,28.5,55.5]);
+ const lsb=vr/2**n*1000,code=Math.floor(vin/vr*2**n),fa=pc/pre,cyc=ts+n+.5,tc=cyc/fa,fs=1000/tc;
+ return {ctx:`ADC SAR de ${n} bits con $V_{ref}=${v10f(vr)}$ V. Su reloj sale de $f_{PCLK}=${pc}$ MHz con un divisor de ${pre}. El tiempo de muestreo es de ${v10f(ts)} ciclos y la conversión necesita $n+0{,}5$ ciclos más. Se mide $V_{in}=${v10f(vin,2)}$ V.`,parts:[
+  {q:'Tamaño de 1 LSB',k:'num',ans:lsb,tol:.005,unit:'mV',hint:'LSB = Vref / 2ⁿ',steps:[`$LSB=\\frac{${v10f(vr)}}{2^{${n}}}=${v10f(lsb,4)}$ mV`]},
+  {q:'Código digital que devuelve (truncando)',k:'num',ans:code,abs:1,hint:'código = ⌊Vin · 2ⁿ / Vref⌋',steps:[`$\\lfloor\\frac{${v10f(vin,2)}\\cdot${2**n}}{${v10f(vr)}}\\rfloor=${code}$`]},
+  {q:'Frecuencia de reloj del ADC',k:'num',ans:fa,tol:.005,unit:'MHz',hint:'f_ADC = f_PCLK / divisor',steps:[`$f_{ADC}=\\frac{${pc}}{${pre}}=${v10f(fa)}$ MHz`]},
+  {q:'Tiempo total de conversión',k:'num',ans:tc,tol:.01,unit:'µs',hint:`Ciclos totales = muestreo + n + 0,5 = ${v10f(cyc)}`,steps:[`$T_{conv}=\\frac{${v10f(ts)}+${n}+0{,}5}{${v10f(fa)}\\,\\text{MHz}}=${v10f(tc)}\\,\\mu s$`]},
+  {q:'Frecuencia de muestreo máxima',k:'num',ans:fs,tol:.01,unit:'kS/s',hint:'f_s = 1 / T_conv',steps:[`$f_s=\\frac{1}{${v10f(tc)}\\,\\mu s}=${v10f(fs,1)}$ kS/s`]}]}}},
+{id:'mic_uart',a:'MIC',tk:'T5',n:'UART: divisor de baudios y error',d:'USARTDIV, mantisa, fracción, baudrate real y error',f:()=>{
+ const fp=pk([8,16,36,42,48,72,84]),b=pk([9600,19200,38400,57600,115200]),div=fp*1e6/(16*b);let man=Math.floor(div),fr=Math.round((div-man)*16);if(fr===16){man++;fr=0}
+ const real=fp*1e6/(16*(man+fr/16)),err=(real-b)/b*100;
+ return {ctx:`Una USART con sobremuestreo ×16 recibe $f_{PCLK}=${fp}$ MHz y debe trabajar a ${b} baud con tramas 8N1.\n$$USARTDIV=\\frac{f_{PCLK}}{16\\cdot baud}\\qquad DIV\\_Fraction=\\text{round}(\\text{parte decimal}\\cdot16)$$`,parts:[
+  {q:'Valor de USARTDIV (3 decimales)',k:'num',ans:div,tol:.001,hint:'Divide f_PCLK entre 16 · baud',steps:[`$\\frac{${fp}\\cdot10^6}{16\\cdot${b}}=${v10f(div,4)}$`]},
+  {q:'DIV_Mantissa',k:'int',ans:man,hint:'Parte entera (si la fracción redondea a 16, suma 1)',steps:[`Parte entera: ${man}`]},
+  {q:'DIV_Fraction (0–15)',k:'int',ans:fr,hint:'Parte decimal × 16, redondeada',steps:[`$\\text{round}(${v10f(div-Math.floor(div),4)}\\cdot16)=${fr}$`]},
+  {q:'Baudrate real que se obtiene',k:'num',ans:real,tol:.0005,unit:'baud',hint:'baud = f_PCLK / (16 · (mantisa + fracción/16))',steps:[`$\\frac{${fp}\\cdot10^6}{16\\cdot(${man}+${fr}/16)}=${v10f(real,1)}$ baud`]},
+  {q:'Error relativo (%, con signo)',k:'num',ans:err,abs:.02,unit:'%',hint:'(real − deseado) / deseado · 100',steps:[`$\\frac{${v10f(real,1)}-${b}}{${b}}\\cdot100=${v10f(err,3)}\\,\\%$`,Math.abs(err)<2?'Menos del 2 %: la comunicación es fiable.':'Más del 2 %: riesgo de errores de trama.']},
+  {q:'Bytes por segundo como máximo con 8N1',k:'num',ans:b/10,tol:.001,unit:'B/s',hint:'8N1 = 10 bits por byte',steps:[`$${b}/10=${b/10}$ B/s`]}]}}},
+{id:'mic_bits',a:'MIC',tk:'T1',n:'Máscaras de bits en registros',d:'|=, &= ~, campos de varios bits y extracción',f:()=>{
+ let r=ri(0,0xffff);const r0=r,b1=ri(0,15);r=(r|(1<<b1))&0xffff;const r1=r;const w=pk([2,3]),m=(1<<w)-1,pos=ri(0,16-w);r=r&~(m<<pos)&0xffff;const r2=r;
+ const w2=pk([2,3]),m2=(1<<w2)-1,p2=ri(0,16-w2),v=ri(1,m2);r=((r&~(m2<<p2))|(v<<p2))&0xffff;const r3=r;const k=ri(0,12),ex=(r>>k)&0xF;
+ return {ctx:`Un registro de 16 bits vale inicialmente <code>REG = ${v10hex(r0)}</code>. Se ejecutan en orden:\n\`\`\`c\nREG |= (1u << ${b1});\nREG &= ~(0x${m.toString(16).toUpperCase()}u << ${pos});\nREG = (REG & ~(0x${m2.toString(16).toUpperCase()}u << ${p2})) | (${v}u << ${p2});\nx = (REG >> ${k}) & 0xF;\n\`\`\`\nResponde los registros en hexadecimal (por ejemplo 0x1A2B).`,parts:[
+  {q:'REG después de la primera línea',k:'hex',ans:r1,hint:`1u << ${b1} = ${v10hex(1<<b1)}; OR pone ese bit a 1`,steps:[`${v10hex(r0)} | ${v10hex(1<<b1)} = ${v10hex(r1)}`]},
+  {q:'REG después de la segunda línea',k:'hex',ans:r2,hint:`La máscara ${v10hex(m<<pos)} se niega y borra esos bits`,steps:[`~${v10hex(m<<pos)} = ${v10hex(~(m<<pos)&0xffff)}`,`${v10hex(r1)} & ${v10hex(~(m<<pos)&0xffff)} = ${v10hex(r2)}`]},
+  {q:'REG después de la tercera línea',k:'hex',ans:r3,hint:'Primero limpia el campo y después escribe el valor desplazado',steps:[`Limpieza: ${v10hex(r2&~(m2<<p2)&0xffff)}`,`Valor: ${v} << ${p2} = ${v10hex(v<<p2)}`,`Resultado: ${v10hex(r3)}`]},
+  {q:'Valor de x (en decimal)',k:'int',ans:ex,hint:`Desplaza ${k} bits a la derecha y quédate con los 4 bits bajos`,steps:[`${v10hex(r3)} >> ${k} = ${v10hex(r3>>k)}`,`& 0xF = ${ex}`]}]}}},
+{id:'mic_irq',a:'MIC',tk:'T3',n:'Latencia y carga de interrupciones',d:'Latencia, duración de la ISR, carga de CPU y frecuencia límite',f:()=>{
+ const fc=pk([16,48,72,84,100]),ex=pk([10,12]),isr=pk([40,80,150,250,400]),fi=pk([1,2,5,10,20,50]),lat=12/fc,tot=(12+isr+ex)/fc,load=tot*fi/10,fmax=1000/tot;
+ return {ctx:`Un Cortex-M a ${fc} MHz tarda 12 ciclos en entrar en una interrupción y ${ex} en salir. El cuerpo de la ISR ejecuta ${isr} ciclos. La interrupción llega periódicamente a ${fi} kHz.`,parts:[
+  {q:'Latencia de entrada',k:'num',ans:lat,tol:.01,unit:'µs',hint:'ciclos / f_clk',steps:[`$\\frac{12}{${fc}\\cdot10^6}=${v10f(lat,4)}\\,\\mu s$`]},
+  {q:'Tiempo total de cada interrupción (entrada + ISR + salida)',k:'num',ans:tot,tol:.01,unit:'µs',hint:`Suma ${12+isr+ex} ciclos`,steps:[`$\\frac{12+${isr}+${ex}}{${fc}}=${v10f(tot,4)}\\,\\mu s$`]},
+  {q:'Carga de CPU',k:'num',ans:load,tol:.01,unit:'%',hint:'carga = t_total · f_int',steps:[`$${v10f(tot,4)}\\,\\mu s\\cdot${fi}\\,\\text{kHz}=${v10f(load,3)}\\,\\%$`]},
+  {q:'Frecuencia de interrupción a la que la CPU se satura (100 %)',k:'num',ans:fmax,tol:.01,unit:'kHz',hint:'f_max = 1 / t_total',steps:[`$\\frac{1}{${v10f(tot,4)}\\,\\mu s}=${v10f(fmax,1)}$ kHz`]}]}}},
+/* ===== PROG ===== */
+{id:'prog_ptr',a:'PROG',also:['PROG2'],tk:'T4',n:'Traza de punteros dobles',d:'int *, int **, alias y desreferencias encadenadas',f:()=>{
+ const [A,B]=v10pickDistinct(2,()=>ri(1,9)),k=ri(2,4),m=ri(1,5),a1=A+k,b1=2*B,b2=b1-m,a2=b2+a1;
+ return {ctx:`Sigue la traza:\n\`\`\`cpp\nint a = ${A}, b = ${B};\nint *p = &a, *q = &b;\nint **pp = &p;\n*p += ${k};      // (1)\n*pp = q;         // (2)\n*p *= 2;         // (3)\nq = &a;          // (4)\n**pp -= ${m};      // (5)\n*q = *p + a;     // (6)\n\`\`\``,parts:[
+  {q:'Valor de a tras la línea (1)',k:'int',ans:a1,hint:'p apunta a a',steps:[`a = ${A} + ${k} = ${a1}`]},
+  {q:'¿A qué variable apunta p tras la línea (2)?',k:'ch',ops:['b','a','q','a nada (nullptr)'],ans:0,hint:'*pp es el propio p',steps:['*pp = q copia en p la dirección que guarda q: &b']},
+  {q:'Valor de b tras la línea (5)',k:'int',ans:b2,hint:'p sigue apuntando a b; cambiar q no cambia p',steps:[`(3) b = 2·${B} = ${b1}`,`(5) **pp es *p, es decir b: ${b1} − ${m} = ${b2}`]},
+  {q:'Valor final de a',k:'int',ans:a2,hint:'q apunta a a desde la línea (4)',steps:[`(6) *q = *p + a = ${b2} + ${a1} = ${a2}`]}]}}},
+{id:'prog_list',a:'PROG',also:['PROG2'],tk:'T5',n:'Lista enlazada con new y delete',d:'Insertar, eliminar, recorrer y fugas de memoria',f:()=>{
+ const n=pk([4,5]),v=v10pickDistinct(n,()=>ri(1,20)),w=ri(21,40),first=v[n-1],afterDel=v[n-2],sum=v.reduce((s,x)=>s+x,0)-first+w;
+ return {ctx:`\`\`\`cpp\nstruct Nodo { int dato; Nodo *sig; };\nNodo *lista = nullptr;\nfor (int x : {${v.join(', ')}})\n  lista = new Nodo{x, lista};          // (A)\nNodo *aux = lista;\nlista = lista->sig;\ndelete aux;                            // (B)\nNodo *p = lista;\nwhile (p->sig != nullptr) p = p->sig;\np->sig = new Nodo{${w}, nullptr};      // (C)\n\`\`\``,parts:[
+  {q:'Dato del primer nodo tras el bucle (A)',k:'int',ans:first,hint:'Cada new Nodo{x, lista} inserta al principio',steps:[`Orden tras (A): ${v.slice().reverse().join(' → ')}`]},
+  {q:'Dato del primer nodo tras (B)',k:'int',ans:afterDel,hint:'Se elimina la cabeza',steps:[`Se libera el ${first}; la cabeza pasa a ser ${afterDel}`]},
+  {q:'Número de nodos tras (C)',k:'int',ans:n,hint:`Había ${n}, se quitó uno y se añadió otro`,steps:[`${n} − 1 + 1 = ${n}`]},
+  {q:'Suma de todos los datos de la lista final',k:'int',ans:sum,hint:`Suma inicial menos ${first} más ${w}`,steps:[`${v.join(' + ')} − ${first} + ${w} = ${sum}`]},
+  {q:'Si al terminar solo se hace delete lista;, ¿cuántos nodos quedan sin liberar?',k:'int',ans:n-1,hint:'delete libera un único nodo',steps:[`Quedan ${n-1} nodos perdidos (fuga). Hay que recorrer la lista guardando sig antes de cada delete.`]}]}}},
+{id:'prog_rec',a:'PROG',also:['PROG2'],tk:'T5',n:'Traza de recursividad',d:'Valor devuelto, número de llamadas y profundidad de pila',f:()=>{
+ const B=ri(1,3),k=ri(2,3),m=ri(3,5);let fv=B;for(let i=2;i<=m;i++)fv=fv*k+i;const n=ri(4,7);const fib=[0,1];for(let i=2;i<=n;i++)fib[i]=fib[i-1]+fib[i-2];const C=[1,1];for(let i=2;i<=n;i++)C[i]=1+C[i-1]+C[i-2];
+ return {ctx:`\`\`\`cpp\nint f(int n) {\n  if (n <= 1) return ${B};\n  return f(n - 1) * ${k} + n;\n}\nint h(int n) {\n  if (n < 2) return n;\n  return h(n - 1) + h(n - 2);\n}\n\`\`\``,parts:[
+  {q:`Valor de f(${m})`,k:'int',ans:fv,hint:'Calcula desde el caso base hacia arriba',steps:(()=>{const s=[`f(1) = ${B}`];let x=B;for(let i=2;i<=m;i++){x=x*k+i;s.push(`f(${i}) = f(${i-1})·${k} + ${i} = ${x}`)}return s})()},
+  {q:`Llamadas totales a f al evaluar f(${m})`,k:'int',ans:m,hint:'Recursión lineal: una llamada por cada valor de n',steps:[`f(${m}), f(${m-1}), …, f(1): ${m} llamadas`]},
+  {q:`Valor de h(${n})`,k:'int',ans:fib[n],hint:'Es Fibonacci',steps:[`h = ${fib.slice(0,n+1).join(', ')}`]},
+  {q:`Llamadas totales a h al evaluar h(${n})`,k:'int',ans:C[n],hint:'C(n) = 1 + C(n−1) + C(n−2), con C(0) = C(1) = 1',steps:[`C = ${C.slice(0,n+1).join(', ')}`]},
+  {q:`Profundidad máxima de la pila (marcos de h a la vez) en h(${n})`,k:'int',ans:n,hint:'Sigue siempre la rama n − 1',steps:[`h(${n}) → h(${n-1}) → … → h(1): ${n} marcos`]}]}}},
+{id:'prog_ref',a:'PROG',also:['PROG2'],tk:'T2',n:'Paso por valor, referencia y puntero',d:'Qué cambia y qué no tras dos llamadas',f:()=>{
+ const X=ri(1,9),Y=ri(2,6),Z=ri(10,30),A=ri(1,5),Bm=ri(2,3);let a=X,b=Y,c=Z;b=b*Bm;c=c-(a+A);const b1=b,c1=c;const x2=b+A;c=c*Bm;a=a-x2;
+ return {ctx:`\`\`\`cpp\nvoid f(int x, int &y, int *z) {\n  x = x + ${A};\n  y = y * ${Bm};\n  *z = *z - x;\n  z = nullptr;\n}\nint main() {\n  int a = ${X}, b = ${Y}, c = ${Z};\n  f(a, b, &c);   // llamada 1\n  f(b, c, &a);   // llamada 2\n  cout << a << " " << b << " " << c;\n}\n\`\`\``,parts:[
+  {q:'Valor de b tras la llamada 1',k:'int',ans:b1,hint:'y es una referencia a b',steps:[`b = ${Y}·${Bm} = ${b1}`]},
+  {q:'Valor de c tras la llamada 1',k:'int',ans:c1,hint:'x es una copia de a más ' + A,steps:[`x = ${X} + ${A} = ${X+A}; c = ${Z} − ${X+A} = ${c1}`]},
+  {q:'Valor final de a',k:'int',ans:a,hint:'En la llamada 2, z apunta a a y x vale b + ' + A,steps:[`x = ${b1} + ${A} = ${x2}; a = ${X} − ${x2} = ${a}`]},
+  {q:'Valor final de b',k:'int',ans:b1,hint:'En la llamada 2, b se pasa por valor',steps:[`b no cambia: ${b1}`]},
+  {q:'Valor final de c',k:'int',ans:c,hint:'En la llamada 2, y es una referencia a c',steps:[`c = ${c1}·${Bm} = ${c}`]}]}}},
+{id:'prog_bug',a:'PROG',also:['PROG2'],tk:'T1',n:'Depuración: compilación, ejecución o lógica',d:'Localiza el fallo y clasifícalo',f:()=>{
+ const K=ri(3,9),T=['De compilación','De ejecución (comportamiento indefinido)','Lógico (compila y se ejecuta, pero el resultado es incorrecto)'];
+ const SN=[
+  {c:`1  int main() {\n2    int v[5];\n3    for (int i = 0; i <= 5; i++)\n4      v[i] = i * ${K};\n5    cout << v[0];\n6  }`,t:1,l:3,w:'i <= 5 escribe v[5], fuera del array'},
+  {c:`1  int *crear() {\n2    int x = ${K};\n3    return &x;\n4  }\n5  int main() { int *p = crear(); cout << *p; }`,t:1,l:3,w:'devuelve la dirección de una variable local: puntero colgante'},
+  {c:`1  int suma(int n) {\n2    if (n == 0) return 0\n3    return n + suma(n - 1);\n4  }`,t:0,l:2,w:'falta el punto y coma'},
+  {c:`1  double media(int a, int b) {\n2    return (a + b) / 2;\n3  }\n4  // media(${K}, ${K+1}) debería dar ${K},5`,t:2,l:2,w:'división entera: usa (a + b) / 2.0'},
+  {c:`1  int main() {\n2    int *p = new int[${K}];\n3    p[0] = 1;\n4    delete p;\n5  }`,t:1,l:4,w:'new[] se libera con delete[]'},
+  {c:`1  void inc(int x) { x++; }\n2  int main() {\n3    int a = ${K}; inc(a);\n4    cout << a;   // se esperaba ${K+1}\n5  }`,t:2,l:1,w:'paso por valor: debería ser int &x'},
+  {c:`1  int main() {\n2    const int n = ${K};\n3    n = n + 1;\n4    cout << n;\n5  }`,t:0,l:3,w:'no se puede modificar una constante'}];
+ const [s1,s2]=shuffle(SN).slice(0,2);
+ return {ctx:`Fragmento 1:\n\`\`\`cpp\n${s1.c}\n\`\`\`\nFragmento 2:\n\`\`\`cpp\n${s2.c}\n\`\`\``,parts:[
+  {q:'¿Qué tipo de error tiene el fragmento 1?',k:'ch',ops:T,ans:s1.t,hint:'¿Lo rechazaría el compilador?',steps:[`${T[s1.t]}: ${s1.w}`]},
+  {q:'¿En qué línea está el error del fragmento 1?',k:'int',ans:s1.l,hint:'Mira los números a la izquierda',steps:[`Línea ${s1.l}`]},
+  {q:'¿Qué tipo de error tiene el fragmento 2?',k:'ch',ops:T,ans:s2.t,hint:'¿Compila? ¿Hace lo que se espera?',steps:[`${T[s2.t]}: ${s2.w}`]},
+  {q:'¿En qué línea está el error del fragmento 2?',k:'int',ans:s2.l,hint:'Mira los números a la izquierda',steps:[`Línea ${s2.l}`]}]}}},
+/* ===== RST1 / RST2 ===== */
+{id:'rst_vlsm',a:'RST2',also:['RST1'],tk:'T2',n:'Subredes VLSM / CIDR',d:'Prefijos, direcciones de red, broadcast y espacio libre',f:()=>{
+ const X=ri(1,254),base=(192<<24|168<<16|X<<8)>>>0;const H=[ri(50,120),ri(20,60),ri(8,28),ri(2,6)].sort((a,b)=>b-a);
+ const blk=H.map(h=>2**Math.ceil(Math.log2(h+2))),pre=blk.map(b=>32-Math.log2(b));let off=0;const net=blk.map(b=>{const o=off;off+=b;return o});const free=256-off;
+ const names=['Ingeniería','Laboratorio','Dirección','Enlace WAN'];
+ return {ctx:`Tienes el bloque <b>192.168.${X}.0/24</b> y debes repartirlo con VLSM, asignando de mayor a menor y empezando en la dirección más baja:\n${H.map((h,i)=>`• ${names[i]}: ${h} hosts`).join('\n')}`,parts:[
+  {q:`Prefijo de la subred de ${names[0]}`,k:'int',ans:pre[0],hint:'Busca la menor potencia de 2 ≥ hosts + 2',steps:[`${H[0]} + 2 = ${H[0]+2} → bloque de ${blk[0]} direcciones → /${pre[0]}`]},
+  {q:`Dirección de red de ${names[1]}`,k:'ip',ans:v10ip(base+net[1]),hint:`Empieza justo después del bloque de ${names[0]} (${blk[0]} direcciones)`,steps:[`Bloque de ${blk[1]} (/${pre[1]}) en el desplazamiento ${net[1]}: ${v10ip(base+net[1])}/${pre[1]}`]},
+  {q:`Broadcast de ${names[0]}`,k:'ip',ans:v10ip(base+blk[0]-1),hint:'Red + tamaño de bloque − 1',steps:[`192.168.${X}.0 + ${blk[0]} − 1 = ${v10ip(base+blk[0]-1)}`]},
+  {q:`Primera IP utilizable de ${names[2]}`,k:'ip',ans:v10ip(base+net[2]+1),hint:'Dirección de red + 1',steps:[`Red de ${names[2]}: ${v10ip(base+net[2])}/${pre[2]} → primera útil ${v10ip(base+net[2]+1)}`]},
+  {q:'Direcciones que quedan libres en el /24',k:'int',ans:free,hint:'256 menos la suma de bloques',steps:[`256 − (${blk.join(' + ')}) = ${free}`]}]}}},
+{id:'rst_delay',a:'RST1',tk:'T1',n:'Retardo extremo a extremo',d:'Transmisión, propagación, colas y varios paquetes',f:()=>{
+ const L=pk([500,1000,1500]),R=pk([1,2,10,100]),N=ri(2,4),d=pk([10,50,200,1000]),q=pk([.5,1,2]),P=ri(3,6);
+ const tt=L*8/(R*1e6)*1e3,tp=d*1e3/2e8*1e3,tot=N*(tt+tp)+(N-1)*q,last=tot+(P-1)*tt;
+ return {ctx:`Un paquete de ${L} bytes atraviesa ${N} enlaces iguales de ${R} Mbit/s y ${d} km (velocidad de propagación $2\\cdot10^8$ m/s) con ${N-1} router${N-1===1?'':'s'} store-and-forward. Cada router añade ${v10f(q)} ms de cola. Ignora el procesado.`,parts:[
+  {q:'Tiempo de transmisión en un enlace',k:'num',ans:tt,tol:.005,unit:'ms',hint:'t_tx = L / R (¡bytes a bits!)',steps:[`$t_{tx}=\\frac{${L}\\cdot8}{${R}\\cdot10^6}=${v10f(tt,4)}$ ms`]},
+  {q:'Tiempo de propagación en un enlace',k:'num',ans:tp,tol:.005,unit:'ms',hint:'t_prop = d / v',steps:[`$t_{prop}=\\frac{${d}\\cdot10^3}{2\\cdot10^8}=${v10f(tp,4)}$ ms`]},
+  {q:'Retardo total extremo a extremo de un paquete',k:'num',ans:tot,tol:.005,unit:'ms',hint:'N·(t_tx + t_prop) + colas',steps:[`$${N}\\cdot(${v10f(tt,4)}+${v10f(tp,4)})+${N-1}\\cdot${v10f(q)}=${v10f(tot,4)}$ ms`]},
+  {q:`Si se envían ${P} paquetes seguidos, ¿cuándo llega el último?`,k:'num',ans:last,tol:.005,unit:'ms',hint:'Se solapan: cada paquete extra suma un t_tx',steps:[`$${v10f(tot,4)}+(${P}-1)\\cdot${v10f(tt,4)}=${v10f(last,4)}$ ms`]}]}}},
+{id:'rst_window',a:'RST2',tk:'T1',n:'Ventana deslizante: eficiencia',d:'Stop-and-Wait, Go-Back-N y Selective Repeat',f:()=>{
+ let R,d,L,a,v,k=0;do{R=pk([1,2,10,100]);d=pk([500,1000,3000,5000,36000]);L=pk([1000,4000,8000,12000]);v=d===36000?3e8:2e8;a=(d*1e3/v)/(L/(R*1e6));k++}while((a<1.5||a>400)&&k<40);
+ const sb=pk([3,4,5]),U1=1/(1+2*a)*100,Wmin=Math.ceil(1+2*a),Wg=2**sb-1,Ws=2**(sb-1),Ug=Math.min(1,Wg/(1+2*a))*100,thr=Math.min(1,Ws/(1+2*a))*R*1000;
+ return {ctx:`Enlace de ${R} Mbit/s y ${d} km (${d===36000?'satélite, $v=3\\cdot10^8$ m/s':'$v=2\\cdot10^8$ m/s'}). Tramas de ${L} bits, sin errores y ACK de duración despreciable. Números de secuencia de ${sb} bits.\n$$a=\\frac{t_{prop}}{t_{tx}}\\qquad U=\\min\\left(1,\\frac{W}{1+2a}\\right)$$`,parts:[
+  {q:'Valor de a (2 decimales)',k:'num',ans:a,tol:.005,hint:'t_prop / t_tx',steps:[`$t_{tx}=\\frac{${L}}{${R}\\cdot10^6}=${v10f(L/(R*1e3),4)}$ ms`,`$t_{prop}=${v10f(d*1e6/v,4)}$ ms`,`$a=${v10f(a,3)}$`]},
+  {q:'Eficiencia de Stop-and-Wait',k:'num',ans:U1,tol:.005,unit:'%',hint:'U = 1 / (1 + 2a)',steps:[`$U=\\frac{1}{1+2\\cdot${v10f(a,3)}}=${v10f(U1,3)}\\,\\%$`]},
+  {q:'Ventana mínima para aprovechar el 100 % del enlace',k:'int',ans:Wmin,hint:'W ≥ 1 + 2a, redondeando hacia arriba',steps:[`$\\lceil1+2a\\rceil=\\lceil${v10f(1+2*a,3)}\\rceil=${Wmin}$`]},
+  {q:'Eficiencia de Go-Back-N con la ventana máxima permitida',k:'num',ans:Ug,tol:.005,unit:'%',hint:`GBN: W ≤ 2^k − 1 = ${Wg}`,steps:[`$W=2^{${sb}}-1=${Wg}$`,`$U=\\min(1,\\frac{${Wg}}{${v10f(1+2*a,3)}})=${v10f(Ug,3)}\\,\\%$`]},
+  {q:'Throughput efectivo de Selective Repeat con su ventana máxima',k:'num',ans:thr,tol:.005,unit:'kbit/s',hint:`SR: W ≤ 2^(k−1) = ${Ws}`,steps:[`$W=2^{${sb-1}}=${Ws}$`,`$U=${v10f(Math.min(1,Ws/(1+2*a))*100,3)}\\,\\%\\Rightarrow ${v10f(thr,1)}$ kbit/s`]}]}}},
+{id:'rst_erlang',a:'RST1',tk:'T5',n:'Dimensionado con Erlang B y C',d:'Tráfico ofrecido, bloqueo, circuitos mínimos y espera',f:()=>{
+ const lam=pk([60,90,120,180,240,300]),h=pk([2,3,4,5]),A=lam*h/60,N=Math.ceil(A)+ri(1,4),B=erlangB(N,A)*100,tg=pk([1,2,5]);let Nm=1;while(erlangB(Nm,A)*100>tg)Nm++;const carried=A*(1-B/100),Pw=erlangC(N,A)*100;
+ return {ctx:`Una centralita recibe ${lam} llamadas/hora con una duración media de ${h} minutos.\n$$A=\\lambda\\cdot h\\qquad B(N,A)=\\frac{A\\,B(N-1,A)}{N+A\\,B(N-1,A)},\\;B(0,A)=1$$\nPuedes usar la calculadora de Erlang (Más → Calculadora).`,parts:[
+  {q:'Tráfico ofrecido',k:'num',ans:A,tol:.005,unit:'E',hint:'Pasa la duración a horas',steps:[`$A=${lam}\\cdot\\frac{${h}}{60}=${v10f(A,3)}$ E`]},
+  {q:`Probabilidad de bloqueo con ${N} circuitos (Erlang B)`,k:'num',ans:B,tol:.02,unit:'%',hint:'Aplica la recursión desde B(0) = 1',steps:[`$B(${N},${v10f(A,3)})=${v10f(B,3)}\\,\\%$`]},
+  {q:`Número mínimo de circuitos para que el bloqueo sea ≤ ${tg} %`,k:'int',ans:Nm,hint:'Sube N hasta que B ≤ objetivo',steps:[`$B(${Nm-1})=${v10f(erlangB(Nm-1,A)*100,3)}\\,\\%$ > ${tg} %`,`$B(${Nm})=${v10f(erlangB(Nm,A)*100,3)}\\,\\%$ ≤ ${tg} %`]},
+  {q:`Tráfico cursado con ${N} circuitos`,k:'num',ans:carried,tol:.01,unit:'E',hint:'A · (1 − B)',steps:[`$${v10f(A,3)}\\cdot(1-${v10f(B/100,5)})=${v10f(carried,3)}$ E`]},
+  {q:`Si las llamadas esperan en cola (Erlang C), probabilidad de esperar con ${N} servidores`,k:'num',ans:Pw,tol:.02,unit:'%',hint:'C = N·B / (N − A(1 − B))',steps:[`$C=\\frac{${N}\\cdot${v10f(B/100,5)}}{${N}-${v10f(A,3)}(1-${v10f(B/100,5)})}=${v10f(Pw,3)}\\,\\%$`]}]}}},
+{id:'rst_shannon',a:'RST1',tk:'T1',n:'Capacidad de canal: Shannon y Nyquist',d:'SNR, capacidad máxima y niveles de modulación',f:()=>{
+ const B=pk([3.1,4,20,200,1000]),dB=pk([10,20,25,30,40]),snr=10**(dB/10),C=B*Math.log2(1+snr),nb=Math.ceil(C/(2*B)),M=2**nb;
+ return {ctx:`Un canal tiene un ancho de banda de ${v10f(B)} kHz y una relación señal/ruido de ${dB} dB.\n$$C=B\\log_2(1+SNR)\\qquad C_{Nyquist}=2B\\log_2M$$`,parts:[
+  {q:'SNR en lineal',k:'num',ans:snr,tol:.005,hint:'SNR = 10^(dB/10)',steps:[`$10^{${dB}/10}=${v10f(snr,2)}$`]},
+  {q:'Capacidad de Shannon',k:'num',ans:C,tol:.005,unit:'kbit/s',hint:'C = B · log₂(1 + SNR)',steps:[`$${v10f(B)}\\cdot\\log_2(1+${v10f(snr,2)})=${v10f(C,2)}$ kbit/s`]},
+  {q:'Bits por símbolo necesarios para alcanzar esa capacidad (entero)',k:'int',ans:nb,hint:'n = ⌈C / (2B)⌉',steps:[`$\\lceil\\frac{${v10f(C,2)}}{2\\cdot${v10f(B)}}\\rceil=${nb}$`]},
+  {q:'Número de niveles M de la modulación',k:'int',ans:M,hint:'M = 2ⁿ',steps:[`$M=2^{${nb}}=${M}$`]}]}}},
+/* ===== ED1 / ED2 ===== */
+{id:'ed_timing',a:'ED1',also:['ED2'],tk:'T3',n:'Análisis temporal: camino crítico',d:'T mínimo, f máxima, holgura y comprobación de hold',f:()=>{
+ const tcq=pk([.5,.8,1,1.2]),tsu=pk([.3,.5,.8]),th=pk([.2,.3,.5]),paths=[ri(20,60)/10,ri(20,90)/10,ri(10,40)/10],tmax=Math.max(...paths),tmin=pk([.05,.1,.2,.4]),sk=pk([0,.2,.4]);
+ const T=tcq+tmax+tsu-sk,f=1000/T,fop=Math.floor(f*pk([.7,.8,.9])/5)*5||5,slack=1000/fop-T,hold=tcq+tmin-th-sk;
+ return {ctx:`Circuito síncrono con $t_{clk\\to Q}=${v10f(tcq)}$ ns, $t_{setup}=${v10f(tsu)}$ ns y $t_{hold}=${v10f(th)}$ ns. Entre registros hay tres caminos combinacionales de ${paths.map(x=>v10f(x)).join(', ')} ns; el camino más corto del circuito tarda ${v10f(tmin)} ns. El reloj llega al registro destino ${v10f(sk)} ns más tarde que al origen (skew positivo).\n$$T_{min}=t_{clk\\to Q}+t_{comb,max}+t_{setup}-t_{skew}$$`,parts:[
+  {q:'Periodo mínimo de reloj',k:'num',ans:T,tol:.005,unit:'ns',hint:'Usa el camino combinacional más lento',steps:[`$${v10f(tcq)}+${v10f(tmax)}+${v10f(tsu)}-${v10f(sk)}=${v10f(T,3)}$ ns`]},
+  {q:'Frecuencia máxima',k:'num',ans:f,tol:.005,unit:'MHz',hint:'f = 1 / T',steps:[`$\\frac{1000}{${v10f(T,3)}}=${v10f(f,2)}$ MHz`]},
+  {q:`Holgura de setup si el reloj va a ${fop} MHz`,k:'num',ans:slack,tol:.01,abs:.01,unit:'ns',hint:'Periodo real − T mínimo',steps:[`$\\frac{1000}{${fop}}-${v10f(T,3)}=${v10f(slack,3)}$ ns`]},
+  {q:'Margen de hold (ns, con signo)',k:'num',ans:hold,abs:.01,unit:'ns',hint:'t_clk→Q + t_comb,min − t_hold − t_skew',steps:[`$${v10f(tcq)}+${v10f(tmin)}-${v10f(th)}-${v10f(sk)}=${v10f(hold,3)}$ ns`]},
+  {q:'¿Se cumple la restricción de hold?',k:'ch',ops:['Sí','No'],ans:hold>=0?0:1,hint:'Debe ser ≥ 0',steps:[hold>=0?'Sí: el margen es positivo.':'No: el dato nuevo llega antes de que termine el hold. Se arregla con retardo en el camino corto.']}]}}},
+{id:'ed_div',a:'ED1',also:['ED2'],tk:'T3',n:'Divisores de frecuencia',d:'Módulo, biestables, cuenta terminal y cadenas de T',f:()=>{
+ const fin=pk([1,4,8,10,12,16,20,50]),N=pk([6,10,12,20,50,100,250,1000]),fout=fin*1e3/N,ff=Math.ceil(Math.log2(N)),kT=pk([3,4,5,8]),fT=fin*1e3/2**kT;
+ return {ctx:`Un reloj de ${fin} MHz se divide con un contador síncrono para obtener ${v10f(fout,3)} kHz.`,parts:[
+  {q:'Factor de división N',k:'int',ans:N,hint:'N = f_in / f_out',steps:[`$\\frac{${fin}\\cdot10^3}{${v10f(fout,3)}}=${N}$`]},
+  {q:'Número mínimo de biestables del contador',k:'int',ans:ff,hint:'⌈log₂ N⌉',steps:[`$\\lceil\\log_2 ${N}\\rceil=${ff}$`]},
+  {q:'Valor de cuenta terminal (el contador va de 0 a…)',k:'int',ans:N-1,hint:'Módulo N: 0 … N − 1',steps:[`Cuenta de 0 a ${N-1} y vuelve a 0`]},
+  {q:`Para una salida con 50 % de ciclo de trabajo se conmuta un biestable T cada N/2 cuentas. ¿Hasta qué valor cuenta ese contador?`,k:'int',ans:N/2-1,hint:'Módulo N/2',steps:[`N/2 = ${N/2} → cuenta de 0 a ${N/2-1}`]},
+  {q:`Frecuencia a la salida de una cadena de ${kT} biestables T conectados en cascada a ${fin} MHz`,k:'num',ans:fT,tol:.005,unit:'kHz',hint:'Cada biestable T divide entre 2',steps:[`$\\frac{${fin}\\cdot10^3}{2^{${kT}}}=${v10f(fT,4)}$ kHz`]}]}}},
+{id:'ed_fsm',a:'ED1',also:['ED2'],tk:'T3',n:'FSM: detector de secuencia',d:'Estados Moore y Mealy, codificación y simulación',f:()=>{
+ const L=pk([3,4,5]);let seq='1';for(let i=1;i<L;i++)seq+=ri(0,1);const len=pk([14,16,18]);let inp='';for(let i=0;i<len;i++)inp+=ri(0,1);const at=ri(0,len-L);inp=inp.slice(0,at)+seq+inp.slice(at+L);let cnt=0;for(let i=0;i+L<=len;i++)if(inp.slice(i,i+L)===seq)cnt++;
+ const mo=L+1,me=L,fb=Math.ceil(Math.log2(mo));
+ return {ctx:`Se diseña una máquina de estados que pone Z = 1 cada vez que detecta la secuencia <b>${seq}</b> en la entrada serie X, <b>con solapamiento</b>.`,parts:[
+  {q:'Número de estados de la versión Moore',k:'int',ans:mo,hint:'Uno por cada prefijo de la secuencia, incluido el vacío',steps:[`Prefijos de ${seq}: ${L} + el inicial = ${mo}`]},
+  {q:'Número de estados de la versión Mealy',k:'int',ans:me,hint:'Mealy da la salida en la transición',steps:[`${me} estados`]},
+  {q:'Biestables con codificación binaria (Moore)',k:'int',ans:fb,hint:'⌈log₂ estados⌉',steps:[`$\\lceil\\log_2 ${mo}\\rceil=${fb}$`]},
+  {q:'Biestables con codificación one-hot (Moore)',k:'int',ans:mo,hint:'Uno por estado',steps:[`${mo}`]},
+  {q:`¿Cuántas veces vale Z = 1 con la entrada X = ${inp}?`,k:'int',ans:cnt,hint:'Cuenta apariciones, también las que se solapan',steps:[`Apariciones de ${seq}: ${cnt}`]}]}}},
+{id:'ed_jk',a:'ED1',also:['ED2'],tk:'T3',n:'Biestables JK, T y D',d:'Ecuación característica y simulación flanco a flanco',f:()=>{
+ const q0=ri(0,1),JK=Array.from({length:6},()=>[ri(0,1),ri(0,1)]);let q=q0;const out=[];JK.forEach(([j,k])=>{q=j&&k?1-q:j?1:k?0:q;out.push(q)});
+ const t0=ri(0,1),Ts=Array.from({length:6},()=>ri(0,1));let t=t0;const outT=[];Ts.forEach(x=>{t=x?1-t:t;outT.push(t)});
+ return {ctx:`Un biestable JK parte de Q = ${q0} y recibe en flancos sucesivos (J,K) = ${JK.map(p=>'('+p.join(',')+')').join(' ')}.\nUn biestable T parte de Q = ${t0} y recibe T = ${Ts.join(' ')}.\n$$Q^{+}=J\\overline{Q}+\\overline{K}Q$$`,parts:[
+  {q:'Q del JK tras el primer flanco',k:'int',ans:out[0],hint:'(0,0) mantiene, (1,0) pone a 1, (0,1) pone a 0, (1,1) conmuta',steps:[`(${JK[0].join(',')}) con Q = ${q0} → ${out[0]}`]},
+  {q:'Secuencia completa de Q del JK (6 bits, p. ej. 011010)',k:'bits',ans:out.join(''),hint:'Aplica la tabla flanco a flanco',steps:[`Q: ${out.join(' ')}`]},
+  {q:'Secuencia de Q del biestable T (6 bits)',k:'bits',ans:outT.join(''),hint:'T = 1 conmuta, T = 0 mantiene',steps:[`Q: ${outT.join(' ')}`]},
+  {q:'Para construir un JK con un biestable D, la entrada D debe ser…',k:'ch',ops:['D = J·Q̄ + K̄·Q','D = J·Q + K·Q̄','D = J ⊕ K','D = J̄·Q + K·Q̄'],ans:0,hint:'Es la ecuación característica del JK',steps:['D = Q⁺ = J·Q̄ + K̄·Q']}]}}},
+/* ===== SYS / MAT3 ===== */
+{id:'sys_conv',a:'SYS',tk:'T2',n:'Convolución discreta',d:'Longitud, muestras de y[n] y propiedad de la suma',f:()=>{
+ const x=[ri(1,3),ri(-2,3),ri(-2,3)],h=pk([[ri(1,3),ri(-2,2)],[ri(1,2),ri(-2,2),ri(-1,2)]]);const y=Array(x.length+h.length-1).fill(0);x.forEach((a,i)=>h.forEach((b,j)=>{y[i+j]+=a*b}));const sx=x.reduce((a,b)=>a+b,0),sh=h.reduce((a,b)=>a+b,0);
+ const term=n=>x.map((a,i)=>[a,h[n-i]]).filter(p=>p[1]!==undefined).map(p=>`${p[0]}\\cdot${p[1]<0?'('+p[1]+')':p[1]}`).join('+');
+ return {ctx:`Sistema LTI discreto con $x[n]=\\{${x.join(',\\,')}\\}$ y $h[n]=\\{${h.join(',\\,')}\\}$, ambas empezando en $n=0$.\n$$y[n]=\\sum_k x[k]\\,h[n-k]$$`,parts:[
+  {q:'Longitud de y[n]',k:'int',ans:y.length,hint:'N_x + N_h − 1',steps:[`${x.length} + ${h.length} − 1 = ${y.length}`]},
+  {q:'y[0]',k:'int',ans:y[0],hint:'Solo contribuye k = 0',steps:[`$y[0]=${term(0)}=${y[0]}$`]},
+  {q:'y[1]',k:'int',ans:y[1],hint:'k = 0 y k = 1',steps:[`$y[1]=${term(1)}=${y[1]}$`]},
+  {q:'y[2]',k:'int',ans:y[2],hint:'Suma los productos cuyos índices suman 2',steps:[`$y[2]=${term(2)}=${y[2]}$`]},
+  {q:'Suma de todas las muestras de y[n]',k:'int',ans:sx*sh,hint:'Σy = Σx · Σh',steps:[`$${sx}\\cdot${sh}=${sx*sh}$`,`Comprobación: ${y.join(' + ')} = ${y.reduce((a,b)=>a+b,0)}`]}]}}},
+{id:'sys_first',a:'SYS',tk:'T4',n:'Sistema de primer orden y Bode',d:'Polo, estabilidad, ganancia en dB, fase y escalón',f:()=>{
+ const K=pk([2,5,10,20,50,100]),a=pk([2,5,10,20,100]),dc=20*Math.log10(K/a);
+ return {ctx:`$$H(s)=\\frac{${K}}{s+${a}}$$\nSistema causal.`,parts:[
+  {q:'Posición del polo (valor de s)',k:'num',ans:-a,abs:.001,hint:'Anula el denominador',steps:[`$s+${a}=0\\Rightarrow s=${-a}$`]},
+  {q:'¿Es estable BIBO?',k:'ch',ops:['Sí','No'],ans:0,hint:'Causal: polos con parte real negativa',steps:['El polo está en el semiplano izquierdo: estable.']},
+  {q:'Ganancia en continua',k:'num',ans:dc,abs:.02,unit:'dB',hint:'20·log₁₀|H(0)|',steps:[`$|H(0)|=\\frac{${K}}{${a}}=${v10f(K/a,3)}\\Rightarrow ${v10f(dc,2)}$ dB`]},
+  {q:`Módulo en ω = ${a} rad/s`,k:'num',ans:dc-10*Math.log10(2),abs:.03,unit:'dB',hint:'En la frecuencia de corte cae 3 dB',steps:[`$${v10f(dc,2)}-3{,}01=${v10f(dc-10*Math.log10(2),2)}$ dB`]},
+  {q:`Fase en ω = ${a} rad/s`,k:'num',ans:-45,abs:.5,unit:'°',hint:'−arctan(ω/a)',steps:['$-\\arctan(1)=-45°$']},
+  {q:'Valor final de la salida ante un escalón unitario',k:'num',ans:K/a,tol:.005,hint:'Teorema del valor final: H(0)',steps:[`$y(\\infty)=H(0)=${v10f(K/a,3)}$`]}]}}},
+{id:'sys_z',a:'SYS',tk:'T4',n:'Sistema discreto H(z)',d:'Polo, cero, estabilidad, ganancia DC y h[n]',f:()=>{
+ const a=pk([.5,-.5,.8,.25,1.25,-.9]);let b;do{b=pk([.5,1,2,-1,.25])}while(b===a);const H1=(1-b)/(1-a),h2=a*a-b*a;
+ return {ctx:`Sistema causal: $$H(z)=\\frac{1-${v10f(b)}\\,z^{-1}}{1-${a<0?'('+v10f(a)+')':v10f(a)}\\,z^{-1}}$$`,parts:[
+  {q:'Polo',k:'num',ans:a,abs:.001,hint:'Raíz del denominador en z',steps:[`$z=${v10f(a)}$`]},
+  {q:'Cero',k:'num',ans:b,abs:.001,hint:'Raíz del numerador en z',steps:[`$z=${v10f(b)}$`]},
+  {q:'¿Es estable BIBO?',k:'ch',ops:['Sí','No'],ans:Math.abs(a)<1?0:1,hint:'Causal: polos dentro del círculo unidad',steps:[Math.abs(a)<1?`|${v10f(a)}| < 1: estable`:`|${v10f(a)}| ≥ 1: inestable`]},
+  {q:'Ganancia en continua H(z = 1)',k:'num',ans:H1,abs:.001,tol:.005,hint:'Sustituye z = 1',steps:[`$\\frac{1-${v10f(b)}}{1-${v10f(a)}}=${v10f(H1,4)}$`]},
+  {q:'h[2]',k:'num',ans:h2,abs:.001,tol:.005,hint:'h[n] = aⁿu[n] − b·aⁿ⁻¹u[n−1]',steps:[`$h[2]=a^2-b\\,a=${v10f(a*a,4)}-${v10f(b*a,4)}=${v10f(h2,4)}$`]}]}}},
+{id:'sys_ode',a:'SYS',also:['MAT3'],tk:'T2',n:'EDO lineal de segundo orden',d:'Raíces características, constantes y estabilidad',f:()=>{
+ const [r1,r2]=v10pickDistinct(2,()=>pk([-5,-4,-3,-2,-1,1,2])).sort((x,y)=>x-y),p=-(r1+r2),q=r1*r2,y0=ri(1,4),v0=ri(-6,6),C2=(v0-r1*y0)/(r2-r1),C1=y0-C2,y1=C1*Math.exp(r1)+C2*Math.exp(r2);
+ const sg=x=>x<0?`- ${Math.abs(x)}`:`+ ${x}`;
+ return {ctx:`$$y''(t)\\,${sg(p)}\\,y'(t)\\,${sg(q)}\\,y(t)=0,\\qquad y(0)=${y0},\\;y'(0)=${v0}$$\nSolución: $y(t)=C_1e^{r_1t}+C_2e^{r_2t}$ con $r_1<r_2$.`,parts:[
+  {q:'Raíz r₁ (la menor)',k:'num',ans:r1,abs:.001,hint:`r² ${sg(p)}r ${sg(q)} = 0`,steps:[`$r^2${sg(p)}r${sg(q)}=(r-(${r1}))(r-(${r2}))$`]},
+  {q:'Raíz r₂ (la mayor)',k:'num',ans:r2,abs:.001,hint:'La otra raíz',steps:[`$r_2=${r2}$`]},
+  {q:'C₁',k:'num',ans:C1,abs:.001,tol:.005,hint:'C₁ + C₂ = y(0) y r₁C₁ + r₂C₂ = y\'(0)',steps:[`$C_2=\\frac{y'(0)-r_1y(0)}{r_2-r_1}=\\frac{${v0}-(${r1})(${y0})}{${r2-r1}}=${v10f(C2,4)}$`,`$C_1=${y0}-C_2=${v10f(C1,4)}$`]},
+  {q:'C₂',k:'num',ans:C2,abs:.001,tol:.005,hint:'Usa el resultado anterior',steps:[`$C_2=${v10f(C2,4)}$`]},
+  {q:'y(1)',k:'num',ans:y1,abs:.001,tol:.005,hint:'Sustituye t = 1',steps:[`$${v10f(C1,4)}e^{${r1}}+${v10f(C2,4)}e^{${r2}}=${v10f(y1,4)}$`]},
+  {q:'¿El sistema es asintóticamente estable?',k:'ch',ops:['Sí','No'],ans:r2<0?0:1,hint:'Todas las raíces con parte real negativa',steps:[r2<0?'Ambas raíces son negativas: estable.':`r₂ = ${r2} ≥ 0: no es asintóticamente estable.`]}]}}},
+{id:'mat_eig',a:'MAT3',also:['SYS'],tk:'T5',n:'Autovalores 2×2 y estabilidad',d:'Traza, determinante, autovalores y autovector',f:()=>{
+ const [l1,l2]=v10pickDistinct(2,()=>pk([-4,-3,-2,-1,1,2,3,4]));const P=pk([[[1,1],[1,2]],[[2,1],[1,1]],[[1,2],[1,3]],[[1,1],[2,3]],[[1,-1],[1,0]]]);const det=P[0][0]*P[1][1]-P[0][1]*P[1][0];
+ const Pi=[[P[1][1]/det,-P[0][1]/det],[-P[1][0]/det,P[0][0]/det]],D=[[l1,0],[0,l2]],mul=(X,Y)=>[[X[0][0]*Y[0][0]+X[0][1]*Y[1][0],X[0][0]*Y[0][1]+X[0][1]*Y[1][1]],[X[1][0]*Y[0][0]+X[1][1]*Y[1][0],X[1][0]*Y[0][1]+X[1][1]*Y[1][1]]];
+ const A=mul(mul(P,D),Pi).map(r=>r.map(v=>Math.round(v))),big=Math.max(l1,l2),sm=Math.min(l1,l2),ib=l1===big?0:1,mv=P[1][ib]/P[0][ib];const st=big<0?0:sm>0?1:2;
+ return {ctx:`$$A=\\begin{pmatrix}${A[0][0]}&${A[0][1]}\\\\${A[1][0]}&${A[1][1]}\\end{pmatrix}\\qquad \\dot{\\mathbf x}=A\\mathbf x$$\nLos autovalores son enteros.`,parts:[
+  {q:'Traza de A',k:'int',ans:l1+l2,hint:'Suma de la diagonal',steps:[`${A[0][0]} + ${A[1][1]} = ${l1+l2}`]},
+  {q:'Determinante de A',k:'int',ans:l1*l2,hint:'ad − bc',steps:[`${A[0][0]}·${A[1][1]} − ${A[0][1]}·${A[1][0]} = ${l1*l2}`]},
+  {q:'Autovalor mayor',k:'num',ans:big,abs:.001,hint:'λ² − tr·λ + det = 0',steps:[`$\\lambda^2-(${l1+l2})\\lambda+(${l1*l2})=0\\Rightarrow\\lambda=${sm},\\,${big}$`]},
+  {q:'Autovalor menor',k:'num',ans:sm,abs:.001,hint:'La otra raíz',steps:[`$\\lambda=${sm}$`]},
+  {q:`Si el autovector del autovalor mayor es (1, m), ¿cuánto vale m?`,k:'num',ans:mv,abs:.001,hint:'Resuelve (A − λI)v = 0 con v₁ = 1',steps:[`$(${A[0][0]}-${big})\\cdot1+${A[0][1]}\\,m=0\\Rightarrow m=${v10f(mv,4)}$`]},
+  {q:'Estabilidad del sistema',k:'ch',ops:['Asintóticamente estable','Inestable (nodo)','Inestable (punto de silla)'],ans:st,hint:'Mira el signo de los dos autovalores',steps:[st===0?'Ambos negativos: asintóticamente estable.':st===1?'Ambos positivos: nodo inestable.':'Signos opuestos: punto de silla, inestable.']}]}}}
+];
+const V10_RELID=Object.fromEntries(V10_REL.map(g=>[g.id,g]));
+function v10RelOf(a){return V10_REL.filter(g=>g.a===a||(g.also||[]).includes(a))}
+function v10RelFor(a,tk){const L=v10RelOf(a);if(!L.length)return null;const m=tk?L.filter(g=>g.tk===tk&&g.a===a).concat(L.filter(g=>g.tk===tk)):[];if(m.length)return m[0];const X=v10();return L.slice().sort((x,y)=>((X.relN[x.id]||0)-(X.relN[y.id]||0)))[0]}
+
+/* ---------- 13 · Relación: motor ---------- */
+let REL_SEL=null;
+function v10RelStart(id,asig){const g=V10_RELID[id];if(!g)return;let P=null;for(let k=0;k<5&&!P;k++){try{P=g.f()}catch(e){console.error('[v10] generador',id,e)}}
+ if(!P||!P.parts||!P.parts.length){toast('No se pudo generar el problema. Prueba otro.');return}
+ const X=v10();X.relCur={id,a:asig||g.a,P,st:P.parts.map(()=>({s:'open',t:0,h:0,v:''})),t0:Date.now(),done:false};save();go('relp')}
+function v10StartRec(a){const wt=v10WeakTema([a].concat(a==='PROG'?['PROG2']:[])),g=v10RelFor(a,wt&&wt.tk);if(g)v10RelStart(g.id,a);else go('rel')}
+function v10Parse(raw,k){let s=String(raw||'').trim();if(!s)return null;
+ if(k==='ip'){s=s.replace(/\s+/g,'').replace(/\/\d+$/,'');return /^\d{1,3}(\.\d{1,3}){3}$/.test(s)?s.split('.').map(n=>String(+n)).join('.'):null}
+ if(k==='bits'){s=s.replace(/[\s,]+/g,'');return /^[01]+$/.test(s)?s:null}
+ if(k==='hex'){s=s.replace(/[\s_]/g,'').toLowerCase();if(/^0x[0-9a-f]+$/.test(s))return parseInt(s,16);if(/^0b[01]+$/.test(s))return parseInt(s.slice(2),2);if(/^[0-9a-f]+h?$/.test(s))return parseInt(s.replace(/h$/,''),16);return null}
+ s=s.replace(/\s/g,'').replace(/[−–]/g,'-');
+ let v=Number(s.replace(',','.'));if(Number.isFinite(v))return v;
+ try{const r=calcParse(s);if(r&&Number.isFinite(r.v))return r.v}catch(e){}
+ return null}
+function v10Check(p,raw){const v=p.k==='ch'?raw:v10Parse(raw,p.k);if(v==null||(typeof v==='number'&&!Number.isFinite(v)))return null;
+ if(p.k==='ch')return +v===p.ans;if(p.k==='ip'||p.k==='bits')return v===p.ans;if(p.k==='int'||p.k==='hex')return Math.round(v)===p.ans&&Math.abs(v-p.ans)<1e-9;
+ const tol=Math.max(p.abs||1e-9,(p.tol==null?.01:p.tol)*Math.abs(p.ans));return Math.abs(v-p.ans)<=tol}
+function v10RelAns(i,raw){const X=v10(),R=X.relCur;if(!R||R.done)return;const p=R.P.parts[i],st=R.st[i];if(!p||st.s!=='open')return;
+ if(raw===undefined){const el=document.getElementById('v10in-'+i);raw=el?el.value:''}
+ const ok=v10Check(p,raw);if(ok===null){toast(p.k==='hex'?'Escribe un valor hexadecimal, por ejemplo 0x1A2B':p.k==='ip'?'Escribe una IP del tipo 192.168.1.0':p.k==='bits'?'Escribe solo ceros y unos':'Escribe un número (usa coma o punto para los decimales)');return}
+ st.t++;st.v=String(raw);v10Touch(R.a);
+ if(ok){st.s='ok';sfx('success',st.t===1&&!st.h?3:0);vib(10)}else{sfx('error');vib([40,30,40]);if(st.t>=3){st.s='rev';toast('Tres intentos: te muestro la resolución')}else toast(`No es correcto. Te quedan ${3-st.t} intento${3-st.t===1?'':'s'}. Puedes pedir una pista.`)}
+ v10RelMaybeEnd();save();render();setTimeout(()=>{const n=document.getElementById('v10in-'+(i+1))||document.querySelector(`[data-part="${i}"]`);if(n&&n.focus&&ok)n.focus()},60)}
+function v10RelHint(i){const R=v10().relCur;if(!R||R.done)return;const st=R.st[i];if(st.s!=='open')return;st.h=1;save();render()}
+function v10RelReveal(i){const R=v10().relCur;if(!R||R.done)return;const st=R.st[i];if(st.s!=='open')return;st.s='rev';v10RelMaybeEnd();save();render()}
+const v10PartScore=st=>st.s!=='ok'?0:st.t<=1&&!st.h?1:st.h?.6:.75;
+function v10RelMaybeEnd(){const X=v10(),R=X.relCur;if(!R||R.done||R.st.some(s=>s.s==='open'))return;R.done=true;
+ const sc=R.st.map(v10PartScore),nota=sc.reduce((a,b)=>a+b,0)/sc.length*10,clean=R.st.every(s=>s.s==='ok');
+ const coins=Math.round(sc.reduce((s,x)=>s+x*35,0))+(clean?60:0);S.coins+=coins;S.xp+=Math.round(nota*15);
+ let pack=false;if(clean&&nota>=6){S.inv.themed=(S.inv.themed||0)+1;pack=true}
+ const rel=X.rel[R.a]||(X.rel[R.a]={ok:0,n:0,best:0});rel.n++;if(clean)rel.ok++;rel.best=Math.max(rel.best||0,nota);X.relN[R.id]=(X.relN[R.id]||0)+1;
+ v10AddGrade(R.a,'rel',nota);v10Prog('rel:'+R.a,1);if(R.a==='PROG2')v10Prog('rel:PROG',1);trk('v10rel');
+ R.res={nota,coins,pack,clean};if(clean){confetti(70);sfx('lvl')}
+ setTimeout(()=>{toast(`Relación terminada · ${v10N(nota)}/10 · +${coins} 🪙${pack?' · 📡 Sobre de Especialidad':''}`);checkAch()},250)}
+function v10PartHTML(p,st,i,open){const lbl=String.fromCharCode(97+i)+')';const unit=p.unit?`<span class="v10unit">${esc(p.unit)}</span>`:'';
+ let body='';
+ if(st.s==='open'&&open){
+  if(p.k==='ch')body=`<div class="v10ops" role="group" aria-label="Opciones del apartado ${lbl}">${p.ops.map((o,k)=>`<button class="v10op" data-part="${i}" onclick="v10RelAns(${i},${k})">${esc(o)}</button>`).join('')}</div>`;
+  else body=`<form class="v10ans" onsubmit="event.preventDefault();v10RelAns(${i})"><label class="v10sr" for="v10in-${i}">Respuesta del apartado ${lbl}</label><input id="v10in-${i}" ${p.k==='ip'||p.k==='hex'||p.k==='bits'?'type="text" autocapitalize="off" spellcheck="false"':'type="text" inputmode="decimal"'} autocomplete="off" placeholder="${p.k==='hex'?'0x0000':p.k==='ip'?'192.168.0.0':p.k==='bits'?'010101':p.k==='int'?'entero':'valor'}">${unit}<button class="v10btn" type="submit">Comprobar</button></form>`;
+  body+=`<div class="v10prow">${st.h?`<p class="v10hint"><b>Pista:</b> ${esc(p.hint||'Revisa la fórmula del enunciado.')}</p>`:`<button class="v10btn-s" onclick="v10RelHint(${i})">Pista</button>`}<button class="v10btn-s ghost" onclick="v10RelReveal(${i})">Ver resolución</button>${st.t?`<small class="v10mut">Intento ${st.t} de 3</small>`:''}</div>`}
+ else if(st.s==='open')body='<p class="v10mut">Resuelve antes el apartado anterior.</p>';
+ else{const ansTxt=p.k==='ch'?p.ops[p.ans]:p.k==='hex'?v10hex(p.ans):p.k==='num'?v10f(p.ans,4):String(p.ans);
+  body=`<p class="v10res ${st.s==='ok'?'ok':'rev'}">${st.s==='ok'?'Correcto':'Resolución'} · <b>${esc(ansTxt)}${p.unit?' '+esc(p.unit):''}</b>${st.s==='ok'&&st.t>1?` <small>(${st.t} intentos)</small>`:''}</p><ol class="v10steps">${(p.steps||[]).map(s=>`<li>${esc(v10mc(s)).replace(/\n/g,'<br>')}</li>`).join('')}</ol>`}
+ return `<li class="v10part v10part-${st.s}${open&&st.s==='open'?' cur':''}"><div class="v10pq"><span class="v10plbl">${lbl}</span><div class="qtext sm">${fmt(v10mc(p.q))}</div></div>${body}</li>`}
+VIEWS.relp=function(){const X=v10(),R=X.relCur;if(!R){route='rel';return VIEWS.rel()}const g=V10_RELID[R.id]||{n:'Relación'},A=ASIG[R.a]||{name:R.a,color:'#888'};const P=R.P;
+ const first=R.st.findIndex(s=>s.s==='open'),done=R.st.filter(s=>s.s!=='open').length;
+ V.innerHTML=`<nav class="v10crumb"><button class="lnk" onclick="go('rel')">← Relación de Ejercicios</button></nav>
+ <header class="v10head" style="--c:${A.color}"><small class="v10kick">${esc(R.a)} · ${esc(g.tk||'')} · Relación</small><h2>${esc(g.n)}</h2><div class="v10bar" role="progressbar" aria-label="Apartados resueltos" aria-valuemin="0" aria-valuemax="${P.parts.length}" aria-valuenow="${done}"><i style="width:${done/P.parts.length*100}%"></i></div><small class="v10mut">${done}/${P.parts.length} apartados · encadenados: cada uno se abre al cerrar el anterior</small></header>
+ <section class="v10panel v10ctx"><div class="qtext">${fmt(v10mc(P.ctx)).replace(/&lt;(\/?)(b|code)&gt;/g,'<$1$2>')}</div></section>
+ <ol class="v10parts">${P.parts.map((p,i)=>v10PartHTML(p,R.st[i],i,i===first)).join('')}</ol>
+ ${R.done&&R.res?`<section class="v10panel v10done" aria-live="polite"><h3>Relación terminada</h3><div class="v10big">${v10N(R.res.nota)}<small>/10</small></div><p>${esc(v10Band(R.res.nota).n)} · +${R.res.coins} 🪙${R.res.pack?' · 📡 Sobre de Especialidad':''}</p><div class="v10row"><button class="v10btn" onclick="v10RelStart('${R.id}','${R.a}')">Otra igual con datos nuevos</button><button class="v10btn-s" onclick="go('rel')">Elegir otra</button></div></section>`:''}
+ <div class="v10row v10foot"><button class="v10btn-s" onclick="v10OpenNB('${R.a}')">ƒ Cuaderno de fórmulas</button><button class="v10btn-s" onclick="openCalc()">Calculadora</button></div>`;
+ mathTargets(V);V.querySelectorAll('.v10steps li,.v10ctx').forEach(math);
+ if(first>=0)setTimeout(()=>{const el=document.getElementById('v10in-'+first);if(el&&!('ontouchstart' in window))el.focus({preventScroll:true})},80)};
+VIEWS.rel=function(){const X=v10();const subs=ASIGS.filter(a=>v10RelOf(a.id).length);if(!REL_SEL||!subs.some(a=>a.id===REL_SEL)){const r=v10Rec();REL_SEL=r?r.p.e.asig:subs[0].id}
+ const A=ASIG[REL_SEL],L=v10RelOf(REL_SEL),rs=X.rel[REL_SEL]||{ok:0,n:0};
+ V.innerHTML=`<nav class="v10crumb"><button class="lnk" onclick="go('estudio')">← Estudio</button></nav>
+ <header class="v10head"><small class="v10kick">Boletín de problemas</small><h2>Relación de Ejercicios</h2><p class="v10mut">Problemas largos de nivel examen con apartados encadenados. Los datos cambian cada vez. Pista y resolución paso a paso en cada apartado.</p></header>
+ ${X.relCur&&!X.relCur.done?`<button class="v10resume" onclick="go('relp')"><span>Continuar</span><b>${esc((V10_RELID[X.relCur.id]||{}).n||'Relación')}</b><small>${X.relCur.st.filter(s=>s.s!=='open').length}/${X.relCur.st.length} apartados</small></button>`:''}
+ <div class="chips" role="group" aria-label="Asignatura">${subs.map(a=>chip(`${esc(a.id)}`,REL_SEL===a.id,`REL_SEL='${a.id}';render()`)).join('')}</div>
+ <section class="v10panel" style="--c:${A.color}"><header class="v10ph"><h3>${esc(A.full)}</h3><small>${rs.ok} resuelta${rs.ok===1?'':'s'} sin fallos · ${rs.n} intentada${rs.n===1?'':'s'}</small></header>
+ <ul class="v10rlist">${L.map(g=>`<li><div><b>${esc(g.n)}</b><small>${esc(g.tk)} · ${esc(g.d)}</small><small class="v10mut">Hechas: ${X.relN[g.id]||0}</small></div><button class="v10btn-s" onclick="v10RelStart('${g.id}','${REL_SEL}')">Empezar</button></li>`).join('')}</ul></section>`};
+
+/* ---------- 14 · Convocatoria Oficial ---------- */
+const CONV_CFG={asig:null,dur:20,pen:true};
+const CONV_N={20:12,45:25};
+let CONV_TMR=null;
+function v10ConvPool(a){return S.qs.filter(q=>(a==='ALL'||q.asig===a)&&Array.isArray(q.ops)&&q.ops.length>=2)}
+function v10ConvStart(){const a=CONV_CFG.asig||'ALL',pool=v10ConvPool(a);const want=CONV_N[CONV_CFG.dur]||12;if(pool.length<5){toast('Hacen falta al menos 5 preguntas de esta asignatura');return}
+ const n=Math.min(want,pool.length),plan={1:.2,2:.4,3:.3,4:.1},picked=[],used=new Set();
+ Object.entries(plan).forEach(([d,f])=>{shuffle(pool.filter(q=>q.dif===+d)).slice(0,Math.round(n*f)).forEach(q=>{if(!used.has(q.id)&&picked.length<n){used.add(q.id);picked.push(q)}})});
+ shuffle(pool).forEach(q=>{if(picked.length<n&&!used.has(q.id)){used.add(q.id);picked.push(q)}});
+ const qs=shuffle(picked);const X=v10();
+ X.conv={a,dur:CONV_CFG.dur,pen:CONV_CFG.pen,ids:qs.map(q=>q.id),ord:qs.map(q=>q.ops.length>2?shuffle(q.ops.map((_,k)=>k)):q.ops.map((_,k)=>k)),ans:qs.map(()=>-1),dbt:qs.map(()=>false),i:0,t0:Date.now(),end:Date.now()+CONV_CFG.dur*6e4,rev:false};
+ save();markPlayed();sfx('power');go('convq')}
+function v10ConvQ(k){const C=v10().conv;return C&&S.qs.find(q=>q.id===C.ids[k])}
+function v10ConvLeft(){const C=v10().conv;return C?Math.max(0,C.end-Date.now()):0}
+function v10ConvTick(){const C=v10().conv;if(!C||route!=='convq'){clearInterval(CONV_TMR);CONV_TMR=null;return}const ms=v10ConvLeft(),el=document.getElementById('cv-clock');
+ if(el){const s=Math.ceil(ms/1000);el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;el.classList.toggle('warn',s<=300);el.classList.toggle('crit',s<=60);if(s===300||s===60)sfx('alarm');if(s===300)toast('Quedan 5 minutos');}
+ if(ms<=0){clearInterval(CONV_TMR);CONV_TMR=null;toast('Tiempo agotado: se entrega el examen');v10ConvSubmit(true)}}
+function v10ConvSel(k){const C=v10().conv;if(!C)return;C.ans[C.i]=C.ans[C.i]===k?-1:k;sfx('click');save();v10ConvPaint()}
+function v10ConvBlank(){const C=v10().conv;if(!C)return;C.ans[C.i]=-1;save();v10ConvPaint();toast('Pregunta en blanco: no suma ni resta')}
+function v10ConvDoubt(){const C=v10().conv;if(!C)return;C.dbt[C.i]=!C.dbt[C.i];save();v10ConvPaint()}
+function v10ConvGo(i){const C=v10().conv;if(!C)return;C.i=Math.max(0,Math.min(C.ids.length-1,i));C.rev=false;save();VIEWS.convq();window.scrollTo(0,0)}
+function v10ConvReview(){const C=v10().conv;if(!C)return;C.rev=true;save();VIEWS.convq();window.scrollTo(0,0)}
+function v10ConvPaint(){const C=v10().conv;if(!C)return;document.querySelectorAll('.cv-op').forEach(b=>{const on=+b.dataset.k===C.ans[C.i];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ const d=document.getElementById('cv-doubt');if(d){d.setAttribute('aria-pressed',C.dbt[C.i]);d.classList.toggle('on',C.dbt[C.i]);d.textContent=C.dbt[C.i]?'Dudosa ✓':'Marcar dudosa'}
+ document.querySelectorAll('.cv-nav button').forEach((b,k)=>{b.className=(k===C.i?'cur ':'')+(C.ans[k]>=0?'ans ':'')+(C.dbt[k]?'dbt':'');b.setAttribute('aria-label',`Pregunta ${k+1}: ${C.ans[k]>=0?'respondida':'en blanco'}${C.dbt[k]?', dudosa':''}`)});
+ const cnt=document.getElementById('cv-count');if(cnt)cnt.textContent=`${C.ans.filter(x=>x>=0).length}/${C.ids.length} respondidas · ${C.dbt.filter(Boolean).length} dudosas`}
+VIEWS.convq=function(){const X=v10(),C=X.conv;if(!C){route='conv';return VIEWS.conv()}
+ if(v10ConvLeft()<=0){v10ConvSubmit(true);return}
+ const A=C.a==='ALL'?{name:'Mixta',color:'#d6d3cc'}:ASIG[C.a]||{name:C.a,color:'#ccc'};
+ const head=`<header class="cv-bar"><div><small class="v10kick">Convocatoria Oficial · ${esc(C.a==='ALL'?'Mixta':C.a)}</small><b id="cv-count"></b></div><div class="cv-clock" role="timer" aria-live="off" aria-label="Tiempo restante"><span id="cv-clock">--:--</span></div><button class="v10btn" onclick="v10ConvReview()">Entregar</button></header>
+ <div class="cv-nav" role="navigation" aria-label="Preguntas">${C.ids.map((_,k)=>`<button onclick="v10ConvGo(${k})">${k+1}</button>`).join('')}</div>`;
+ if(C.rev){const blank=C.ans.map((x,k)=>x<0?k:-1).filter(k=>k>=0),dbt=C.dbt.map((x,k)=>x?k:-1).filter(k=>k>=0);
+  V.innerHTML=head+`<section class="v10panel"><h3>Revisión antes de entregar</h3><p>${C.ids.length-blank.length} respondidas · ${blank.length} en blanco · ${dbt.length} dudosas.</p>
+  <p class="v10mut">${C.pen?'Penalización activa: cada 3 fallos restan 1 acierto. Una pregunta en blanco no resta.':'Sin penalización: los fallos no restan.'}</p>
+  ${dbt.length?`<h4>Dudosas</h4><div class="cv-jump">${dbt.map(k=>`<button class="v10btn-s" onclick="v10ConvGo(${k})">Pregunta ${k+1}${C.ans[k]<0?' · en blanco':''}</button>`).join('')}</div>`:''}
+  ${blank.length?`<h4>En blanco</h4><div class="cv-jump">${blank.map(k=>`<button class="v10btn-s" onclick="v10ConvGo(${k})">Pregunta ${k+1}</button>`).join('')}</div>`:''}
+  <div class="v10row" style="margin-top:14px"><button class="v10btn-s" onclick="v10ConvGo(${C.i})">Seguir revisando</button><button class="v10btn danger" onclick="v10ConvSubmit(false)">Entregar definitivamente</button></div></section>`;
+ }else{const q=v10ConvQ(C.i);if(!q){v10ConvSubmit(true);return}const ord=C.ord[C.i]||q.ops.map((_,k)=>k);
+  V.innerHTML=head+`<article class="cv-q" aria-labelledby="cv-qh"><h3 id="cv-qh" class="v10mut">Pregunta ${C.i+1} de ${C.ids.length} · ${esc(q.tema||'')}</h3><div class="qtext">${fmt(q.q)}</div>${q.tabla?tableHTML(q.tabla):''}
+  <div class="cv-ops" role="group" aria-label="Opciones">${ord.map((k,j)=>`<button class="cv-op" data-k="${k}" aria-pressed="false" onclick="v10ConvSel(${k})"><span class="ol">${'ABCD'[j]||j+1}</span><span class="ot">${fmt(q.ops[k])}</span></button>`).join('')}</div>
+  <div class="cv-tools"><button class="v10btn-s" onclick="v10ConvBlank()">Dejar en blanco</button><button class="v10btn-s" id="cv-doubt" aria-pressed="false" onclick="v10ConvDoubt()">Marcar dudosa</button></div>
+  <div class="v10row cv-pn"><button class="v10btn-s" ${C.i?'':'disabled'} onclick="v10ConvGo(${C.i-1})">← Anterior</button>${C.i<C.ids.length-1?`<button class="v10btn" onclick="v10ConvGo(${C.i+1})">Siguiente →</button>`:`<button class="v10btn" onclick="v10ConvReview()">Revisar y entregar</button>`}</div>
+  <p class="v10mut cv-keys">Teclado: 1–4 o A–D para marcar, ← → para moverte, 0 en blanco, M dudosa.</p>
+  <button class="v10lnk" onclick="go('conv')">Salir sin entregar (el reloj sigue corriendo)</button></article>`;
+  mathTargets(V)}
+ v10ConvPaint();clearInterval(CONV_TMR);CONV_TMR=setInterval(v10ConvTick,1000);v10ConvTick()};
+document.addEventListener('keydown',e=>{if(route!=='convq'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;const C=v10().conv;if(!C||C.rev)return;
+ const q=v10ConvQ(C.i);if(!q)return;const ord=C.ord[C.i]||[];const key=e.key.toLowerCase();let j=-1;if(/^[1-4]$/.test(key))j=+key-1;else if(/^[a-d]$/.test(key))j='abcd'.indexOf(key);
+ if(key==='0'||key==='delete'||key==='backspace'){e.preventDefault();return v10ConvBlank()}if(key==='m'){e.preventDefault();return v10ConvDoubt()}
+ if(j>=0&&ord[j]!==undefined){e.preventDefault();v10ConvSel(ord[j])}else if(e.key==='ArrowRight'){e.preventDefault();v10ConvGo(C.i+1)}else if(e.key==='ArrowLeft'){e.preventDefault();v10ConvGo(C.i-1)}});
+function v10ConvSubmit(auto){const X=v10(),C=X.conv;if(!C)return;clearInterval(CONV_TMR);CONV_TMR=null;
+ const items=C.ids.map((id,k)=>{const q=S.qs.find(x=>x.id===id);return {id,k,q,a:C.ans[k],ok:q?C.ans[k]===q.ok:false,blank:C.ans[k]<0,dbt:C.dbt[k]}}).filter(x=>x.q);
+ const n=items.length,c=items.filter(x=>!x.blank&&x.ok).length,w=items.filter(x=>!x.blank&&!x.ok).length,b=items.filter(x=>x.blank).length;
+ const net=C.pen?Math.max(0,c-w/3):c,nota=n?net/n*10:0;
+ items.forEach(x=>{if(x.blank)return;const s=S.st[x.id]||(S.st[x.id]={c:0,w:0,l:0});const mm=(S.nc=S.nc||{}).mistakes=(S.nc.mistakes||{});
+  if(x.ok){s.c++;s.l=1;S.totC=(S.totC||0)+1;const e=mm[x.id];if(e&&!e.dom){e.c=(e.c||0)+1;if(e.c>=2)delete mm[x.id]}}
+  else{s.w++;s.l=0;const e=mm[x.id];if(!e)mm[x.id]={asig:x.q.asig,tema:x.q.tema,w:1,c:0,dom:0};else{e.w=(e.w||0)+1;e.c=0};try{trackBad(x.q)}catch(_){}}});
+ const by={};items.forEach(x=>{const k=x.q.asig;const r=by[k]||(by[k]={c:0,w:0,n:0});r.n++;if(!x.blank){if(x.ok)r.c++;else r.w++}});
+ Object.entries(by).forEach(([a,r])=>{if(r.n>=3||C.a===a)v10AddGrade(a,'conv',Math.max(0,C.pen?r.c-r.w/3:r.c)/r.n*10);v10Touch(a)});
+ const coins=c*10+(nota>=5?60:0);let rw=[];S.coins+=coins;S.xp+=c*14;if(nota>=7){S.inv.themed=(S.inv.themed||0)+1;rw.push('📡 Sobre de Especialidad')}if(nota>=9){S.inv.premium=(S.inv.premium||0)+1;rw.push('✨ Sobre Premium')}
+ const used=Math.min(C.dur*60,Math.round((Date.now()-C.t0)/1000));
+ X.convLast={a:C.a,dur:C.dur,pen:C.pen,d:today(),nota,c,w,b,n,net,used,auto:!!auto,coins,rw,items:items.map(x=>({id:x.id,a:x.a,ok:x.ok,blank:x.blank,dbt:x.dbt}))};
+ X.convHist=[{a:C.a,d:today(),nota,dur:C.dur},...(X.convHist||[])].slice(0,12);X.conv=null;v10Prog('conv',1);trk('v10conv');
+ save();if(nota>=5){confetti(nota>=9?120:70);sfx('lvl')}else sfx('error');go('convr');setTimeout(checkAch,400)}
+function v10ConvAbandon(){modal(`<h3>¿Abandonar la convocatoria?</h3><p class="v10mut">Se pierde este intento y no cuenta para tu nota media.</p><div class="v10row" style="margin-top:14px"><button class="v10btn-s" onclick="closeModal()">Seguir con el examen</button><button class="v10btn danger" onclick="closeModal();v10().conv=null;save();go('conv')">Abandonar</button></div>`)}
+function v10ConvFails(){const L=v10().convLast;if(!L)return;const qs=L.items.filter(x=>!x.blank&&!x.ok).map(x=>S.qs.find(q=>q.id===x.id)).filter(Boolean);if(!qs.length){toast('No has fallado ninguna 🎉');return}startMatch({mode:'fails',asig:'ALL',qs:shuffle(qs),noTimer:true})}
+VIEWS.convr=function(){const L=v10().convLast;if(!L){route='conv';return VIEWS.conv()}const B=v10Band(L.nota);const T={};
+ L.items.forEach(x=>{const q=S.qs.find(y=>y.id===x.id);if(!q)return;const k=q.asig+' · '+(q.tema||q.tk);const r=T[k]||(T[k]={c:0,n:0});r.n++;if(x.ok&&!x.blank)r.c++});
+ V.innerHTML=`<nav class="v10crumb"><button class="lnk" onclick="go('estudio')">← Estudio</button></nav>
+ <header class="v10head"><small class="v10kick">Convocatoria Oficial · ${esc(L.a==='ALL'?'Mixta':L.a)} · ${L.dur} min${L.auto?' · entregada al agotarse el tiempo':''}</small><h2>Resultado</h2></header>
+ <section class="v10panel v10score v10b-${B.k}"><div class="v10big">${v10N(L.nota)}<small>/10</small></div><p><b>${esc(B.n)}</b></p>
+ <dl class="v10dl"><div><dt>Aciertos</dt><dd>${L.c}</dd></div><div><dt>Fallos</dt><dd>${L.w}</dd></div><div><dt>En blanco</dt><dd>${L.b}</dd></div><div><dt>Penalización</dt><dd>${L.pen?'−'+v10N(L.w/3):'—'}</dd></div><div><dt>Netas</dt><dd>${v10N(L.net)} / ${L.n}</dd></div><div><dt>Tiempo</dt><dd>${Math.floor(L.used/60)}:${String(L.used%60).padStart(2,'0')}</dd></div></dl>
+ <p class="v10mut">+${L.coins} 🪙${L.rw.length?' · '+L.rw.join(' · '):''}</p>
+ <div class="v10row"><button class="v10btn" ${L.w?'':'disabled'} onclick="v10ConvFails()">Repasar solo los fallos (${L.w})</button><button class="v10btn-s" onclick="go('conv')">Nueva convocatoria</button></div></section>
+ <section class="v10panel"><header class="v10ph"><h3>Por tema</h3></header><div class="v10tblw"><table class="v10tbl"><thead><tr><th scope="col">Tema</th><th scope="col">Aciertos</th></tr></thead><tbody>${Object.entries(T).sort((a,b)=>a[1].c/a[1].n-b[1].c/b[1].n).map(([k,r])=>`<tr><td>${esc(k)}</td><td><span class="v10pct ${r.c/r.n<.5?'bad':r.c/r.n<.75?'mid':'ok'}">${r.c}/${r.n}</span></td></tr>`).join('')}</tbody></table></div></section>
+ <section class="v10panel"><header class="v10ph"><h3>Corrección</h3><small>Toca una pregunta para ver la solución</small></header><ol class="cv-corr">${L.items.map((x,k)=>{const q=S.qs.find(y=>y.id===x.id);if(!q)return '';const st=x.blank?'blank':x.ok?'ok':'bad';
+  return `<li class="cv-c-${st}"><details><summary><span class="cv-st">${x.blank?'En blanco':x.ok?'Acierto':'Fallo'}${x.dbt?' · dudosa':''}</span> ${k+1}. ${esc(String(q.q).replace(/```[\s\S]*?```/g,'[código]').slice(0,90))}${String(q.q).length>90?'…':''}</summary><div class="qtext sm">${fmt(q.q)}</div>${!x.blank&&!x.ok?`<p class="cv-your">Tu respuesta: ${fmt(q.ops[x.a])}</p>`:''}<p class="okans">Correcta: ${fmt(q.ops[q.ok])}</p>${q.sol?`<div class="sol">${fmt(q.sol)}</div>`:''}</details></li>`}).join('')}</ol></section>`;
+ mathTargets(V);V.querySelectorAll('.cv-your').forEach(math)};
+VIEWS.conv=function(){const X=v10();const subs=ASIGS.filter(a=>v10ConvPool(a.id).length>=5);if(CONV_CFG.asig==null){const r=v10Rec();CONV_CFG.asig=r&&subs.some(a=>a.id===r.p.e.asig)?r.p.e.asig:'ALL'}
+ const pool=v10ConvPool(CONV_CFG.asig),n=Math.min(CONV_N[CONV_CFG.dur],pool.length),H=(X.convHist||[]).filter(h=>h.a===CONV_CFG.asig).slice(0,5);
+ V.innerHTML=`<nav class="v10crumb"><button class="lnk" onclick="go('estudio')">← Estudio</button></nav>
+ <header class="v10head"><small class="v10kick">Simulacro real</small><h2>Convocatoria Oficial</h2><p class="v10mut">Sin corrección hasta entregar, como en el examen. Puedes dejar preguntas en blanco, marcar dudosas y revisarlas antes de entregar.</p></header>
+ ${X.conv?`<button class="v10resume" onclick="go('convq')"><span>Examen en curso</span><b>${esc(X.conv.a==='ALL'?'Mixta':X.conv.a)} · ${X.conv.dur} min</b><small>Quedan ${Math.ceil(v10ConvLeft()/6e4)} min</small></button><button class="v10lnk" onclick="v10ConvAbandon()">Abandonar el examen en curso</button>`:''}
+ <section class="v10panel"><fieldset class="v10fs"><legend>Asignatura</legend><div class="chips">${chip('Mixta',CONV_CFG.asig==='ALL',"CONV_CFG.asig='ALL';render()")}${subs.map(a=>chip(esc(a.id),CONV_CFG.asig===a.id,`CONV_CFG.asig='${a.id}';render()`)).join('')}</div></fieldset>
+ <fieldset class="v10fs"><legend>Duración</legend><div class="v10seg">${[20,45].map(d=>`<button aria-pressed="${CONV_CFG.dur===d}" class="${CONV_CFG.dur===d?'on':''}" onclick="CONV_CFG.dur=${d};render()"><b>${d} min</b><small>${CONV_N[d]} preguntas</small></button>`).join('')}</div></fieldset>
+ <fieldset class="v10fs"><legend>Penalización</legend><div class="v10seg">${[[true,'3 fallos restan 1 acierto','Cada fallo resta 1/3'],[false,'Sin penalización','Los fallos no restan']].map(([v,t,s])=>`<button aria-pressed="${CONV_CFG.pen===v}" class="${CONV_CFG.pen===v?'on':''}" onclick="CONV_CFG.pen=${v};render()"><b>${t}</b><small>${s}</small></button>`).join('')}</div></fieldset>
+ <p class="v10mut">${pool.length} preguntas disponibles · el examen tendrá ${n}${n<CONV_N[CONV_CFG.dur]?' (no hay más en el banco)':''}.</p>
+ <button class="v10btn big" ${pool.length>=5&&!X.conv?'':'disabled'} onclick="v10ConvStart()">Empezar convocatoria · ${CONV_CFG.dur}:00</button></section>
+ ${H.length?`<section class="v10panel"><header class="v10ph"><h3>Últimos intentos</h3></header><ul class="v10hist">${H.map(h=>`<li><span>${esc(h.d)}</span><span>${h.dur} min</span><b class="v10b-${v10Band(h.nota).k}">${v10N(h.nota)}</b></li>`).join('')}</ul></section>`:''}`};
+
+/* ---------- 15 · Cuaderno de Fórmulas y Esquemas ---------- */
+const NBT=(h,rows)=>`<table class="nbt"><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const NBC=s=>`<pre class="code">${esc(s)}</pre>`;
+const V10_NB=[
+ {id:'lap',c:'Transformadas',as:['SYS','MAT3'],t:'Pares de Laplace',h:NBT(['$f(t)$','$F(s)$','ROC'],[['$\\delta(t)$','$1$','todo $s$'],['$u(t)$','$\\frac{1}{s}$','$\\Re\\{s\\}>0$'],['$e^{-at}u(t)$','$\\frac{1}{s+a}$','$\\Re\\{s\\}>-a$'],['$t\\,u(t)$','$\\frac{1}{s^2}$','$\\Re\\{s\\}>0$'],['$\\sin(\\omega_0t)u(t)$','$\\frac{\\omega_0}{s^2+\\omega_0^2}$','$\\Re\\{s\\}>0$'],['$\\cos(\\omega_0t)u(t)$','$\\frac{s}{s^2+\\omega_0^2}$','$\\Re\\{s\\}>0$']])+'<p>Derivada: $\\mathcal{L}\\{f\'\\}=sF(s)-f(0^-)$ · Valor final: $f(\\infty)=\\lim_{s\\to0}sF(s)$</p>'},
+ {id:'zt',c:'Transformadas',as:['SYS'],t:'Pares de la transformada Z',h:NBT(['$x[n]$','$X(z)$','ROC'],[['$\\delta[n]$','$1$','todo $z$'],['$u[n]$','$\\frac{1}{1-z^{-1}}$','$|z|>1$'],['$a^nu[n]$','$\\frac{1}{1-az^{-1}}$','$|z|>|a|$'],['$n\\,a^nu[n]$','$\\frac{az^{-1}}{(1-az^{-1})^2}$','$|z|>|a|$'],['$x[n-k]$','$z^{-k}X(z)$','igual']])+'<p>Causal y BIBO estable ⇔ todos los polos dentro del círculo unidad.</p>'},
+ {id:'fou',c:'Transformadas',as:['SYS'],t:'Fourier y muestreo',h:NBT(['Tiempo','Frecuencia'],[['$e^{-at}u(t),\\;a>0$','$\\frac{1}{a+j\\omega}$'],['$\\Pi(t/T)$','$T\\,\\text{sinc}(fT)$'],['$x*h$','$X\\cdot H$'],['$x\\cdot h$','$\\frac{1}{2\\pi}X*H$'],['$x(t-t_0)$','$e^{-j\\omega t_0}X(j\\omega)$']])+'<p>Nyquist: $f_s>2f_{max}$ · Parseval: $\\int|x|^2dt=\\frac{1}{2\\pi}\\int|X|^2d\\omega$</p>'},
+ {id:'bode',c:'Transformadas',as:['SYS'],t:'Bode y estabilidad',h:'<p>Polo real en $\\omega_c$: −20 dB/década desde $\\omega_c$, −3 dB y −45° en $\\omega_c$. Cero: +20 dB/década, +45°.</p><p>$|H|_{dB}=20\\log_{10}|H(j\\omega)|$ · Integrador $1/s$: −20 dB/dec, −90°.</p><p>Continuo causal estable ⇔ polos con $\\Re\\{s\\}<0$.</p>'},
+ {id:'conv',c:'Transformadas',as:['SYS'],t:'Convolución',h:'<p>$y[n]=\\sum_k x[k]h[n-k]$ · $y(t)=\\int x(\\tau)h(t-\\tau)d\\tau$</p><p>Longitud: $N_x+N_h-1$ · $\\sum y=\\sum x\\cdot\\sum h$ · $x*\\delta[n-k]=x[n-k]$</p>'},
+ {id:'ode',c:'Transformadas',as:['SYS','MAT3'],t:'EDO lineales y autovalores',h:'<p>$y\'\'+py\'+qy=0$ → $r^2+pr+q=0$.</p>'+NBT(['Raíces','Solución'],[['reales $r_1\\ne r_2$','$C_1e^{r_1t}+C_2e^{r_2t}$'],['doble $r$','$(C_1+C_2t)e^{rt}$'],['$\\alpha\\pm j\\beta$','$e^{\\alpha t}(C_1\\cos\\beta t+C_2\\sin\\beta t)$']])+'<p>2×2: $\\lambda^2-\\text{tr}(A)\\lambda+\\det A=0$. $\\dot x=Ax$ estable ⇔ $\\Re\\{\\lambda_i\\}<0$.</p>'},
+ {id:'pwm',c:'Microcontroladores',as:['MIC'],t:'Timers y PWM',h:'<p>$f_{PWM}=\\frac{f_{clk}}{(PSC+1)(ARR+1)}$ · $D=\\frac{CCR}{ARR+1}$ (PWM 1) · resolución $=\\log_2(ARR+1)$ bits</p><p>Periodo de cuenta: $T_{cnt}=\\frac{PSC+1}{f_{clk}}$ · desbordamiento cada $(ARR+1)\\,T_{cnt}$</p>'+NBT(['STM32','Tiva C (TM4C)'],[['PSC','GPTMTAPR (prescaler)'],['ARR','GPTMTAILR / PWMxLOAD'],['CCRx','GPTMTAMATCHR / PWMxCMPA']])},
+ {id:'adc',c:'Microcontroladores',as:['MIC'],t:'Conversión A/D',h:'<p>$LSB=\\frac{V_{ref}}{2^n}$ · código $=\\lfloor\\frac{V_{in}\\,2^n}{V_{ref}}\\rfloor$ · $V\\approx\\text{código}\\cdot LSB$</p><p>$T_{conv}=\\frac{t_{muestreo}+n+0{,}5}{f_{ADC}}$ (STM32, 12 bits → 12,5 ciclos) · $f_{s,max}=1/T_{conv}$</p><p>Error de cuantificación máximo: ±½ LSB.</p>'},
+ {id:'uart',c:'Microcontroladores',as:['MIC'],t:'UART, SPI e I²C',h:'<p>$USARTDIV=\\frac{f_{PCLK}}{16\\cdot baud}$ → mantisa (entera) y fracción = round(decimal·16). Tiva: $BRD=\\frac{f}{16\\cdot baud}$, IBRD entera y FBRD = round(decimal·64).</p><p>8N1 = 10 bits por byte → bytes/s = baud/10. Error aceptable &lt; 2 %.</p>'+NBT(['Bus','Hilos','Notas'],[['UART','TX, RX','asíncrono, sin reloj'],['SPI','SCK, MOSI, MISO, CS','síncrono, full-dúplex'],['I²C','SDA, SCL','drenador abierto + pull-up, direcciones de 7 bits']])},
+ {id:'bits',c:'Microcontroladores',as:['MIC'],t:'Operaciones de bits',h:NBC(`REG |=  (1u << n);          // poner a 1
+REG &= ~(1u << n);          // poner a 0
+REG ^=  (1u << n);          // conmutar
+x = (REG >> n) & 1u;        // leer un bit
+REG = (REG & ~(MASK << POS)) | (VAL << POS);  // escribir un campo`)+'<p>Hex ↔ binario: cada dígito hex son 4 bits.</p>'},
+ {id:'irq',c:'Microcontroladores',as:['MIC'],t:'Interrupciones',h:'<p>Latencia $=\\frac{\\text{ciclos}}{f_{clk}}$ (Cortex-M3/M4: 12 ciclos). Carga de CPU $=f_{int}\\cdot t_{total}$.</p><p>ISR corta, sin esperas, borra el flag. Variables compartidas: <code>volatile</code> (y sección crítica si no es atómica).</p><p>NVIC: número de prioridad menor = más prioridad.</p>'},
+ {id:'delay',c:'Redes y Erlang',as:['RST1','RST2'],t:'Retardos',h:'<p>$t_{tx}=\\frac{L}{R}$ · $t_{prop}=\\frac{d}{v}$ ($v\\approx2\\cdot10^8$ m/s en cable) · $RTT=2t_{prop}$</p><p>Store-and-forward, N enlaces: $N(t_{tx}+t_{prop})+\\sum t_{cola}$; P paquetes: $+(P-1)\\,t_{tx}$</p>'},
+ {id:'arq',c:'Redes y Erlang',as:['RST2'],t:'Ventanas deslizantes',h:'<p>$a=\\frac{t_{prop}}{t_{tx}}$ · Stop-and-Wait: $U=\\frac{1}{1+2a}$ · ventana W: $U=\\min\\left(1,\\frac{W}{1+2a}\\right)$</p>'+NBT(['Protocolo','Ventana máx. (k bits)','Con errores p'],[['Stop-and-Wait','1','$\\frac{1-p}{1+2a}$'],['Go-Back-N','$2^k-1$','$\\frac{1-p}{1+2ap}$ (si $W\\ge1+2a$)'],['Selective Repeat','$2^{k-1}$','$1-p$ (si $W\\ge1+2a$)']])},
+ {id:'erl',c:'Redes y Erlang',as:['RST1'],t:'Erlang y capacidad',h:'<p>$A=\\lambda\\cdot h$ (E) · Erlang B: $B(N)=\\frac{A\\,B(N-1)}{N+A\\,B(N-1)}$, $B(0)=1$ · cursado: $A(1-B)$</p><p>Erlang C: $C=\\frac{N\\,B}{N-A(1-B)}$ · Shannon: $C=B\\log_2(1+SNR)$ · Nyquist: $C=2B\\log_2M$ · $SNR=10^{dB/10}$</p>'},
+ {id:'cidr',c:'Redes y Erlang',as:['RST1','RST2'],t:'Subredes VLSM / CIDR',h:'<p>Hosts útiles: $2^{32-p}-2$ · bloque $=2^{32-p}$ · broadcast = red + bloque − 1</p><p>VLSM: ordena de mayor a menor y asigna bloques alineados a su tamaño.</p>'+NBT(['Prefijo','Bloque','Hosts'],[['/24','256','254'],['/25','128','126'],['/26','64','62'],['/27','32','30'],['/28','16','14'],['/29','8','6'],['/30','4','2']])},
+ {id:'gates',c:'Lógica digital',as:['ED1','ED2'],t:'Puertas lógicas',h:NBT(['A B','AND','OR','NAND','NOR','XOR','XNOR'],[['0 0','0','0','1','1','0','1'],['0 1','0','1','1','0','1','0'],['1 0','0','1','1','0','1','0'],['1 1','1','1','0','0','0','1']])+'<p>De Morgan: $\\overline{A\\cdot B}=\\overline A+\\overline B$ · $\\overline{A+B}=\\overline A\\cdot\\overline B$. NAND y NOR son universales.</p>'},
+ {id:'ff',c:'Lógica digital',as:['ED1','ED2'],t:'Biestables',h:'<p>JK: $Q^+=J\\overline Q+\\overline KQ$ · D: $Q^+=D$ · T: $Q^+=T\\oplus Q$</p>'+NBT(['$Q\\to Q^+$','J K','D','T'],[['0→0','0 X','0','0'],['0→1','1 X','1','1'],['1→0','X 1','0','1'],['1→1','X 0','1','0']])},
+ {id:'tim',c:'Lógica digital',as:['ED1','ED2'],t:'Temporización y divisores',h:'<p>$T_{min}=t_{clk\\to Q}+t_{comb,max}+t_{setup}-t_{skew}$ · $f_{max}=1/T_{min}$</p><p>Hold: $t_{clk\\to Q}+t_{comb,min}\\ge t_{hold}+t_{skew}$</p><p>Divisor por N: $f_{out}=f_{in}/N$, biestables $\\lceil\\log_2N\\rceil$; cadena de k biestables T: $f_{in}/2^k$.</p>'},
+ {id:'fsm',c:'Lógica digital',as:['ED1','ED2'],t:'Máquinas de estados',h:'<p>Moore: salida según el estado. Mealy: según estado y entrada (un estado menos y responde un ciclo antes).</p><p>Detector de secuencia de L bits: Moore L+1 estados, Mealy L. Binaria: $\\lceil\\log_2E\\rceil$ biestables; one-hot: E biestables.</p>'},
+ {id:'ptr',c:'C++',as:['PROG','PROG2'],t:'Punteros y referencias',h:NBC(`int a = 5;
+int *p = &a;     // p guarda la dirección de a
+*p = 7;          // a vale 7
+int **pp = &p;   // puntero a puntero: **pp es a
+int &r = a;      // r es un alias de a
+v[i] == *(v + i)
+p->campo == (*p).campo`)},
+ {id:'mem',c:'C++',as:['PROG','PROG2'],t:'Memoria dinámica y listas',h:NBC(`int *x = new int(3);      delete x;   x = nullptr;
+int *v = new int[n];      delete[] v;
+struct Nodo { int dato; Nodo *sig; };
+lista = new Nodo{v, lista};          // insertar al principio
+while (lista != nullptr) {           // liberar la lista
+  Nodo *s = lista->sig; delete lista; lista = s;
+}`)+'<p>Fuga: perder el último puntero a un bloque sin liberarlo. Colgante: usar un puntero tras su delete.</p>'},
+ {id:'fun',c:'C++',as:['PROG','PROG2'],t:'Funciones y recursividad',h:NBT(['Paso','Sintaxis','¿Cambia el original?'],[['valor','<code>int x</code>','No'],['referencia','<code>int &amp;x</code>','Sí'],['referencia constante','<code>const T &amp;x</code>','No (y sin copia)'],['puntero','<code>int *x</code>','Sí, vía <code>*x</code>']])+'<p>Recursión: caso base + llamada que se acerca a él. Cada llamada es un marco en la pila.</p><p><code>7/2 == 3</code> · <code>7%2 == 1</code> · <code>7/2.0 == 3.5</code></p>'}
+];
+let NB_F='ALL';
+function v10NBDom(id){return v10().nb[id]==='dom'}
+function v10NBSet(id,dom){const X=v10(),was=X.nb[id]==='dom';X.nb[id]=dom?'dom':'pend';if(dom&&!was){v10Prog('nb',1);sfx('success',2)}save();v10NBPaint()}
+function v10OpenNB(asig){if(route==='convq'){toast('El cuaderno no está disponible durante la Convocatoria, como en el examen real');return}
+ if(asig&&ASIG[asig]){const has=V10_NB.some(b=>b.as.includes(asig));NB_F=has?'A:'+asig:'ALL'}
+ let el=document.getElementById('v10nb');if(!el){el=document.createElement('div');el.id='v10nb';el.className='v10nb hidden';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','v10nb-h');document.body.appendChild(el);
+  el.addEventListener('click',e=>{if(e.target===el)v10CloseNB()});el.addEventListener('keydown',e=>{if(e.key==='Escape')v10CloseNB()})}
+ V10_NB_RET=document.activeElement;el.classList.remove('hidden');document.body.classList.add('v10nb-open');v10NBPaint();setTimeout(()=>{const b=el.querySelector('.v10nb-x');if(b)b.focus()},30)}
+let V10_NB_RET=null;
+function v10CloseNB(){const el=document.getElementById('v10nb');if(el)el.classList.add('hidden');document.body.classList.remove('v10nb-open');if(V10_NB_RET&&V10_NB_RET.focus)try{V10_NB_RET.focus()}catch(e){}}
+function v10NBPaint(){const el=document.getElementById('v10nb');if(!el||el.classList.contains('hidden'))return;const cats=[...new Set(V10_NB.map(b=>b.c))];
+ const L=V10_NB.filter(b=>NB_F==='ALL'||(NB_F==='PEND'&&!v10NBDom(b.id))||b.c===NB_F||(NB_F.startsWith('A:')&&b.as.includes(NB_F.slice(2))));const dom=V10_NB.filter(b=>v10NBDom(b.id)).length;
+ const sc=el.querySelector('.v10nb-body');const top=sc?sc.scrollTop:0;
+ el.innerHTML=`<div class="v10nb-sheet"><header class="v10nb-h"><div><small class="v10kick">Cuaderno de fórmulas y esquemas</small><h2 id="v10nb-h">${dom}/${V10_NB.length} dominados</h2></div><button class="v10nb-x" aria-label="Cerrar cuaderno" onclick="v10CloseNB()">✕</button></header>
+ <div class="chips v10nb-f" role="group" aria-label="Filtro">${chip('Todos',NB_F==='ALL',"NB_F='ALL';v10NBPaint()")}${chip('Pendientes',NB_F==='PEND',"NB_F='PEND';v10NBPaint()")}${cats.map(c=>chip(esc(c),NB_F===c,`NB_F='${jsq(c)}';v10NBPaint()`)).join('')}${NB_F.startsWith('A:')?chip(esc(NB_F.slice(2)),true,"NB_F='ALL';v10NBPaint()"):''}</div>
+ <div class="v10nb-body">${L.length?L.map(b=>{const d=v10NBDom(b.id);return `<article class="v10nbk${d?' dom':''}"><header><h3>${esc(b.t)}</h3><small>${esc(b.c)} · ${b.as.join(', ')}</small></header><div class="v10nbc">${b.h}</div><div class="v10seg sm" role="group" aria-label="Estado de ${esc(b.t)}"><button aria-pressed="${!d}" class="${d?'':'on'}" onclick="v10NBSet('${b.id}',false)">Pendiente</button><button aria-pressed="${d}" class="${d?'on':''}" onclick="v10NBSet('${b.id}',true)">Dominado</button></div></article>`}).join(''):'<p class="v10empty">No te queda ningún bloque pendiente en este filtro. Buen trabajo.</p>'}</div></div>`;
+ math(el);const nb=el.querySelector('.v10nb-body');if(nb)nb.scrollTop=top}
+
+/* ---------- 16 · Navegación, HUD y sonido ---------- */
+/* Código en línea con `comillas invertidas` en enunciados y soluciones (fuera de los bloques ```) */
+fmt=(old=>function(s){return old(s).split(/(<pre class="code">[\s\S]*?<\/pre>)/).map((p,i)=>i%2?p:p.replace(/`([^`\n]{1,160})`/g,'<code class="icode">$1</code>')).join('')})(fmt);
+NAV.splice(1,0,['estudio','📚','Estudio']);
+SUB.estudio=['prep','rel','relp','conv','convq','convr'];
+SFX.alarm=()=>{tone(880,.14,'sine',0,.07);tone(660,.2,'sine',.16,.07)};
+function v10ExamRow(e,compact){const P=v10Prep(e),A=ASIG[e.asig],dt=new Date(e.d+'T12:00:00'),L=v10Left(e);
+ const sub=[e.h?e.h+' h':'hora sin confirmar',P.nota!=null?`nota ${v10N(P.nota)}${P.G&&P.G.est?' (por aciertos)':''}`:'sin nota aún',`cobertura ${Math.round(P.cov*100)} %`].join(' · ');
+ return `<li class="v10ex v10k-${P.k}" style="--c:${A.color}"><div class="v10date" aria-hidden="true"><b>${dt.getDate()}${e.d2?'–'+new Date(e.d2+'T12:00:00').getDate():''}</b><small>${V10_MES[dt.getMonth()]}</small></div>
+ <div class="v10exb"><b><span class="v10code">${esc(e.asig)}</span> ${esc(e.t)}</b><small>${esc(sub)}</small>${compact?'':`<div class="v10meter" role="meter" aria-label="Preparación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${P.score}"><i style="width:${P.score}%"></i></div>`}<small class="v10st"><span class="v10dot" aria-hidden="true"></span>${esc(P.lbl)}</small></div>
+ <div class="v10cdw"><b class="v10cd" data-ex="${esc(e.id)}">${v10Countdown(e,true)}</b><small>${L.live?'':'quedan'}</small></div></li>`}
+function v10HUD(){const t=$('#top');if(!t)return;const old=t.querySelector('.v10hud');if(old)old.remove();if(route==='convq')return;
+ const e=v10Upcoming()[0],G=v10Global();let ex;
+ if(e){const P=v10Prep(e);ex=`<button class="v10hud-ex v10k-${P.k}" onclick="go('prep')" aria-label="Próximo examen: ${esc(e.asig)}, ${esc(e.t)}, quedan ${v10Countdown(e)}. ${esc(P.lbl)}. Abrir panel de exámenes"><span class="v10dot" aria-hidden="true"></span><b>${esc(e.asig)}</b><span class="v10cd" data-ex="${esc(e.id)}">${v10Countdown(e,true)}</span></button>`}
+ else ex=`<button class="v10hud-ex" onclick="v10EditExams()">+ Añadir examen</button>`;
+ const B=v10Band(G?G.n:null);
+ t.insertAdjacentHTML('beforeend',`<div class="v10hud">${ex}<button class="v10hud-avg v10b-${B.k}" onclick="go('prep')" aria-label="Nota media global ${G?v10N(G.n):'sin datos'}, ${B.n}">Media <b>${G?v10N(G.n):'—'}</b></button><button class="v10hud-nb" onclick="v10OpenNB()" aria-label="Abrir cuaderno de fórmulas" title="Cuaderno de fórmulas">ƒ</button></div>`)}
+renderTop=(old=>function(){old.apply(this,arguments);try{v10HUD()}catch(e){console.error('[v10] HUD',e)}})(renderTop);
+setInterval(()=>{try{document.querySelectorAll('.v10cd[data-ex]').forEach(el=>{const e=v10().exams.find(x=>x.id===el.dataset.ex);if(e)el.textContent=v10Countdown(e,true)})}catch(e){}},30000);
+setTimeout(v10Nudge,2200);setInterval(v10Nudge,10*6e4);
+
+/* ---------- 17 · Editor de fechas de examen ---------- */
+function v10EditExams(editId){const X=v10(),e=editId?X.exams.find(x=>x.id===editId):null;const now=Date.now();
+ const list=X.exams.slice().sort((a,b)=>String(a.d).localeCompare(String(b.d)));
+ modal(`<h3>Fechas de examen</h3><p class="v10mut">Se guardan en este dispositivo. La hora es opcional.</p>
+ <ul class="v10elist">${list.length?list.map(x=>`<li class="${v10ExamEnd(x).getTime()<now?'past':''}"><div><b>${esc(x.asig)} · ${esc(x.t)}</b><small>${esc(v10DateLabel(x))}</small></div><div class="v10row"><button class="v10btn-s" onclick="v10EditExams('${jsq(x.id)}')" aria-label="Editar ${esc(x.t)}">Editar</button><button class="v10btn-s ghost" onclick="v10DelExam('${jsq(x.id)}')" aria-label="Borrar ${esc(x.t)}">Borrar</button></div></li>`).join(''):'<li class="v10empty">No hay exámenes. Añade el primero abajo.</li>'}</ul>
+ <form class="v10form" onsubmit="event.preventDefault();v10SaveExam(${e?`'${jsq(e.id)}'`:'null'})"><h4>${e?'Editar examen':'Añadir examen'}</h4>
+ <label>Asignatura<select id="v10f-a">${ASIGS.map(a=>`<option value="${a.id}" ${(e?e.asig:'RST1')===a.id?'selected':''}>${esc(a.id)} · ${esc(a.name)}</option>`).join('')}</select></label>
+ <label>Título<input id="v10f-t" maxlength="90" value="${e?esc(e.t):''}" placeholder="Convocatoria ordinaria"></label>
+ <div class="v10row"><label>Fecha<input id="v10f-d" type="date" required value="${e?esc(e.d):''}"></label><label>Hora<input id="v10f-h" type="time" value="${e?esc(e.h||''):''}"></label></div>
+ <label>Último día (solo si dura varios días)<input id="v10f-d2" type="date" value="${e?esc(e.d2||''):''}"></label>
+ <p class="v10err" id="v10f-err" role="alert"></p>
+ <div class="v10row"><button class="v10btn" type="submit">${e?'Guardar cambios':'Añadir examen'}</button>${e?`<button class="v10btn-s" type="button" onclick="v10EditExams()">Cancelar</button>`:''}</div></form>
+ <button class="v10lnk" onclick="v10RestoreExams()">Restaurar las fechas precargadas (MIC y PROG)</button>`)}
+function v10SaveExam(id){const X=v10(),g=k=>(document.getElementById(k)||{}).value||'';const a=g('v10f-a'),t=g('v10f-t').trim(),d=g('v10f-d'),h=g('v10f-h'),d2=g('v10f-d2'),err=document.getElementById('v10f-err');
+ const fail=m=>{if(err)err.textContent=m};
+ if(!ASIG[a])return fail('Elige una asignatura.');if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||isNaN(new Date(d+'T12:00:00')))return fail('Pon una fecha válida.');if(h&&!/^\d{2}:\d{2}$/.test(h))return fail('La hora debe tener el formato hh:mm.');if(d2&&(!/^\d{4}-\d{2}-\d{2}$/.test(d2)||d2<d))return fail('El último día no puede ser anterior a la fecha de inicio.');
+ const o={asig:a,t:t||`Examen de ${ASIG[a].name}`,d,h:h||'',d2:d2&&d2!==d?d2:''};if(a==='PROG')o.also=['PROG2'];
+ if(id){const e=X.exams.find(x=>x.id===id);if(e)Object.assign(e,o);if(e&&!d2)delete e.d2}else X.exams.push(Object.assign({id:'ex'+Date.now().toString(36)},o));
+ save();sfx('click');toast(id?'Examen actualizado':'Examen añadido');V10_TOLD=new Set();v10EditExams();render()}
+function v10DelExam(id){const X=v10();X.exams=X.exams.filter(x=>x.id!==id);save();v10EditExams();render()}
+function v10RestoreExams(){const X=v10();let n=0;V10_DEFAULT_EXAMS.forEach(e=>{if(!X.exams.some(x=>x.id===e.id)){X.exams.push(Object.assign({},e));n++}});save();toast(n?`Restauradas ${n} fechas`:'Las fechas precargadas ya estaban');v10EditExams();render()}
+
+/* ---------- 18 · Vistas: Estudio, Panel e Inicio ---------- */
+function v10RecHTML(){const r=v10Rec();if(!r)return `<section class="v10rec"><p class="v10kick">Qué estudiar hoy</p><p>Añade la fecha de tu próximo examen y te diré qué practicar cada día.</p><button class="v10btn" onclick="v10EditExams()">+ Añadir examen</button></section>`;
+ return `<section class="v10rec v10k-${r.p.k}"><p class="v10kick">Qué estudiar hoy</p><p class="v10rec-t">${esc(r.txt)}.</p>${r.tema?`<small class="v10mut">Tema más flojo: ${esc(r.tema.name)}${r.tema.n<3?' (apenas lo has practicado)':` (${Math.round(r.tema.p*100)} % de aciertos)`}</small>`:''}<div class="v10row"><button class="v10btn" onclick="${r.gen?`v10RelStart('${r.gen.id}','${r.p.e.asig}')`:"go('rel')"}">Empezar la relación</button>${r.days<=7?`<button class="v10btn-s" onclick="CONV_CFG.asig='${r.p.e.asig}';CONV_CFG.dur=20;go('conv')">Convocatoria 20 min</button>`:''}</div></section>`}
+function v10BoardHTML(max){const ups=v10Upcoming(),G=v10Global(),B=v10Band(G?G.n:null);
+ return `<section class="v10board" aria-labelledby="v10b-h"><header class="v10ph"><h3 id="v10b-h">Convocatorias</h3><button class="v10lnk" onclick="v10EditExams()">+ Añadir / Editar examen</button></header>
+ ${ups.length?`<ol class="v10exams">${ups.slice(0,max||ups.length).map(e=>v10ExamRow(e)).join('')}</ol>`:'<p class="v10empty">No tienes exámenes próximos. Añade uno para activar la cuenta atrás y el semáforo.</p>'}
+ ${ups.length>(max||99)?`<button class="v10lnk" onclick="go('prep')">Ver los ${ups.length} exámenes</button>`:''}
+ <button class="v10avg v10b-${B.k}" onclick="go('prep')"><span>Nota media global</span><b>${G?v10N(G.n):'—'}</b><small>${G?esc(B.n)+(G.est?' · estimada por tus aciertos':` · ${G.k} asignatura${G.k===1?'':'s'}`):'Haz una relación o una convocatoria para estimarla'}</small></button></section>`}
+VIEWS.home=(old=>function(){old.apply(this,arguments);if(!V||route!=='home')return;try{V.insertAdjacentHTML('afterbegin',`<div class="v10home">${v10BoardHTML(3)}${v10RecHTML()}${v10AlertsHTML(2)}</div>`)}catch(e){console.error('[v10] inicio',e)}})(VIEWS.home);
+VIEWS.estudio=function(){const f=failPool().length+(typeof mistakesPending==='function'?mistakesPending():0),X=v10(),dom=V10_NB.filter(b=>v10NBDom(b.id)).length;
+ const row=(js,t,s,tag)=>`<button class="v10menu" onclick="${js}"><div><b>${t}</b><small>${s}</small></div>${tag?`<span class="v10tag">${tag}</span>`:''}<i aria-hidden="true">›</i></button>`;
+ V.innerHTML=`<header class="v10head"><small class="v10kick">Edición Convocatoria Real</small><h2>Estudio</h2></header>
+ ${v10RecHTML()}
+ <nav class="v10menus" aria-label="Modos de estudio">
+ ${row("go('rel')",'Relación de Ejercicios','Problemas largos por apartados con resolución paso a paso',X.relCur&&!X.relCur.done?'en curso':'')}
+ ${row("go('conv')",'Convocatoria Oficial','20 o 45 min · en blanco, dudosas y penalización',X.conv?'en curso':'')}
+ ${row("go('prep')",'Panel de exámenes','Cuenta atrás, nota media y semáforo por asignatura','')}
+ ${row("v10OpenNB()",'Cuaderno de fórmulas','Transformadas, registros, redes, puertas y C++',`${dom}/${V10_NB.length}`)}
+ ${row("go('exam')",'Simulacro rápido','10 preguntas en 8 minutos con nota /10','')}
+ ${row("go('repaso')",'Repaso de fallos','Las preguntas que has fallado',f?String(f):'')}
+ </nav>
+ ${v10MisHTML()}`};
+VIEWS.prep=function(){const X=v10(),ups=v10Upcoming(),now=Date.now(),past=X.exams.filter(e=>v10ExamEnd(e).getTime()<=now);
+ const detail=e=>{const P=v10Prep(e),A=ASIG[e.asig],weak=P.T.slice().sort((a,b)=>(a.n<3?-1:a.p)-(b.n<3?-1:b.p)).slice(0,3);
+  return `<article class="v10pcard v10k-${P.k}" style="--c:${A.color}"><header><div><small class="v10kick">${esc(v10DateLabel(e))}</small><h3><span class="v10code">${esc(e.asig)}</span> ${esc(e.t)}</h3></div><div class="v10cdw"><b class="v10cd" data-ex="${esc(e.id)}">${v10Countdown(e,true)}</b></div></header>
+  <p class="v10st"><span class="v10dot" aria-hidden="true"></span><b>${esc(P.lbl)}</b> · preparación ${P.score} %</p><div class="v10meter" role="meter" aria-label="Preparación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${P.score}"><i style="width:${P.score}%"></i></div>
+  <dl class="v10dl"><div><dt>Nota estimada</dt><dd>${P.nota!=null?v10N(P.nota):'—'}</dd></div><div><dt>Temas tocados</dt><dd>${P.touched}/${P.tot}</dd></div><div><dt>Dominados</dt><dd>${P.dom}/${P.tot}</dd></div><div><dt>Relaciones sin fallo</dt><dd>${P.rel}</dd></div></dl>
+  ${weak.length?`<h4>A reforzar</h4><ul class="v10weak">${weak.map(t=>`<li><span>${esc(t.name)}</span><span class="v10pct ${t.n<3?'none':t.p<.5?'bad':t.p<.75?'mid':'ok'}">${t.n<3?'sin tocar':Math.round(t.p*100)+' %'}</span></li>`).join('')}</ul>`:'<p class="v10mut">Aún no hay temas en el banco para esta asignatura.</p>'}
+  <div class="v10row"><button class="v10btn" onclick="v10StartRec('${e.asig}')">Relación recomendada</button><button class="v10btn-s" onclick="CONV_CFG.asig='${e.asig}';go('conv')">Convocatoria</button><button class="v10btn-s" onclick="go('world','${e.asig}')">Mundo</button></div></article>`};
+ const rows=ASIGS.map(a=>{const G=v10Grade([a.id]);const by=(G&&G.by)||{};return {a,G,by}});const GG=v10Global();
+ V.innerHTML=`<nav class="v10crumb"><button class="lnk" onclick="go('estudio')">← Estudio</button></nav>
+ <header class="v10head"><small class="v10kick">Cómo voy de preparado</small><h2>Panel de exámenes</h2></header>
+ ${v10AlertsHTML()}
+ <div class="v10row" style="margin-bottom:12px"><button class="v10btn-s" onclick="v10EditExams()">+ Añadir / Editar examen</button></div>
+ ${ups.length?ups.map(detail).join(''):'<p class="v10empty">No hay exámenes próximos.</p>'}
+ <section class="v10panel"><header class="v10ph"><h3>Nota media estimada</h3><small>Convocatoria 45 % · Relaciones 35 % · Simulacros 20 % (últimos intentos pesan más)</small></header>
+ <div class="v10tblw"><table class="v10tbl"><thead><tr><th scope="col">Asignatura</th><th scope="col">Conv.</th><th scope="col">Rel.</th><th scope="col">Sim.</th><th scope="col">Media</th></tr></thead><tbody>
+ ${rows.map(({a,G,by})=>`<tr><th scope="row">${esc(a.id)}</th><td>${by.conv?v10N(by.conv.n):'—'}</td><td>${by.rel?v10N(by.rel.n):'—'}</td><td>${by.sim?v10N(by.sim.n):'—'}</td><td><b class="v10b-${v10Band(G?G.n:null).k}">${G?v10N(G.n)+(G.est?'*':''):'—'}</b></td></tr>`).join('')}
+ </tbody><tfoot><tr><th scope="row">Global</th><td colspan="3">${GG?esc(v10Band(GG.n).n):'Sin datos'}</td><td><b class="v10b-${v10Band(GG?GG.n:null).k}">${GG?v10N(GG.n):'—'}</b></td></tr></tfoot></table></div>
+ <p class="v10mut">* Estimada por tu porcentaje de aciertos (aún sin relaciones, convocatorias ni simulacros). Suspenso &lt; 5 · Aprobado 5–6,9 · Notable 7–8,9 · Sobresaliente 9–10.</p></section>
+ ${past.length?`<section class="v10panel"><header class="v10ph"><h3>Exámenes pasados</h3></header><ul class="v10elist">${past.map(e=>`<li class="past"><div><b>${esc(e.asig)} · ${esc(e.t)}</b><small>${esc(v10DateLabel(e))}</small></div></li>`).join('')}</ul></section>`:''}`};
+
+/* ---------- 19 · Logros ---------- */
+ACH.push(
+ ['v10rel1','📐','Primera relación','Resuelve una Relación de Ejercicios sin fallar ningún apartado',()=>Object.values(v10().rel).some(r=>(r.ok||0)>=1),200],
+ ['v10rel10','📚','Boletín completo','Resuelve 10 relaciones sin fallos',()=>Object.values(v10().rel).reduce((s,r)=>s+(r.ok||0),0)>=10,600],
+ ['v10conv5','🏛️','Convocatoria superada','Aprueba una Convocatoria Oficial',()=>(v10().convHist||[]).some(h=>h.nota>=5),300],
+ ['v10conv9','🎓','Matrícula en convocatoria','Saca un 9 o más en una Convocatoria Oficial',()=>(v10().convHist||[]).some(h=>h.nota>=9),800],
+ ['v10nb10','📓','Cuaderno al día','Marca 10 bloques del cuaderno como dominados',()=>Object.values(v10().nb).filter(v=>v==='dom').length>=10,300]);
 
 /* ====== arranque ====== */
 load();init();
